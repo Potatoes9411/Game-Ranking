@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+html{scroll-behavior:smooth;}
+body{margin:0;background:#1b2838;color:#c6d4df;font-family:'Motiva Sans',Arial,Helvetica,sans-serif;}
+a{color:#66c0f4;text-decoration:none;}
+a:hover{color:#a4d7f5;}
+::selection{background:#54a5d4;color:#fff;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes growBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</helmet>
+<div id="top" style="min-width:1100px;background:#1b2838">
+  <div style="background:#171a21">
+    <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px">
+      <div style="display:flex;align-items:baseline;gap:16px">
+        <div style="font-size:22px;font-weight:700;letter-spacing:1px;color:#dcdedf;text-transform:uppercase">Game Ranking System</div>
+        <div style="font-size:11px;color:#8f98a0;text-transform:uppercase;letter-spacing:1px">fan-consensus edition · July 2026</div>
+      </div>
+      <div style="display:flex;gap:24px;font-size:14px;text-transform:uppercase;letter-spacing:.5px">
+        <a href="#ranking" style="color:#b8b6b4;transition:color .15s" style-hover="color:#ffffff;text-decoration:none">Ranking</a>
+        <a href="#games" style="color:#b8b6b4;transition:color .15s" style-hover="color:#ffffff;text-decoration:none">Game Pages</a>
+        <a href="#orders" style="color:#b8b6b4;transition:color .15s" style-hover="color:#ffffff;text-decoration:none">Play Orders</a>
+      </div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding:0 24px 12px">
+      <div onClick="{{ toggleMenu }}" style="display:inline-flex;align-items:center;gap:10px;cursor:pointer;padding:7px 12px;border-radius:2px;background:rgba(103,193,245,0.15);transition:background .15s" style-hover="background:rgba(103,193,245,0.3)">
+        <div style="display:flex;flex-direction:column;gap:4px;width:18px">
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:transform .3s ease;transform:{{ bar1 }}"></div>
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:opacity .25s ease;opacity:{{ bar2 }}"></div>
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:transform .3s ease;transform:{{ bar3 }}"></div>
+        </div>
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#67c1f5">Franchises · Mafia</div>
+      </div>
+      <div style="overflow:hidden;max-height:{{ menuMaxH }};opacity:{{ menuOpacity }};transition:max-height .35s ease,opacity .3s ease">
+        <div style="display:flex;flex-direction:column;gap:2px;padding-top:8px;width:300px">
+        <a href="AC%20Fan%20Ranking%20Storefront%20v2.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Assassin's Creed</a>
+        <a href="Far%20Cry%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Far Cry</a>
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:linear-gradient(90deg,#67c1f5,#417a9b);color:#ffffff">Mafia — you are here</div>
+        <a href="Resident%20Evil%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Resident Evil</a>
+        <a href="Tomb%20Raider%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Tomb Raider</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="background:linear-gradient(180deg,#2e4460 0%,#1b2838 420px)">
+    <div style="max-width:1240px;margin:0 auto;padding:48px 24px 28px">
+      <div style="font-size:12px;color:#66c0f4;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;animation:fadeUp .5s ease both">6 games · story × fun × world × replay · what the fanbase actually thinks</div>
+      <div style="font-size:44px;font-weight:700;line-height:1.1;color:#ffffff;max-width:880px;text-wrap:pretty;animation:fadeUp .6s ease .05s both">The Mafia saga, ranked by the people who actually finished it.</div>
+      <div style="font-size:15px;line-height:1.6;color:#acb2b8;max-width:820px;margin-top:16px;animation:fadeUp .6s ease .12s both">A store-page deep dive across Mafia: Definitive Edition, Mafia II: Definitive Edition, Mafia III: Definitive Edition and Mafia: The Old Country — Steam user ratings, store data, embedded trailers, and long-tail fan sentiment across four axes: <b style="color:#c6d4df">story</b>, <b style="color:#c6d4df">fun</b>, <b style="color:#c6d4df">world</b> and <b style="color:#c6d4df">replay value</b>. Ratings are snapshots (July 20, 2026); older titles approximate.</div>
+    </div>
+
+    <div id="ranking" style="max-width:1240px;margin:0 auto;padding:20px 24px 48px">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:4px">
+        <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">The Definitive Fan-Consensus Ranking</div>
+        <div style="font-size:12px;color:#8f98a0">{{ rankHint }}</div>
+      </div>
+      <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin-bottom:12px"></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+        <div style="font-size:11px;color:#556772;text-transform:uppercase;letter-spacing:1px">Rank by:</div>
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+          <div onClick="{{ c.onClick }}" style="cursor:pointer;font-size:12px;font-weight:600;padding:5px 14px;border-radius:2px;background:{{ c.bg }};color:{{ c.color }};transition:background .15s,color .15s">{{ c.label }}</div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{ ranked }}" as="g" hint-placeholder-count="4">
+          <a href="{{ g.anchor }}" style="display:grid;grid-template-columns:56px 154px 1fr 330px 140px;gap:16px;align-items:center;background:rgba(0,0,0,0.2);padding:8px 16px 8px 8px;color:inherit;text-decoration:none;border-radius:2px;transition:background .15s;animation:fadeUp .45s ease {{ g.delay }} both" style-hover="background:#2e4460;text-decoration:none">
+            <div style="font-size:30px;font-weight:700;color:{{ g.rankColor }};text-align:center">{{ g.rankLabel }}</div>
+            <img src="{{ g.img }}" alt="{{ g.title }}" style="width:154px;height:72px;object-fit:cover;display:block">
+            <div>
+              <div style="font-size:16px;font-weight:700;color:#c7d5e0">{{ g.title }}</div>
+              <div style="font-size:12.5px;line-height:1.45;color:#8f98a0;margin-top:3px;text-wrap:pretty">{{ g.blurb }}</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px">
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Story</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.storyW }};background:#ffc82c;transform-origin:left;animation:growBar .8s ease .2s both"></div></div><div style="color:#ffc82c;font-size:11px">{{ g.story }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Fun</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.funW }};background:#66c0f4;transform-origin:left;animation:growBar .8s ease .3s both"></div></div><div style="color:#66c0f4;font-size:11px">{{ g.fun }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>World</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.worldW }};background:#90ba3c;transform-origin:left;animation:growBar .8s ease .4s both"></div></div><div style="color:#90ba3c;font-size:11px">{{ g.world }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Replay</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.replayW }};background:#c586d8;transform-origin:left;animation:growBar .8s ease .5s both"></div></div><div style="color:#c586d8;font-size:11px">{{ g.replay }}</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:13px;font-weight:600;color:{{ g.allColor }}">{{ g.allLabel }}</div>
+              <div style="font-size:11px;color:#556772;margin-top:2px">{{ g.allPct }} of {{ g.allCount }}</div>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div id="games" style="max-width:1240px;margin:0 auto;padding:28px 24px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between">
+      <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">Game Pages</div>
+      <div style="font-size:12px;color:#8f98a0">sorted by: {{ sortLabel }} · change in Tweaks</div>
+    </div>
+    <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:6px 0 24px"></div>
+    <div style="display:flex;flex-direction:column;gap:40px">
+      <sc-for list="{{ games }}" as="g" hint-placeholder-count="2">
+        <div id="{{ g.slug }}" data-screen-label="{{ g.title }}" style="background:linear-gradient(180deg,rgba(62,90,121,0.35),rgba(27,40,56,0.1) 300px);padding:16px 20px 24px;border-radius:4px;animation:fadeUp .5s ease both">
+          <div style="font-size:12px;color:#56707f;margin-bottom:6px">All Games &gt; Action &gt; Mafia Franchise &gt; <span style="color:#8f98a0">{{ g.short }}</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <div style="font-size:26px;font-weight:700;color:#ffffff">{{ g.title }}</div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="font-size:12px;color:#8f98a0">{{ g.setting }}</div>
+              <div style="font-size:14px;font-weight:700;color:#1b2838;background:{{ g.rankColor }};padding:3px 10px;border-radius:2px">FAN RANK {{ g.rankLabel }}</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 324px;gap:14px">
+            <div>
+              <sc-if value="{{ g.hasYt }}" hint-placeholder-val="{{ true }}">
+                <div style="position:relative;width:100%;aspect-ratio:16/9;background:#000">
+                  <iframe src="{{ g.ytEmbed }}" title="{{ g.title }} trailer" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px">
+                  <sc-for list="{{ g.thumbs }}" as="t" hint-placeholder-count="4">
+                    <img src="{{ t.src }}" onClick="{{ t.open }}" alt="{{ g.short }} gameplay still" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.85;cursor:zoom-in;transition:opacity .2s,transform .2s" style-hover="opacity:1;transform:scale(1.03)">
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ g.noYt }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ g.ytSearch }}" target="_blank" style="position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden" style-hover="text-decoration:none">
+                  <img src="{{ g.img }}" alt="{{ g.title }} key art" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55">
+                  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+                    <div style="width:64px;height:64px;border-radius:50%;background:rgba(23,26,33,0.85);border:2px solid #66c0f4;display:flex;align-items:center;justify-content:center;color:#66c0f4;font-size:22px;padding-left:5px">▶</div>
+                    <div style="font-size:13px;color:#c6d4df">Watch the official trailer on YouTube ↗</div>
+                  </div>
+                </a>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px">
+                  <sc-for list="{{ g.thumbs }}" as="t" hint-placeholder-count="4">
+                    <img src="{{ t.src }}" onClick="{{ t.open }}" alt="{{ g.short }} gameplay still" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.85;cursor:zoom-in;transition:opacity .2s,transform .2s" style-hover="opacity:1;transform:scale(1.03)">
+                  </sc-for>
+                </div>
+              </sc-if>
+              <div style="font-size:13px;line-height:1.5;color:#c6d4df;margin-top:12px;text-wrap:pretty">{{ g.snippet }}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <img src="{{ g.img }}" onClick="{{ g.openImg }}" alt="{{ g.title }} key art" style="width:100%;display:block;cursor:zoom-in">
+              <div style="display:flex;flex-direction:column;gap:4px;font-size:12px">
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">All Reviews:</span><span style="color:{{ g.allColor }}">{{ g.allLabel }} ({{ g.allCount }})<span style="color:#556772"> — {{ g.allPct }} positive</span></span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Recent Reviews:</span><span style="color:{{ g.recentColor }}">{{ g.recentLabel }}<span style="color:#556772"> — {{ g.recentPct }} positive</span></span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Release Date:</span><span style="color:#8f98a0">{{ g.release }}</span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Developer:</span><span style="color:#66c0f4">{{ g.dev }}</span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Publisher:</span><span style="color:#66c0f4">2K</span></div>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#556772;text-transform:uppercase;margin-bottom:5px">Popular user-defined tags for this product:</div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px">
+                  <sc-for list="{{ g.tags }}" as="t" hint-placeholder-count="5">
+                    <div style="font-size:11px;padding:2px 8px;background:rgba(103,193,245,0.2);border-radius:2px;color:#67c1f5;transition:background .15s" style-hover="background:rgba(103,193,245,0.4)">{{ t }}</div>
+                  </sc-for>
+                </div>
+              </div>
+              <a href="{{ g.url }}" target="_blank" style="display:block;text-align:center;padding:9px;background:linear-gradient(to right,#75b022 5%,#588a1b 95%);color:#d2efa9;border-radius:2px;font-weight:600;font-size:14px;margin-top:auto;transition:filter .15s" style-hover="filter:brightness(1.2);color:#ffffff;text-decoration:none">View on Steam ↗</a>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 324px;gap:14px;margin-top:20px">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#ffffff;text-transform:uppercase">About This Game</div>
+              <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:5px 0 10px"></div>
+              <div style="font-size:14px;line-height:1.65;color:#acb2b8;text-wrap:pretty">{{ g.desc }}</div>
+              <div style="font-size:14px;font-weight:700;color:#ffffff;text-transform:uppercase;margin-top:20px">Deep-Dive Fan Sentiment</div>
+              <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:5px 0 10px"></div>
+              <blockquote style="margin:0 0 14px;padding:12px 16px;border-left:3px solid #66c0f4;background:rgba(0,0,0,0.2);font-size:13.5px;line-height:1.55;color:#c6d4df;font-style:italic">{{ g.quote }}</blockquote>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+                <div style="background:rgba(0,0,0,0.2);padding:12px 14px;border-radius:3px">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#66c0f4;margin-bottom:8px;text-transform:uppercase">👍 What fans praise</div>
+                  <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.5;color:#acb2b8">
+                    <div>· {{ g.praise1 }}</div>
+                    <div>· {{ g.praise2 }}</div>
+                    <div>· {{ g.praise3 }}</div>
+                  </div>
+                </div>
+                <sc-if value="{{ showCritiques }}" hint-placeholder-val="{{ true }}">
+                  <div style="background:rgba(0,0,0,0.2);padding:12px 14px;border-radius:3px">
+                    <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#a34c25;margin-bottom:8px;text-transform:uppercase">👎 Valid critiques</div>
+                    <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.5;color:#acb2b8">
+                      <div>· {{ g.crit1 }}</div>
+                      <div>· {{ g.crit2 }}</div>
+                      <div>· {{ g.crit3 }}</div>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+            <div>
+              <div style="background:rgba(0,0,0,0.2);padding:14px 16px;border-radius:3px">
+                <div style="font-size:11px;color:#556772;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Fan Scorecard</div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>Story</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.storyW }};background:#ffc82c;transform-origin:left;animation:growBar .8s ease .2s both"></div></div><div style="color:#ffc82c;font-size:12px">{{ g.story }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>Fun</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.funW }};background:#66c0f4;transform-origin:left;animation:growBar .8s ease .3s both"></div></div><div style="color:#66c0f4;font-size:12px">{{ g.fun }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>World</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.worldW }};background:#90ba3c;transform-origin:left;animation:growBar .8s ease .4s both"></div></div><div style="color:#90ba3c;font-size:12px">{{ g.world }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772">
+                  <div>Replay</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.replayW }};background:#c586d8;transform-origin:left;animation:growBar .8s ease .5s both"></div></div><div style="color:#c586d8;font-size:12px">{{ g.replay }}</div>
+                </div>
+                <div style="font-size:12.5px;line-height:1.55;color:#8f98a0;margin-top:12px;text-wrap:pretty">{{ g.verdict }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="orders" style="max-width:1240px;margin:0 auto;padding:40px 24px 24px">
+    <div style="display:flex;align-items:baseline;gap:14px">
+      <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">Customized Play Orders</div>
+      <div style="font-size:12px;color:#8f98a0">pick the pathway that matches how you want to experience it</div>
+    </div>
+    <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:6px 0 18px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+      <sc-for list="{{ orders }}" as="o" hint-placeholder-count="3">
+        <div style="background:rgba(0,0,0,0.2);border-radius:3px;padding:16px 18px;animation:fadeUp .5s ease both">
+          <div style="font-size:16px;font-weight:700;color:#ffffff">{{ o.name }}</div>
+          <div style="font-size:12.5px;line-height:1.5;color:#8f98a0;margin:6px 0 14px;text-wrap:pretty">{{ o.why }}</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <sc-for list="{{ o.items }}" as="s" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:baseline;border-bottom:1px solid rgba(103,193,245,0.08);padding-bottom:6px">
+                <div style="font-size:11px;color:#66c0f4">{{ s.n }}</div>
+                <div style="font-size:13px;font-weight:600;color:#c6d4df">{{ s.name }}</div>
+                <div style="font-size:11px;color:#556772">{{ s.note }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:14px;background:rgba(103,193,245,0.08);border-radius:3px;padding:14px 18px;font-size:13px;line-height:1.6;color:#acb2b8;text-wrap:pretty"><b style="color:#66c0f4">Short on time?</b> Play Mafia: Definitive Edition alone — it's a complete, self-contained crime tragedy in ~12 hours. Add Mafia II: Definitive Edition if Vito's story hooks you.</div>
+  </div>
+
+  <sc-if value="{{ lightbox }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;background:rgba(0,0,0,0.88);display:flex;align-items:center;justify-content:center;z-index:1000;cursor:zoom-out;animation:fadeIn .2s ease">
+      <img src="{{ lightbox }}" alt="Expanded view" style="max-width:92vw;max-height:92vh;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,0.8)">
+    </div>
+  </sc-if>
+  <a href="#top" title="Back to top" style="position:fixed;right:22px;bottom:22px;z-index:900;width:44px;height:44px;border-radius:50%;background:rgba(23,26,33,0.9);border:1px solid rgba(103,193,245,0.4);color:#67c1f5;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,0.5);transition:background .15s,transform .15s" style-hover="background:#2e4460;transform:translateY(-2px);text-decoration:none">↑</a>
+  <div style="background:#171a21;margin-top:28px">
+    <div style="max-width:1240px;margin:0 auto;padding:22px 24px;font-size:11px;line-height:1.7;color:#556772">Independent fan analysis — not affiliated with or endorsed by 2K, Hangar 13 or Valve. Mafia is a trademark of Take-Two Interactive. Key art © 2K, referenced from public store assets; trailers embedded from YouTube. Review figures are point-in-time snapshots (July 20, 2026), approximate for older titles. Scorecards are a synthesis of long-tail community sentiment, not official metrics.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { rankBy: "Fan rank", lightbox: null, menuOpen: false };
+  renderVals() {
+    const C = { pos: "#66c0f4", mix: "#b9a074", neg: "#a34c25" };
+    const G = [
+      { rank: 1, slug: "mafia1", appid: 1030840, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1030840/ss_f531c551d9794deafc1e45421b70e8d4c254aaca.600x338.jpg?t=1781130425","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1030840/ss_c767fdc53c38f3a33214d27157aff6025bf38e58.600x338.jpg?t=1781130425","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1030840/ss_53523304d2d0f9846c9c27059334629e8a83144e.600x338.jpg?t=1781130425","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1030840/ss_010d8fc827531edf76010106acb78a75188db373.600x338.jpg?t=1781130425"], short: "Mafia: Definitive Edition", yt: "3a5cqV8PUQs",
+        title: "Mafia: Definitive Edition", setting: "Lost Heaven · 1930s",
+        release: "Sep 25, 2020", releaseTs: 20200925, dev: "Hangar 13",
+        snippet: "Part one of the Mafia crime saga — 1930s, Lost Heaven, IL. A faithful remake of the original Mafia: an inconvenient brush with the mob thrusts cabdriver Tommy Angelo into the world of organized crime.",
+        desc: "Re-made from the ground up: rise through the ranks of the Salieri family in a beautifully rebuilt Lost Heaven, with expanded story sequences, a new score, and updated gameplay. Tommy's rise and fall remains one of gaming's great crime tragedies — The Godfather of video games, told properly.",
+        tags: ["Story Rich", "Crime", "Mafia", "1930s", "Action-Adventure", "Singleplayer", "Remake"],
+        allLabel: "Very Positive", allPct: "~89%", allCount: "60,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~90%", recentColor: C.pos,
+        story: 9.0, fun: 7.8, world: 8.4, replay: 7.0,
+        blurb: "The crown jewel: a remake that honors gaming's great crime tragedy. Story untouchable, gameplay deliberately old-school.",
+        quote: "Consensus: the best remake 2K ever funded — Tommy's story lands even harder with modern presentation, and the ending remains an all-timer. Just don't expect GTA; it's a linear drama and proud of it.",
+        praise1: "Tommy Angelo's rise-and-fall is still one of the best-written stories in games; the final scene is legendary",
+        praise2: "Lost Heaven is gorgeously rebuilt — period cars, radio, rain-slick streets; the free-ride mode is pure atmosphere",
+        praise3: "Faithful but generous: new cutscenes, motorcycle chapters, and a classic-difficulty mode for purists (police fine you for speeding)",
+        crit1: "Linear mission design and sparse open-world activities disappoint players expecting a sandbox",
+        crit2: "Gunplay and driving are serviceable rather than exceptional — the story does the heavy lifting",
+        crit3: "The infamous race mission is easier now, but checkpointing can still frustrate on classic difficulty",
+        verdict: "The one to show non-gamers. Story #1 in the saga by a mile; play it first or last, but play it." },
+      { rank: 2, slug: "oldcountry", appid: 1941540, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1941540/abe3b20e3bdddb8dad947828efbf7f7110c3cae5/ss_abe3b20e3bdddb8dad947828efbf7f7110c3cae5.600x338.jpg?t=1783636674","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1941540/a6ab7a19e69f59d741072c089ca7ad9f6bb60814/ss_a6ab7a19e69f59d741072c089ca7ad9f6bb60814.600x338.jpg?t=1783636674","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1941540/ss_3bc232192813ab9250abafd627333f1d8bd53bb9.600x338.jpg?t=1783636674","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1941540/ss_8c5af3a1b47337fe9d2f4f48d21975964eb23ccb.600x338.jpg?t=1783636674"], short: "The Old Country", yt: "YOl4GTjZj-I",
+        title: "Mafia: The Old Country", setting: "Sicily · 1900s",
+        release: "Aug 8, 2025", releaseTs: 20250808, dev: "Hangar 13",
+        snippet: "Uncover the origins of organized crime in this gritty mob story set in the brutal underworld of 1900s Sicily. Fight to survive in a dangerous and unforgiving era, and discover what it truly means to become a made man.",
+        desc: "A prequel to the whole saga: Enzo Favara claws his way from the sulfur mines into the Torrisi family — stiletto duels, lupara shotguns, horseback rides through vineyards, and a linear, cinematic story built in Unreal Engine 5. A deliberate return to the franchise's narrative-first roots after Mafia III.",
+        tags: ["Story Rich", "Crime", "Sicily", "1900s", "Action-Adventure", "Singleplayer", "Cinematic"],
+        allLabel: "Very Positive", allPct: "~85%", allCount: "30,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~86%", recentColor: C.pos,
+        story: 8.4, fun: 7.4, world: 8.6, replay: 6.6,
+        blurb: "The 2025 comeback: Sicily is breathtaking, Enzo's story is a proper Mafia tale, and fans forgave the linearity gladly.",
+        quote: "Consensus: exactly the course-correction fans demanded after Mafia III — shorter, linear, story-first, and drop-dead gorgeous. Not revolutionary, but it feels like Mafia again.",
+        praise1: "1900s Sicily is a stunning, novel setting — vineyards, sulfur mines and hill towns rendered lavishly in UE5",
+        praise2: "Enzo's initiation into the Torrisi family delivers classic Mafia themes of loyalty, love and betrayal; the stiletto knife-duels are a memorable signature",
+        praise3: "Budget-priced ($50) and honest about being a focused 12-15 hour cinematic story",
+        crit1: "Very linear even by series standards — the open map is mostly a corridor between missions",
+        crit2: "Story beats are familiar; it plays the genre's greatest hits rather than surprising you",
+        crit3: "Some UE5 performance stutter at launch and light stealth/combat depth",
+        verdict: "The saga's strong new opening chapter — chronologically first, quality-wise second." },
+      { rank: 3, slug: "mafia2", appid: 1030830, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1030830/ss_d29c8180a12271dd692e5601af95a82c0e016b98.600x338.jpg?t=1781130456","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1030830/ss_f6d60fcb54fce33e1365861d472508a7f6350d2a.600x338.jpg?t=1781130456","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1030830/ss_dc2a279273bd3f92401bda589e3220f119c40dcb.600x338.jpg?t=1781130456","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1030830/ss_d95de409e6b7e123348e1c9fc42277232901e613.600x338.jpg?t=1781130456"], short: "Mafia II: Definitive Edition", yt: "wHoqwphzhzc",
+        title: "Mafia II: Definitive Edition", setting: "Empire Bay · 1943–1951",
+        release: "May 19, 2020 (orig. 2010)", releaseTs: 20100824, dev: "Hangar 13 / 2K Czech",
+        snippet: "Part two of the Mafia crime saga — 1940s-50s Empire Bay, NY. Remastered in stunning HD detail, live the life of a gangster during the Golden Era of organized crime as war hero Vito Scaletta becomes entangled with the mob.",
+        desc: "Vito and Joe's climb through Empire Bay's crime families remains the fan-favorite buddy story of the saga — with all three DLC packs included. A 4K remaster of the 2010 classic whose story fans call the best sequel 2K ever shipped, wrapped in a port with a troubled reputation.",
+        tags: ["Story Rich", "Crime", "1950s", "Action-Adventure", "Singleplayer", "Remaster", "Classic"],
+        allLabel: "Mostly Positive", allPct: "~73%", allCount: "25,000+", allColor: C.pos,
+        recentLabel: "Mostly Positive", recentPct: "~74%", recentColor: C.pos,
+        story: 8.6, fun: 7.0, world: 8.2, replay: 6.8,
+        blurb: "The beloved story in the shakiest package: Vito and Joe deserve better than this port, and fans never let 2K forget it.",
+        quote: "Consensus: Mafia II is a top-three crime story in gaming — Empire Bay's winter chapters are unforgettable — but the Definitive Edition shipped buggier than the 2010 original, and many fans still recommend the classic version.",
+        praise1: "Vito and Joe's friendship is the emotional core of the whole franchise; the ending gut-punch defines the series",
+        praise2: "Empire Bay's seasonal shift (snowbound 1945 → neon 1951) is an all-time atmosphere flex, driven by a killer licensed soundtrack",
+        praise3: "All DLC included (Jimmy's Vendetta, Joe's Adventures, Betrayal of Jimmy) — the complete package on paper",
+        crit1: "The remaster itself: launch bugs, broken lighting/audio in places, and visual downgrades vs. the original that were never fully patched",
+        crit2: "Story missions are bookended by long, slow drives across town — pacing that tests modern patience",
+        crit3: "The open world is a stage set: gorgeous, but with almost nothing to do off-mission",
+        verdict: "Best story bar Mafia 1, roughest port bar none. Fans rank the game high and the remaster low — this placement splits the difference." },
+      { rank: 6, slug: "mafia3", appid: 360430, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/360430/ss_5b51d533d6e270d41ccb65d4bed3d5126944d56c.600x338.jpg?t=1781130346","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/360430/ss_9dfb17389a586cb03b807f38fd294d7e3745c332.600x338.jpg?t=1781130346","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/360430/ss_046b35d126a60fb6d0277e35c3c28012a0367930.600x338.jpg?t=1781130346","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/360430/ss_dd7a3c7db5c3329f1626855ed7c67f30ea337025.600x338.jpg?t=1781130346"], short: "Mafia III: Definitive Edition", yt: "TNiHOpHbCzM",
+        title: "Mafia III: Definitive Edition", setting: "New Bordeaux · 1968",
+        release: "May 19, 2020 (orig. 2016)", releaseTs: 20161007, dev: "Hangar 13",
+        snippet: "Part three of the Mafia crime saga — 1968 New Bordeaux, LA. After Vietnam, Lincoln Clay knows this truth: family isn't who you're born with, it's who you die for. Now home, he's set on revenge against the Italian Mafia.",
+        desc: "Build a new criminal empire across a reimagined New Orleans — recruiting underbosses, seizing rackets district by district, and burning the Marcano family down. Includes all three story DLCs. A brilliant opening act and era-defining atmosphere, wrapped around the series' most repetitive mission structure.",
+        tags: ["Crime", "Open World", "1960s", "Revenge", "Action-Adventure", "Singleplayer", "Story Rich"],
+        allLabel: "Mixed", allPct: "~67%", allCount: "35,000+", allColor: C.mix,
+        recentLabel: "Mixed", recentPct: "~68%", recentColor: C.mix,
+        story: 7.6, fun: 6.2, world: 7.8, replay: 5.6,
+        blurb: "A great crime drama trapped in a repetitive open-world checklist. The first 3 hours are series-best; the next 30 are the same racket raid.",
+        quote: "Consensus: the heist prologue and Lincoln's story deserve a better game — New Bordeaux drips with atmosphere and the soundtrack is perfect, but 'interrogate, destroy, repeat' racket-grinding wore everyone down.",
+        praise1: "Lincoln Clay's revenge story and its unflinching handling of 1968 racism is the boldest writing in the series; Father James' framing interviews are superb",
+        praise2: "New Bordeaux and its licensed 60s soundtrack are one of gaming's best period pieces",
+        praise3: "The sit-down system (assigning rackets to Vito, Cassandra, Burke) has real consequences, and the DLC trio is genuinely strong",
+        crit1: "Racket-clearing mission structure repeats verbatim across every district — the defining complaint",
+        crit2: "Technical roughness lingered from the 2016 launch through the Definitive Edition",
+        crit3: "Driving and shooting feel great, but stealth is basic and enemy AI is dim",
+        verdict: "Worth it on sale for the story and DLC. Fan rank last, but its high notes are higher than its rank suggests." },
+      { rank: 4, slug: "mafia2002", appid: 40990, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/40990/ss_0f77fc326636cfeed6b7a71e7658427520b6ac04.600x338.jpg?t=1746716619","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/40990/ss_1e931637026169f5f72d9171b4ea6cc88bdbe97d.600x338.jpg?t=1746716619","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/40990/ss_b9fc2a0dcbf37124eaa31eaced914f0cf5d43071.600x338.jpg?t=1746716619","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/40990/ss_fb424f0623d9f14c48d0e1af7ccc504a0d97f74b.600x338.jpg?t=1746716619"], short: "Mafia (2002)", yt: "b0lyjl27jFE",
+        title: "Mafia (2002)", setting: "Lost Heaven · 1930s",
+        release: "Aug 28, 2002", releaseTs: 20020828, dev: "Illusion Softworks",
+        snippet: "It's 1930. After an inadvertent brush with the mob, cabdriver Tommy Angelo is reluctantly thrust into the world of organized crime — and the rewards become too big to ignore.",
+        desc: "The original masterpiece: Illusion Softworks' 2002 crime epic that out-wrote every open-world game of its era. Period-accurate cars that handle like boats, police who ticket you for speeding, and the story the Definitive Edition retells. Still on Steam, still revered.",
+        tags: ["Action", "Story Rich", "Crime", "Open World", "Classic", "Atmospheric"],
+        allLabel: "Very Positive", allPct: "~86%", allCount: "2,200+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~92%", recentColor: C.pos,
+        story: 9.0, fun: 7.2, world: 8.6, replay: 6.4,
+        blurb: "The 2002 original: the story that started it all, with simulation-grade 1930s driving fans still argue about.",
+        quote: "Consensus: one of the greatest crime stories in games, wrapped in a simulation that demands patience — speed limits, fuel, brutal race difficulty and all. Purists insist the original's ending scene lands harder than the remake's. They're not wrong.",
+        praise1: "The gold-standard story — Tommy's arc set the template the whole saga follows",
+        praise2: "Uncompromising 1930s simulation: period driving, police codes, real consequence",
+        praise3: "The soundtrack and Lost Heaven's atmosphere remain unmatched in the trilogy",
+        crit1: "THAT race mission — still one of gaming's most infamous difficulty spikes",
+        crit2: "2002 controls and checkpointing test modern patience hard",
+        crit3: "No widescreen or modern niceties without community fixes",
+        verdict: "Play the Definitive Edition for comfort, the original for the legend — fans keep both installed." },
+      { rank: 5, slug: "mafia2classic", appid: 50130, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/50130/ss_2cc0eb89007eee950b5f7d87ca15957868fdebfb.600x338.jpg?t=1746717708","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/50130/ss_dc895125ba77f0fe72646204097ac2d830a3f7b9.600x338.jpg?t=1746717708","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/50130/ss_87f5094ed68d75a729a562aa50c031a75811db93.600x338.jpg?t=1746717708","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/50130/ss_acc7b0730666a21315abd2f4c857aae20ec0f006.600x338.jpg?t=1746717708"], short: "Mafia II (Classic)", yt: "0ivsDBnhCJ4",
+        title: "Mafia II (Classic)", setting: "Empire Bay · 1943–1951",
+        release: "Aug 24, 2010", releaseTs: 20100824, dev: "2K Czech",
+        snippet: "Vito Scaletta works to prove himself to the Mafia, quickly escalating up the family ladder with crimes of larger reward, status and consequence.",
+        desc: "The untouched 2010 original — the version fans tell you to play instead of the Definitive Edition: original lighting, PhysX effects, and none of the remaster's ported-over bugs. The same great story, in the packaging its creators shipped.",
+        tags: ["Action", "Open World", "Crime", "Story Rich", "Atmospheric", "Classic"],
+        allLabel: "Very Positive", allPct: "~90%", allCount: "10,200+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~84%", recentColor: C.pos,
+        story: 8.6, fun: 7.6, world: 8.4, replay: 6.8,
+        blurb: "The 2010 original — the version the fanbase actually recommends over its own remaster.",
+        quote: "Consensus: the definitive way to play Mafia II isn't the Definitive Edition. The original's lighting, cloth physics and stability beat the remaster, and its 90% rating (vs the DE's) says the fanbase has voted. Story identical; presentation better.",
+        praise1: "Original PhysX, lighting and audio mix — atmosphere the remaster subtly flattened",
+        praise2: "Rock-solid stability where the Definitive Edition still stutters",
+        praise3: "Vito and Joe's story, exactly as 2K Czech shipped it",
+        crit1: "DLC sold separately, and the base game's open world is still a stage set",
+        crit2: "No 4K-era conveniences; needs small config tweaks on modern displays",
+        crit3: "Owning both versions confuses newcomers — check which one you're launching",
+        verdict: "The fan-preferred Mafia II. If you only buy one version, most veterans say buy this one." }
+    ];
+    const mkT = (u) => ({ src: u, open: () => this.setState({ lightbox: u.replace(".600x338.", ".1920x1080.") }) });
+    const enrich = (g) => ({ ...g,
+      openImg: () => this.setState({ lightbox: g.imgOverride || "https://cdn.cloudflare.steamstatic.com/steam/apps/" + g.appid + "/header.jpg" }),
+      anchor: "#" + g.slug,
+      img: g.imgOverride || "https://cdn.cloudflare.steamstatic.com/steam/apps/" + g.appid + "/header.jpg",
+      url: g.urlOverride || "https://store.steampowered.com/app/" + g.appid + "/",
+      hasYt: !!g.yt, noYt: !g.yt,
+      ytEmbed: g.yt ? "https://www.youtube.com/embed/" + g.yt : "",
+      ytSearch: "https://www.youtube.com/results?search_query=" + encodeURIComponent(g.title + " official trailer"),
+      thumbs: (g.thumbsOverride || g.shots || (g.yt ? ["https://img.youtube.com/vi/" + g.yt + "/hq1.jpg", "https://img.youtube.com/vi/" + g.yt + "/hq2.jpg", "https://img.youtube.com/vi/" + g.yt + "/hq3.jpg", "https://img.youtube.com/vi/" + g.yt + "/hqdefault.jpg"] : [])).map(mkT),
+      rankLabel: "#" + g.rank, rankColor: g.rank <= 3 ? "#ffc82c" : "#8f98a0",
+      storyW: (g.story * 10) + "%", funW: (g.fun * 10) + "%", worldW: (g.world * 10) + "%", replayW: (g.replay * 10) + "%",
+      delay: (g.rank * 0.05) + "s",
+      story: g.story.toFixed(1), fun: g.fun.toFixed(1), world: g.world.toFixed(1), replay: g.replay.toFixed(1) });
+    const all = G.map(enrich);
+    const rb = this.state.rankBy;
+    const dims = { "Story": "story", "Fun": "fun", "World": "world", "Replay value": "replay" };
+    let ranked = [...all];
+    if (rb === "Fan rank") ranked.sort((a, b) => b.rank - a.rank);
+    else if (rb === "Steam rating") ranked.sort((a, b) => parseInt(b.allPct.replace(/\D/g, "")) - parseInt(a.allPct.replace(/\D/g, "")));
+    else ranked.sort((a, b) => parseFloat(b[dims[rb]]) - parseFloat(a[dims[rb]]));
+    const chips = ["Fan rank", "Story", "Fun", "World", "Replay value", "Steam rating"].map((d) => ({
+      label: d, onClick: () => this.setState({ rankBy: d }),
+      bg: d === rb ? "linear-gradient(90deg,#67c1f5,#417a9b)" : "rgba(103,193,245,0.15)",
+      color: d === rb ? "#ffffff" : "#67c1f5" }));
+    const rankHint = rb === "Fan rank" ? "#6 → #1 · story + fun weighting" : "best first · sorted by " + rb.toLowerCase();
+    const sortBy = this.props.sortBy ?? "Fan rank";
+    let games = [...all];
+    if (sortBy === "Steam rating") games.sort((a, b) => parseInt(b.allPct.replace(/\D/g, "")) - parseInt(a.allPct.replace(/\D/g, "")));
+    else if (sortBy === "Release date") games.sort((a, b) => b.releaseTs - a.releaseTs);
+    else games.sort((a, b) => a.rank - b.rank);
+    const orders = [
+      { name: "Saga Chronological Order", why: "Follow the underworld's history: Sicily's sulfur mines to the twilight of the mob. The intended emotional throughline — Vito even appears in III.",
+        items: [
+          { n: "01", name: "The Old Country", note: "1900s" }, { n: "02", name: "Mafia: Definitive Ed.", note: "1930-38" },
+          { n: "03", name: "Mafia II: Definitive Ed.", note: "1943-51" }, { n: "04", name: "Mafia III: Definitive Ed.", note: "1968" }
+        ] },
+      { name: "Original Release Order", why: "Experience the series as fans did — watch the storytelling evolve (and the formula wander) across two decades.",
+        items: [
+          { n: "01", name: "Mafia: Definitive Ed.", note: "orig. 2002" }, { n: "02", name: "Mafia II: Definitive Ed.", note: "orig. 2010" },
+          { n: "03", name: "Mafia III: Definitive Ed.", note: "2016" }, { n: "04", name: "The Old Country", note: "2025" }
+        ] },
+      { name: "Best Experience Order", why: "Get the weakest structure out of the way first and finish on the saga's storytelling peak.",
+        items: [
+          { n: "01", name: "Mafia III: Definitive Ed.", note: "the sprawler" }, { n: "02", name: "Mafia II: Definitive Ed.", note: "the cult classic" },
+          { n: "03", name: "The Old Country", note: "the comeback" }, { n: "04", name: "Mafia: Definitive Ed.", note: "the masterpiece" }
+        ] }
+    ];
+    const mo = this.state.menuOpen; return { menuOpen: mo, toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), bar1: mo ? "translateY(6px) rotate(45deg)" : "none", bar2: mo ? "0" : "1", bar3: mo ? "translateY(-6px) rotate(-45deg)" : "none", menuMaxH: mo ? "300px" : "0px", menuOpacity: mo ? "1" : "0", ranked, games, orders, chips, rankHint, lightbox: this.state.lightbox, closeLightbox: () => this.setState({ lightbox: null }), sortLabel: sortBy, showCritiques: this.props.showCritiques ?? true };
+  }
+}
+</script>
+</body>
+</html>

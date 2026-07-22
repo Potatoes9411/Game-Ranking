@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+html{scroll-behavior:smooth;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes growBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+body{margin:0;background:#1b2838;color:#c6d4df;font-family:'Motiva Sans',Arial,Helvetica,sans-serif;}
+a{color:#66c0f4;text-decoration:none;}
+a:hover{color:#a4d7f5;}
+::selection{background:#54a5d4;color:#fff;}
+</style>
+</helmet>
+<div id="top" style="min-width:1100px;background:#1b2838">
+  <div style="background:#171a21">
+    <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px">
+      <div style="display:flex;align-items:baseline;gap:16px">
+        <div style="font-size:22px;font-weight:700;letter-spacing:1px;color:#dcdedf;text-transform:uppercase">Game Ranking System</div>
+        <div style="font-size:11px;color:#8f98a0;text-transform:uppercase;letter-spacing:1px">fan-consensus edition · July 2026</div>
+      </div>
+      <div style="display:flex;gap:24px;font-size:14px;text-transform:uppercase;letter-spacing:.5px">
+        <a href="#ranking" style="color:#b8b6b4" style-hover="color:#ffffff;text-decoration:none">Ranking</a>
+        <a href="#games" style="color:#b8b6b4" style-hover="color:#ffffff;text-decoration:none">Game Pages</a>
+        <a href="#orders" style="color:#b8b6b4" style-hover="color:#ffffff;text-decoration:none">Play Orders</a>
+      </div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding:0 24px 12px">
+      <div onClick="{{ toggleMenu }}" style="display:inline-flex;align-items:center;gap:10px;cursor:pointer;padding:7px 12px;border-radius:2px;background:rgba(103,193,245,0.15);transition:background .15s" style-hover="background:rgba(103,193,245,0.3)">
+        <div style="display:flex;flex-direction:column;gap:4px;width:18px">
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:transform .3s ease;transform:{{ bar1 }}"></div>
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:opacity .25s ease;opacity:{{ bar2 }}"></div>
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:transform .3s ease;transform:{{ bar3 }}"></div>
+        </div>
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#67c1f5">Franchises · Assassin's Creed</div>
+      </div>
+      <div style="overflow:hidden;max-height:{{ menuMaxH }};opacity:{{ menuOpacity }};transition:max-height .35s ease,opacity .3s ease">
+        <div style="display:flex;flex-direction:column;gap:2px;padding-top:8px;width:300px">
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:linear-gradient(90deg,#67c1f5,#417a9b);color:#ffffff">Assassin's Creed — you are here</div>
+        <a href="Far%20Cry%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Far Cry</a>
+        <a href="Mafia%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Mafia</a>
+        <a href="Resident%20Evil%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Resident Evil</a>
+        <a href="Tomb%20Raider%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Tomb Raider</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="background:linear-gradient(180deg,#2e4460 0%,#1b2838 420px)">
+    <div style="max-width:1240px;margin:0 auto;padding:48px 24px 28px">
+      <div style="font-size:12px;color:#66c0f4;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;animation:fadeUp .5s ease both">17 games · story × fun × world × replay · what the fanbase actually thinks</div>
+      <div style="font-size:44px;font-weight:700;line-height:1.1;color:#ffffff;max-width:880px;text-wrap:pretty;animation:fadeUp .6s ease .05s both">Every Assassin's Creed, ranked by the people who actually finished them.</div>
+      <div style="font-size:15px;line-height:1.6;color:#acb2b8;max-width:820px;margin-top:16px;animation:fadeUp .6s ease .12s both">A store-page deep dive across the whole saga on Steam — from the 2007 original and the Ezio trilogy to Shadows and Black Flag Resynced — Steam user ratings, store data, embedded trailers, and long-tail fan sentiment across four axes: <b style="color:#c6d4df">story</b>, <b style="color:#c6d4df">fun</b>, <b style="color:#c6d4df">world</b> and <b style="color:#c6d4df">replay value</b>. Ratings are snapshots (July 20, 2026); pre-2025 titles approximate.</div>
+    </div>
+
+    <div id="ranking" style="max-width:1240px;margin:0 auto;padding:20px 24px 48px">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:4px">
+        <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">The Definitive Fan-Consensus Ranking</div>
+        <div style="font-size:12px;color:#8f98a0">{{ rankHint }}</div>
+      </div>
+      <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin-bottom:12px"></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+        <div style="font-size:11px;color:#556772;text-transform:uppercase;letter-spacing:1px">Rank by:</div>
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+          <div onClick="{{ c.onClick }}" style="cursor:pointer;font-size:12px;font-weight:600;padding:5px 14px;border-radius:2px;background:{{ c.bg }};color:{{ c.color }};transition:background .15s,color .15s">{{ c.label }}</div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{ ranked }}" as="g" hint-placeholder-count="15">
+          <a href="{{ g.anchor }}" style="display:grid;grid-template-columns:56px 154px 1fr 330px 140px;gap:16px;align-items:center;background:rgba(0,0,0,0.2);padding:8px 16px 8px 8px;color:inherit;text-decoration:none;border-radius:2px;transition:background .15s;animation:fadeUp .45s ease {{ g.delay }} both" style-hover="background:#2e4460;text-decoration:none">
+            <div style="font-size:32px;font-weight:700;color:{{ g.rankColor }};text-align:center">{{ g.rankLabel }}</div>
+            <img src="{{ g.img }}" alt="{{ g.title }}" style="width:154px;height:72px;object-fit:cover;display:block">
+            <div>
+              <div style="font-size:16px;font-weight:700;color:#c7d5e0">{{ g.title }}</div>
+              <div style="font-size:12.5px;line-height:1.45;color:#8f98a0;margin-top:3px;text-wrap:pretty">{{ g.blurb }}</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px">
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Story</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.storyW }};background:#ffc82c;transform-origin:left;animation:growBar .8s ease .2s both"></div></div><div style="color:#ffc82c;font-size:11px">{{ g.story }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Fun</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.funW }};background:#66c0f4;transform-origin:left;animation:growBar .8s ease .3s both"></div></div><div style="color:#66c0f4;font-size:11px">{{ g.fun }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>World</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.worldW }};background:#90ba3c;transform-origin:left;animation:growBar .8s ease .4s both"></div></div><div style="color:#90ba3c;font-size:11px">{{ g.world }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Replay</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.replayW }};background:#c586d8;transform-origin:left;animation:growBar .8s ease .5s both"></div></div><div style="color:#c586d8;font-size:11px">{{ g.replay }}</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:13px;font-weight:600;color:{{ g.allColor }}">{{ g.allLabel }}</div>
+              <div style="font-size:11px;color:#556772;margin-top:2px">{{ g.allPct }} of {{ g.allCount }}</div>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div id="games" style="max-width:1240px;margin:0 auto;padding:28px 24px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between">
+      <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">Game Pages</div>
+      <div style="font-size:12px;color:#8f98a0">sorted by: {{ sortLabel }} · change in Tweaks</div>
+    </div>
+    <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:6px 0 24px"></div>
+    <div style="display:flex;flex-direction:column;gap:40px">
+      <sc-for list="{{ games }}" as="g" hint-placeholder-count="3">
+        <div id="{{ g.slug }}" data-screen-label="{{ g.title }}" style="background:linear-gradient(180deg,rgba(62,90,121,0.35),rgba(27,40,56,0.1) 300px);padding:16px 20px 24px;border-radius:4px;animation:fadeUp .5s ease both">
+          <div style="font-size:12px;color:#56707f;margin-bottom:6px">All Games &gt; Action &gt; Assassin's Creed Franchise &gt; <span style="color:#8f98a0">{{ g.short }}</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <div style="font-size:26px;font-weight:700;color:#ffffff">{{ g.title }}</div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="font-size:12px;color:#8f98a0">{{ g.setting }}</div>
+              <div style="font-size:14px;font-weight:700;color:#1b2838;background:{{ g.rankColor }};padding:3px 10px;border-radius:2px">FAN RANK {{ g.rankLabel }}</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 324px;gap:14px">
+            <div>
+              <sc-if value="{{ g.hasYt }}" hint-placeholder-val="{{ true }}">
+                <div style="position:relative;width:100%;aspect-ratio:16/9;background:#000">
+                  <iframe src="{{ g.ytEmbed }}" title="{{ g.title }} trailer" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px">
+                  <sc-for list="{{ g.thumbs }}" as="t" hint-placeholder-count="4">
+                    <img src="{{ t.src }}" onClick="{{ t.open }}" alt="{{ g.short }} gameplay still" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.85;cursor:zoom-in;transition:opacity .2s,transform .2s" style-hover="opacity:1;transform:scale(1.03)">
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ g.noYt }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ g.ytSearch }}" target="_blank" style="position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden" style-hover="text-decoration:none">
+                  <img src="{{ g.img }}" alt="{{ g.title }} key art" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55">
+                  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+                    <div style="width:64px;height:64px;border-radius:50%;background:rgba(23,26,33,0.85);border:2px solid #66c0f4;display:flex;align-items:center;justify-content:center;color:#66c0f4;font-size:22px;padding-left:5px">▶</div>
+                    <div style="font-size:13px;color:#c6d4df">Watch the official trailer on YouTube ↗</div>
+                  </div>
+                </a>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px">
+                  <sc-for list="{{ g.thumbs }}" as="t" hint-placeholder-count="4">
+                    <img src="{{ t.src }}" onClick="{{ t.open }}" alt="{{ g.short }} gameplay still" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.85;cursor:zoom-in;transition:opacity .2s,transform .2s" style-hover="opacity:1;transform:scale(1.03)">
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <img src="{{ g.img }}" onClick="{{ g.openImg }}" alt="{{ g.title }} key art" style="width:100%;display:block;cursor:zoom-in">
+              <div style="font-size:13px;line-height:1.5;color:#c6d4df;text-wrap:pretty">{{ g.snippet }}</div>
+              <div style="display:flex;flex-direction:column;gap:4px;font-size:12px">
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">All Reviews:</span><span style="color:{{ g.allColor }}">{{ g.allLabel }} ({{ g.allCount }})<span style="color:#556772"> — {{ g.allPct }} positive</span></span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Recent Reviews:</span><span style="color:{{ g.recentColor }}">{{ g.recentLabel }}<span style="color:#556772"> — {{ g.recentPct }} positive</span></span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Release Date:</span><span style="color:#8f98a0">{{ g.release }}</span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Developer:</span><span style="color:#66c0f4">{{ g.dev }}</span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Publisher:</span><span style="color:#66c0f4">Ubisoft</span></div>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#556772;text-transform:uppercase;margin-bottom:5px">Popular user-defined tags for this product:</div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px">
+                  <sc-for list="{{ g.tags }}" as="t" hint-placeholder-count="5">
+                    <div style="font-size:11px;padding:2px 8px;background:rgba(103,193,245,0.2);border-radius:2px;color:#67c1f5">{{ t }}</div>
+                  </sc-for>
+                </div>
+              </div>
+              <a href="{{ g.url }}" target="_blank" style="display:block;text-align:center;padding:9px;background:linear-gradient(to right,#75b022 5%,#588a1b 95%);color:#d2efa9;border-radius:2px;font-weight:600;font-size:14px;margin-top:auto" style-hover="background:linear-gradient(to right,#8ed629 5%,#6aa621 95%);color:#ffffff;text-decoration:none">View on Steam ↗</a>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 324px;gap:14px;margin-top:20px">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#ffffff;text-transform:uppercase">About This Game</div>
+              <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:5px 0 10px"></div>
+              <div style="font-size:14px;line-height:1.65;color:#acb2b8;text-wrap:pretty">{{ g.desc }}</div>
+              <div style="font-size:14px;font-weight:700;color:#ffffff;text-transform:uppercase;margin-top:20px">Deep-Dive Fan Sentiment</div>
+              <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:5px 0 10px"></div>
+              <blockquote style="margin:0 0 14px;padding:12px 16px;border-left:3px solid #66c0f4;background:rgba(0,0,0,0.2);font-size:13.5px;line-height:1.55;color:#c6d4df;font-style:italic">{{ g.quote }}</blockquote>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+                <div style="background:rgba(0,0,0,0.2);padding:12px 14px;border-radius:3px">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#66c0f4;margin-bottom:8px;text-transform:uppercase">👍 What fans praise</div>
+                  <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.5;color:#acb2b8">
+                    <div>· {{ g.praise1 }}</div>
+                    <div>· {{ g.praise2 }}</div>
+                    <div>· {{ g.praise3 }}</div>
+                  </div>
+                </div>
+                <sc-if value="{{ showCritiques }}" hint-placeholder-val="{{ true }}">
+                  <div style="background:rgba(0,0,0,0.2);padding:12px 14px;border-radius:3px">
+                    <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#a34c25;margin-bottom:8px;text-transform:uppercase">👎 Valid critiques</div>
+                    <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.5;color:#acb2b8">
+                      <div>· {{ g.crit1 }}</div>
+                      <div>· {{ g.crit2 }}</div>
+                      <div>· {{ g.crit3 }}</div>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+            <div>
+              <div style="background:rgba(0,0,0,0.2);padding:14px 16px;border-radius:3px">
+                <div style="font-size:11px;color:#556772;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Fan Scorecard</div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>Story</div>
+                  <div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.storyW }};background:#ffc82c;transform-origin:left;animation:growBar .8s ease .2s both"></div></div>
+                  <div style="color:#ffc82c;font-size:12px">{{ g.story }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>Fun</div>
+                  <div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.funW }};background:#66c0f4;transform-origin:left;animation:growBar .8s ease .3s both"></div></div>
+                  <div style="color:#66c0f4;font-size:12px">{{ g.fun }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>World</div>
+                  <div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.worldW }};background:#90ba3c;transform-origin:left;animation:growBar .8s ease .4s both"></div></div>
+                  <div style="color:#90ba3c;font-size:12px">{{ g.world }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772">
+                  <div>Replay</div>
+                  <div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.replayW }};background:#c586d8;transform-origin:left;animation:growBar .8s ease .5s both"></div></div>
+                  <div style="color:#c586d8;font-size:12px">{{ g.replay }}</div>
+                </div>
+                <div style="font-size:12.5px;line-height:1.55;color:#8f98a0;margin-top:12px;text-wrap:pretty">{{ g.verdict }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="orders" style="max-width:1240px;margin:0 auto;padding:40px 24px 24px">
+    <div style="display:flex;align-items:baseline;gap:14px">
+      <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">Customized Play Orders</div>
+      <div style="font-size:12px;color:#8f98a0">pick the pathway that matches how you want to experience it</div>
+    </div>
+    <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:6px 0 18px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+      <sc-for list="{{ orders }}" as="o" hint-placeholder-count="3">
+        <div style="background:rgba(0,0,0,0.2);border-radius:3px;padding:16px 18px;animation:fadeUp .5s ease both">
+          <div style="font-size:16px;font-weight:700;color:#ffffff">{{ o.name }}</div>
+          <div style="font-size:12.5px;line-height:1.5;color:#8f98a0;margin:6px 0 14px;text-wrap:pretty">{{ o.why }}</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <sc-for list="{{ o.items }}" as="s" hint-placeholder-count="15">
+              <div style="display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:baseline;border-bottom:1px solid rgba(103,193,245,0.08);padding-bottom:6px">
+                <div style="font-size:11px;color:#66c0f4">{{ s.n }}</div>
+                <div style="font-size:13px;font-weight:600;color:#c6d4df">{{ s.name }}</div>
+                <div style="font-size:11px;color:#556772">{{ s.note }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:14px;background:rgba(103,193,245,0.08);border-radius:3px;padding:14px 18px;font-size:13px;line-height:1.6;color:#acb2b8;text-wrap:pretty"><b style="color:#66c0f4">Short on time?</b> The greatest-hits cut: Black Flag Resynced → Assassin's Creed II → Brotherhood → Origins → Odyssey. Stop whenever — each stands alone, and no prior series knowledge is required for any of them.</div>
+  </div>
+
+  <sc-if value="{{ lightbox }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;background:rgba(0,0,0,0.88);display:flex;align-items:center;justify-content:center;z-index:1000;cursor:zoom-out;animation:fadeIn .2s ease">
+      <img src="{{ lightbox }}" alt="Expanded view" style="max-width:92vw;max-height:92vh;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,0.8)">
+    </div>
+  </sc-if>
+  <a href="#top" title="Back to top" style="position:fixed;right:22px;bottom:22px;z-index:900;width:44px;height:44px;border-radius:50%;background:rgba(23,26,33,0.9);border:1px solid rgba(103,193,245,0.4);color:#67c1f5;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,0.5);transition:background .15s,transform .15s" style-hover="background:#2e4460;transform:translateY(-2px);text-decoration:none">↑</a>
+  <div style="background:#171a21;margin-top:28px">
+    <div style="max-width:1240px;margin:0 auto;padding:22px 24px;font-size:11px;line-height:1.7;color:#556772">Independent fan analysis — not affiliated with or endorsed by Ubisoft or Valve. Assassin's Creed is a trademark of Ubisoft Entertainment. Key art and screenshots © Ubisoft, referenced from public store assets; trailers embedded from official YouTube uploads. Review figures are point-in-time snapshots (July 20, 2026); pre-2025 titles approximate. Story/Fun scorecards are a synthesis of long-tail community sentiment (Steam reviews, r/assassinscreed, community rankings), not official metrics.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;sortBy&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Fan rank&quot;,&quot;Steam rating&quot;,&quot;Release date&quot;],&quot;default&quot;:&quot;Fan rank&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Game pages&quot;},&quot;showCritiques&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Game pages&quot;}}">
+class Component extends DCLogic {
+  state = { rankBy: "Fan rank", lightbox: null, menuOpen: false };
+  renderVals() {
+    const C = { pos: "#66c0f4", mix: "#b9a074", neg: "#a34c25" };
+    const RS = "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3751950/";
+    const rsShot = (h) => RS + h + "/ss_" + h + ".600x338.jpg?t=1783617053";
+    const G = [
+      { rank: 1, slug: "resynced", appid: 3751950, short: "Black Flag Resynced", yt: "U9EmVkQ5v54",
+        imgOverride: RS + "9b046115b1663a4be2b252712328e4f6c162da68/header.jpg?t=1783617053",
+        thumbsOverride: [rsShot("130d0e2086df492205b16fd8c68ecb6a8c1df37a"), rsShot("5de8c44752bdbc724b905b76bc5023bbff57547f"), rsShot("f084448247301f9b445e92ceb202eaa591cf65d1"), rsShot("a79f6dada7c7ca555c1be440793ee46813acf9ca"), rsShot("2fc01441720a7f301b3f0abced79b7d9159cb105"), rsShot("726ad706a4f31a5325d44bb586010802a9d2a799"), rsShot("9553ccbfadad58974d31817949373ce1ac0d8fbf"), rsShot("fdb76ad33ab570b0768f0d3c0ce4f879ceb467d5")],
+        title: "Assassin's Creed Black Flag Resynced", setting: "Caribbean · 1715–1722",
+        release: "Jul 9, 2026", releaseTs: 20260709, dev: "Ubisoft Singapore",
+        snippet: "The iconic solo pirate adventure returns. Sail the Caribbean as Edward Kenway during the Golden Age of Piracy in this faithfully enhanced remake featuring stunning visuals, upgraded gameplay, and new content.",
+        desc: "A ground-up Anvil-engine remake of the 2013 fan favorite: rebuilt combat, parkour and stealth, seamless city docking with no loading screens, ray-traced Caribbean vistas, and new story content including expanded arcs for Blackbeard and Stede Bonnet, three recruitable Jackdaw officers, new shanties, pets and a photo mode. The biggest Steam launch in franchise history (~99K concurrent players day one).",
+        tags: ["Open World", "Pirates", "Action-Adventure", "Naval Combat", "Stealth", "Singleplayer", "Remake"],
+        allLabel: "Mixed", allPct: "~50%", allCount: "56,000+", allColor: C.mix,
+        recentLabel: "Mostly Positive", recentPct: "~72%", recentColor: C.pos,
+        story: 9.2, fun: 9.4, world: 9.0, replay: 8.6,
+        blurb: "The best story and gameplay loop in modern AC, remade. Steam score is a monetization review-bomb, not a verdict on the game.",
+        quote: "Consensus: the game itself is a phenomenal remake of the series' most beloved entry — the Mixed rating is anger at $85 of day-one DLC and in-menu ads, and it's already trending back up post-patch.",
+        praise1: "Edward Kenway's arc — from greedy privateer to Assassin — is still regarded as the franchise's best character story, now deepened with new Caroline scenes",
+        praise2: "Naval combat + shanties + boarding is unanimously called the most fun loop AC ever shipped; the remake's rebuilt combat and no-loading Caribbean make it better",
+        praise3: "Faithful where it counts: modernized parkour/stealth, fixed eavesdropping missions, 84 Metacritic, record 99K+ concurrent Steam players",
+        crit1: "≈$85 of day-one cosmetic/gear DLC (not in the $70 Deluxe) plus in-menu cross-promotion for Shadows triggered a genuine review-bomb",
+        crit2: "Original Abstergo modern-day sections and Freedom Cry DLC were removed — hardcore lore fans consider these real content cuts",
+        crit3: "Launch bugs: cutscenes locked to 30fps with RT settings, weather issues (both patched); some combat tricks from 2013 didn't survive",
+        verdict: "Fan-consensus #1 on pure story + fun. Judge the game, not the launch-week storefront." },
+      { rank: 2, slug: "ac2", appid: 33230, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/33230/ss_dd6a4d319cda32c24a4e16a0a62908e82673f458.600x338.jpg?t=1682004272","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/33230/ss_ef44b9f703f71acfdeb728a497390d397084ee35.600x338.jpg?t=1682004272","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/33230/ss_d3967a58038cc5e59332bb0043ab1ca343112bc6.600x338.jpg?t=1682004272","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/33230/ss_627e52a3466b4932ca3d331db6922d165002edaa.600x338.jpg?t=1682004272"], short: "Assassin's Creed II", yt: "R20-MOOZPpY",
+        title: "Assassin's Creed II", setting: "Renaissance Italy · 1476–1499",
+        release: "Mar 9, 2010 (PC)", releaseTs: 20091117, dev: "Ubisoft Montreal",
+        snippet: "Betrayed by the ruling families of Italy, a young man embarks upon an epic quest for vengeance. Become Ezio Auditore da Firenze and master the art of the Assassins in Renaissance Italy.",
+        desc: "The beloved classic that defined the series: Ezio's decades-spanning revenge arc through Florence, Venice and Tuscany, Leonardo da Vinci as your gadget man, villa renovation at Monteriggioni, and the Creed's philosophy given its definitive voice.",
+        tags: ["Classic", "Renaissance", "Parkour", "Story Rich", "Action-Adventure", "Singleplayer", "Stealth"],
+        allLabel: "Very Positive", allPct: "~93%", allCount: "45,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~93%", recentColor: C.pos,
+        story: 9.4, fun: 8.6, world: 8.8, replay: 8.2,
+        blurb: "The all-time fan favorite: Ezio's origin remains the series' storytelling gold standard, remake rumors be damned.",
+        quote: "Consensus: still the heart of the franchise — Ezio's arc from playboy to master Assassin is the story every later game gets measured against. Ubisoft teasing an Ezio-trilogy remake surprised no one.",
+        praise1: "Ezio Auditore is the franchise's definitive protagonist; the family-vengeance arc lands from the gallows scene to the vault",
+        praise2: "Renaissance Italy — Florence, Venice, the Carnevale — is peak AC atmosphere, with Leonardo the best sidekick in the series",
+        praise3: "Fixed everything about AC1: mission variety, economy, notoriety, and the Monteriggioni villa loop",
+        crit1: "2009 tech: dated visuals, clunky combat, and famously grabby parkour by modern standards",
+        crit2: "Uplay-era DRM and missing DLC sequences (12 and 13 were cut, sold back) left scars",
+        crit3: "Trailing/eavesdropping missions and tailing pacing aged poorly",
+        verdict: "The sentimental #1 for half the fanbase — #2 here only because the remake era hasn't touched it yet." },
+      { rank: 3, slug: "brotherhood", appid: 48190, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/48190/ss_412a6e71dcafa32ba9165d329cbd97e8669e0df4.600x338.jpg?t=1681861086","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/48190/ss_b5fd8f198c7fdaa80e064039abc5b38238a5cef0.600x338.jpg?t=1681861086","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/48190/ss_69a80289cc74d51d1edd016c1fbf9766ea63126b.600x338.jpg?t=1681861086","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/48190/ss_a1ab5dde9d3b5f790f176b591bd43a13c5b18fc6.600x338.jpg?t=1681861086"], short: "Brotherhood", yt: "RVNfLKS_iiw",
+        title: "Assassin's Creed Brotherhood", setting: "Rome · 1499–1507",
+        release: "Mar 22, 2011 (PC)", releaseTs: 20101116, dev: "Ubisoft Montreal",
+        snippet: "Live and breathe as Ezio, now a legendary Master Assassin, in his enduring struggle against the powerful Templar order. Journey into Italy's greatest city, Rome, center of power, greed and corruption.",
+        desc: "Ezio at his peak: rebuild Rome district by district, recruit and train your own Brotherhood of Assassins to call down as living weapons, duel the Borgia, and experience the series' most celebrated finale-to-cliffhanger one-two punch. Multiplayer (now legacy) debuted here.",
+        tags: ["Classic", "Rome", "Story Rich", "Action-Adventure", "Parkour", "Singleplayer", "Stealth"],
+        allLabel: "Very Positive", allPct: "~92%", allCount: "25,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~92%", recentColor: C.pos,
+        story: 8.8, fun: 8.8, world: 8.4, replay: 8.0,
+        blurb: "Ezio's victory lap: the Brotherhood recruit system and one city done perfectly. Many fans' quiet favorite.",
+        quote: "Consensus: the best 'more of a great thing' sequel ever — calling in your trained recruits with a whistle never stops being satisfying, and the Cesare Borgia rivalry gives Ezio his best villain.",
+        praise1: "The Brotherhood recruit system (train, dispatch, call in assassins) is a beloved mechanic the series inexplicably dropped",
+        praise2: "One dense, fully realized Rome beats five shallow cities — Borgia towers made district liberation iconic",
+        praise3: "Cesare and Rodrigo Borgia are top-tier villains; the ending cliffhanger is franchise-legend",
+        crit1: "Full-synchronization mission constraints frustrate more than they challenge",
+        crit2: "Reuses ACII's engine and animations wholesale — it began life as an expansion",
+        crit3: "The famous multiplayer is effectively dead/delisted functionality now",
+        verdict: "Story + fun in near-perfect balance — the Ezio trilogy's mechanical high point." },
+      { rank: 4, slug: "blackflag2013", appid: 242050, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/242050/ss_82453694854272967e6f7c2147ff86f62a2b1408.600x338.jpg?t=1777052740","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/242050/ss_afb6f91bc96b51d0684bb4cbec4389b49dcb96db.600x338.jpg?t=1777052740","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/242050/ss_c2ad7f22e27b8ffab2a896e543a82fc8f6e9a1a7.600x338.jpg?t=1777052740","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/242050/ss_7aa79ce41e1233ff22701281af51b5f0ab51245e.600x338.jpg?t=1777052740"], short: "Black Flag (2013)", yt: "7YnopWO4X_Q",
+        title: "Assassin's Creed IV: Black Flag", setting: "Caribbean · 1715–1722",
+        release: "Nov 19, 2013 (PC)", releaseTs: 20131029, dev: "Ubisoft Montreal",
+        snippet: "The year is 1715. Pirates rule the Caribbean and have established their own lawless Republic. Become Edward Kenway, a young pirate captain, and build a reputation as the greatest pirate of the Golden Age.",
+        desc: "The original beloved pirate epic: the Jackdaw, shanties, naval broadsides, harpooning, tavern brawls and the Abstergo Entertainment modern-day story — the entry fans spent a decade calling the series' best, now remade as Black Flag Resynced (which removed the Abstergo sections and Freedom Cry).",
+        tags: ["Pirates", "Naval Combat", "Open World", "Classic", "Story Rich", "Action-Adventure", "Singleplayer"],
+        allLabel: "Very Positive", allPct: "~94%", allCount: "90,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~92%", recentColor: C.pos,
+        story: 9.0, fun: 9.2, world: 9.0, replay: 8.6,
+        blurb: "The 2013 original still stands on its own: cheaper, complete with Freedom Cry and the Abstergo modern-day story the remake cut.",
+        quote: "Consensus: a decade at or near the top of every fan ranking. With Resynced out, the original remains worth playing for the Abstergo office meta-story, Freedom Cry, and the unfiltered 2013 vibe — at a fraction of the price.",
+        praise1: "Edward's privateer-to-Assassin arc and crew (Adewale! Mary Read!) remain series-best character writing",
+        praise2: "The sailing-shanties-boarding loop was lightning in a bottle — the reason the remake exists",
+        praise3: "Contains what Resynced cut: the Abstergo Entertainment modern-day satire and the powerful Freedom Cry DLC",
+        crit1: "2013 tech: loading screens between cities, last-gen animations, dated tailing missions",
+        crit2: "Land stealth and eavesdropping missions were always the weak half",
+        crit3: "Uplay/Ubisoft Connect wrapper and dead multiplayer components",
+        verdict: "Play this or Resynced for the same masterpiece — this one for completeness and price, the remake for polish." },
+      { rank: 5, slug: "origins", appid: 582160, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/582160/ss_1a0ab42e93e51c48ad9a6bda7f408958e09a43b0.600x338.jpg?t=1777477123","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/582160/ss_c4a4545f51c6836ac11c31427944fc7df813edfb.600x338.jpg?t=1777477123","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/582160/ss_7edc3de6db0e6391158863f766c334c6eab1dbaa.600x338.jpg?t=1777477123","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/582160/ss_fbed28aec9059db9477e9bf8fb2ffa92c3ea9e56.600x338.jpg?t=1777477123"], short: "Origins", yt: "9fZTbPZuRJU",
+        title: "Assassin's Creed Origins", setting: "Ptolemaic Egypt · 49–43 BCE",
+        release: "Oct 27, 2017", releaseTs: 20171027, dev: "Ubisoft Montreal",
+        snippet: "Ancient Egypt, a land of majesty and intrigue, is disappearing in a ruthless fight for power. Unveil dark secrets and forgotten myths as you go back to the one founding moment: the Origins of the Assassin's Brotherhood.",
+        desc: "Play as Bayek of Siwa, protector of Egypt, and experience the birth of the Creed itself. Journey from the pyramids of Giza to the streets of Alexandria in the entry that rebooted the series as an open-world RPG — with a revamped combat system, eagle scouting, and the educational Discovery Tour mode.",
+        tags: ["Open World", "Ancient Egypt", "Action RPG", "Stealth", "Story Rich", "Singleplayer", "Exploration"],
+        allLabel: "Very Positive", allPct: "~86%", allCount: "115,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~88%", recentColor: C.pos,
+        story: 8.8, fun: 8.4, world: 9.2, replay: 7.8,
+        blurb: "Bayek is the fanbase's favorite modern protagonist and Egypt its favorite world. The RPG era's high-water mark for story.",
+        quote: "Consensus: Bayek and Aya's grief-driven story is the emotional peak of the RPG era, and Egypt is the most atmospheric map Ubisoft has ever built.",
+        praise1: "Bayek of Siwa is routinely voted the best modern-era protagonist — a personal revenge story that convincingly founds the Brotherhood",
+        praise2: "Egypt is a stunning, mysterious open world; the Discovery Tour and pyramid interiors are beloved even outside gaming",
+        praise3: "First game of the RPG reboot — fresh combat, meaningful exploration, and a scope that still felt curated rather than bloated",
+        crit1: "Hitbox-based RPG combat felt loose at launch and enemy level-gating frustrated players used to classic AC",
+        crit2: "Side quests are repetitive filler compared to the strong main questline",
+        crit3: "Modern-day segments (Layla) are widely considered the weakest link",
+        verdict: "The story pick of the RPG trilogy — start here if narrative matters most to you." },
+      { rank: 6, slug: "odyssey", appid: 812140, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/812140/ss_0ef33c0f230da6ebac94f5959f0e0a8bbc48cf8a.600x338.jpg?t=1777476997","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/812140/ss_3f8f4a09fb1d69648a8c20aae19ca2924ba275bd.600x338.jpg?t=1777476997","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/812140/ss_6dc9f95cfb6d264c3535b53ce08f36ee07066550.600x338.jpg?t=1777476997","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/812140/ss_458b7cc7392b6fd073bbd679868fd486013cb474.600x338.jpg?t=1777476997"], short: "Odyssey", yt: "6F8L3d_OIE0",
+        title: "Assassin's Creed Odyssey", setting: "Ancient Greece · 431–422 BCE",
+        release: "Oct 5, 2018", releaseTs: 20181005, dev: "Ubisoft Quebec",
+        snippet: "Choose your fate in Ancient Greece. Become a legendary Spartan hero, write your own epic odyssey, and change the fate of the ancient world in an age where every choice matters.",
+        desc: "Become Alexios or Kassandra, a mercenary descendant of Leonidas, in a massive open-world odyssey through the Peloponnesian War — dialogue choices, branching endings, naval exploration, mercenary bounty hunters, and the Cult of Kosmos conspiracy. The biggest and most RPG-heavy entry in the series.",
+        tags: ["Open World", "Ancient Greece", "Action RPG", "Choices Matter", "Naval", "Female Protagonist", "Exploration"],
+        allLabel: "Very Positive", allPct: "~87%", allCount: "180,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~89%", recentColor: C.pos,
+        story: 7.8, fun: 9.0, world: 8.8, replay: 8.8,
+        blurb: "The highest-rated modern AC on Steam. Kassandra + Greece = pure fun, even if purists say it barely feels like AC.",
+        quote: "Consensus: 100+ hours disappear without noticing — Kassandra carries it, Greece is gorgeous, and the moment-to-moment loop is the most purely fun of the RPG era.",
+        praise1: "Kassandra is a top-tier protagonist; her performance and the family storyline land hard",
+        praise2: "The best 'fun-per-hour' in the series: abilities like Spartan Kick, naval battles, mercenary system, and choice-driven quests keep the loop addictive",
+        praise3: "Greece is enormous and beautiful — island-hopping exploration remains a fan favorite",
+        crit1: "Massive bloat: level-gated main quests push players toward grinding (or the XP booster Ubisoft sold, which fans still resent)",
+        crit2: "Purists argue it's a great RPG but barely an Assassin's Creed — stealth and the Creed are afterthoughts",
+        crit3: "Writing quality is uneven across its huge quest count; some endings feel unearned",
+        verdict: "The fun pick. If 'one more island' energy is what you want, nothing in the series matches it." },
+      { rank: 7, slug: "shadows", appid: 3159330, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3159330/7257f31bb96b01f5b596ae5e0fa714319e43d64a/ss_7257f31bb96b01f5b596ae5e0fa714319e43d64a.600x338.jpg?t=1775589420","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3159330/86653e3e54574cb65155452fa6657b7214a8d877/ss_86653e3e54574cb65155452fa6657b7214a8d877.600x338.jpg?t=1775589420","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3159330/dbadf23ede7af4684012bab610ffb52f33fdb9e2/ss_dbadf23ede7af4684012bab610ffb52f33fdb9e2.600x338.jpg?t=1775589420","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3159330/c6b98b5978b0054173b38d5700dc3c9681d0513c/ss_c6b98b5978b0054173b38d5700dc3c9681d0513c.600x338.jpg?t=1775589420"], short: "Shadows", yt: "_JzywR97gUs",
+        title: "Assassin's Creed Shadows", setting: "Feudal Japan · 1579–1584",
+        release: "Mar 20, 2025", releaseTs: 20250320, dev: "Ubisoft Quebec",
+        snippet: "Experience an epic action-adventure story set in feudal Japan! Become a lethal shinobi assassin and powerful legendary samurai as you explore a beautiful open world in a time of chaos.",
+        desc: "Live the intertwined stories of Naoe, an adept shinobi Assassin from Iga, and Yasuke, the legendary African samurai — two radically different playstyles across a breathtaking open world with dynamic seasons, weather, light-and-shadow stealth, and the Claws of Awaji expansion.",
+        tags: ["Feudal Japan", "Open World", "Stealth", "Action RPG", "Dual Protagonists", "Singleplayer", "Story Rich"],
+        allLabel: "Mostly Positive", allPct: "77%", allCount: "15,206", allColor: C.pos,
+        recentLabel: "Mixed", recentPct: "65%", recentColor: C.mix,
+        story: 6.8, fun: 8.4, world: 9.0, replay: 7.6,
+        blurb: "The Japan setting fans begged for, with the best stealth systems of the RPG era — held back by a story most call forgettable.",
+        quote: "Consensus: Naoe's light-and-shadow stealth is the best sneaking the series has ever had and the world is jaw-dropping — but the revenge plot is thin and the endgame grind drags.",
+        praise1: "Naoe's stealth sandbox — hiding in shadows, dousing lights, crawlspaces, grappling hook — is widely called the series' best",
+        praise2: "Feudal Japan with dynamic seasons and weather is a stunning, long-requested setting; Yasuke's samurai combat is a satisfying power fantasy",
+        praise3: "Deep customization (guaranteed assassinations, HUD options) lets classic and RPG fans tune their own experience",
+        crit1: "Story and side quests are the weak point — 'a story to forget' is a common refrain, and comparisons to Ghost of Tsushima sting",
+        crit2: "Endgame padding: level-80 grinds and repetitive castle-clearing sour completionists",
+        crit3: "The two-protagonist split leaves both leads under-developed for some players",
+        verdict: "Fantastic to play, mid to follow. Fun rating high, story rating middling — exactly why it sits mid-table." },
+      { rank: 8, slug: "revelations", appid: 201870, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/201870/ss_28cb1321a03e8cf2af89b2f9ab441380b093db1e.600x338.jpg?t=1739176298","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/201870/ss_08575a6a8651d8e9b159153cc0a8175b7b181345.600x338.jpg?t=1739176298","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/201870/ss_4f86082d2db3066c72a9b80704c7a35d4ad2773b.600x338.jpg?t=1739176298","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/201870/ss_caf06afa8adcfeb836a588e8998ae0bfa0ffd3e1.600x338.jpg?t=1739176298"], short: "Revelations", yt: "DxH9JoS-vg4",
+        title: "Assassin's Creed Revelations", setting: "Constantinople · 1511–1512",
+        release: "Dec 1, 2011 (PC)", releaseTs: 20111115, dev: "Ubisoft Montreal",
+        snippet: "When a man has won all his battles and defeated his enemies, what is left for him to achieve? Ezio Auditore must leave his life behind in search of answers, in search of the truth.",
+        desc: "The Ezio trilogy's elegiac finale: an older Ezio walks Altaïr's footsteps in Constantinople, two legends' stories close in parallel, and the hookblade speeds traversal. 'Embers' energy throughout — quieter, sadder, and beloved for it.",
+        tags: ["Classic", "Constantinople", "Story Rich", "Action-Adventure", "Parkour", "Singleplayer"],
+        allLabel: "Very Positive", allPct: "~90%", allCount: "20,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~90%", recentColor: C.pos,
+        story: 8.2, fun: 7.6, world: 7.8, replay: 7.0,
+        blurb: "The reflective goodbye: Ezio and Altaïr's dual send-off means more to fans than its gameplay ever did.",
+        quote: "Consensus: the weakest Ezio game mechanically and the most emotionally resonant — the Altaïr memory sequences and Ezio's final letter hit harder every year fans get older.",
+        praise1: "Closing both Ezio's and Altaïr's stories in one game gives the classic era true closure",
+        praise2: "Constantinople is an underrated, atmospheric city; the hookblade makes it the fastest classic-era traversal",
+        praise3: "Sofia romance and the 'I am but a conduit' finale rank among the series' best-written moments",
+        crit1: "Den defense tower-defense missions are universally hated (Ubisoft even apologized)",
+        crit2: "Bomb crafting is busywork; third Ezio game in three years showed formula fatigue",
+        crit3: "First-person Desmond puzzle sections divide players sharply",
+        verdict: "Play it for the ending. As a game #8; as a farewell, top three." },
+      { rank: 9, slug: "mirage", appid: 3035570, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3035570/7333a21ec2f874f5b5a09064b1770852bb269b86/ss_7333a21ec2f874f5b5a09064b1770852bb269b86.600x338.jpg?t=1777476848","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3035570/c57033e45330656cda1316de6dbd67bec7a8bcdd/ss_c57033e45330656cda1316de6dbd67bec7a8bcdd.600x338.jpg?t=1777476848","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3035570/94c88c2c51d78930b4f1a9307eb92c3687e2eda8/ss_94c88c2c51d78930b4f1a9307eb92c3687e2eda8.600x338.jpg?t=1777476848","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3035570/623373b7bfa16381e083cd713c9743f1da8bb5ec/ss_623373b7bfa16381e083cd713c9743f1da8bb5ec.600x338.jpg?t=1777476848"], short: "Mirage", yt: "IRNOoOYVn80",
+        title: "Assassin's Creed Mirage", setting: "Abbasid Baghdad · 861 CE",
+        release: "Oct 5, 2023", releaseTs: 20231005, dev: "Ubisoft Bordeaux",
+        snippet: "Experience the story of Basim, a cunning street thief with nightmarish visions seeking answers and justice as he navigates the bustling streets of ninth-century Baghdad.",
+        desc: "A narrative-driven, back-to-basics adventure: one dense city, social stealth, black-box assassinations, pickpocketing and parkour — a deliberate homage to the original 2007 game and a prequel to Valhalla telling how the Assassin Basim got his start.",
+        tags: ["Stealth", "Baghdad", "Action-Adventure", "Parkour", "Singleplayer", "Classic AC", "Story Rich"],
+        allLabel: "Very Positive", allPct: "~82%", allCount: "9,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~84%", recentColor: C.pos,
+        story: 6.9, fun: 7.8, world: 7.8, replay: 6.8,
+        blurb: "The 'return to roots' fans asked for — tight, respectful of your time, genuinely stealth-first. Story is serviceable rather than special.",
+        quote: "Consensus: it actually feels like Assassin's Creed again — a 20-hour stealth game that respects your time — even if the plot is a training montage for Basim rather than a great story in its own right.",
+        praise1: "Stealth-first design works: guards are dangerous, black-box assassinations reward creativity, and Baghdad is dense and lovingly researched",
+        praise2: "Respectful scope — ~20 hours, $50, no bloat — became its defining fan compliment after the 100-hour RPGs",
+        praise3: "Basim's descent (especially for Valhalla players who know where it leads) gives the ending real weight",
+        crit1: "The story is thin and predictable until the finale; side characters are underwritten",
+        crit2: "Combat is deliberately basic — fine for stealth purists, dull for everyone else",
+        crit3: "Parkour and animations reuse Valhalla's engine, so it feels like modern AC cosplaying as classic AC rather than a true throwback",
+        verdict: "The palate cleanser. Best enjoyed right after a big RPG entry — or right before Valhalla for the Basim payoff." },
+      { rank: 11, slug: "syndicate", appid: 368500, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/368500/ss_349dc173bd543fddd7b667253e3429e9565fe098.600x338.jpg?t=1766772262","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/368500/ss_11432237c45e225db89965fed88fa56cd02b0072.600x338.jpg?t=1766772262","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/368500/ss_80c48aa2d827a9864180db0169413046bddb2035.600x338.jpg?t=1766772262","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/368500/ss_851199df5f2f2d44b4a8125e854af27d6204c1b6.600x338.jpg?t=1766772262"], short: "Syndicate", yt: "z_8dvY4o2l8",
+        title: "Assassin's Creed Syndicate", setting: "Victorian London · 1868",
+        release: "Nov 19, 2015 (PC)", releaseTs: 20151119, dev: "Ubisoft Quebec",
+        snippet: "London, 1868. In the heart of the Industrial Revolution, lead your underworld organization and grow your influence to fight those who exploit the less privileged in the name of progress.",
+        desc: "Play as twin Assassins Jacob and Evie Frye, raise the Rooks street gang, and take back the capital from Templar Crawford Starrick — with rope launcher traversal, carriage chases, and a Victorian London that fans still call one of Ubisoft's best cities.",
+        tags: ["Victorian London", "Open World", "Stealth", "Action-Adventure", "Twin Protagonists", "Singleplayer"],
+        allLabel: "Very Positive", allPct: "~81%", allCount: "45,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~83%", recentColor: C.pos,
+        story: 7.2, fun: 7.9, world: 8.2, replay: 6.9,
+        blurb: "The most underrated entry. Charmed banter, a great city, and breezy fun — retroactively beloved after launching in Unity's shadow.",
+        quote: "Consensus: written off in 2015 because of Unity fatigue, now warmly reappraised — the Frye twins' banter and Victorian London make it the comfort-food AC.",
+        praise1: "Jacob and Evie's dynamic is the most charming character writing of the classic era; Evie is a fan favorite",
+        praise2: "Victorian London is dense, atmospheric and vertical; the rope launcher makes traversal effortless fun",
+        praise3: "Launched polished (a pointed contrast to Unity) with self-contained, breezy pacing",
+        crit1: "The main Templar plot is forgettable next to its leads; stakes never feel high",
+        crit2: "Combat is simplistic brawling — mash-friendly and shallow",
+        crit3: "Gang war activities get repetitive across boroughs; the rope launcher trivializes parkour skill",
+        verdict: "Underrated then, comfort classic now. The last hurrah of old-school AC before the RPG reboot." },
+      { rank: 12, slug: "rogue", appid: 311560, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/311560/ss_907bf97f0b1f52e0f16afa2a86eab2d6d8a5c773.600x338.jpg?t=1751968973","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/311560/ss_a1fa7dde874ab03dacfd0dd62633e316d34aa672.600x338.jpg?t=1751968973","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/311560/ss_142c19862c8bb307252dedf7f17cda4eb5f3f2b8.600x338.jpg?t=1751968973","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/311560/ss_221f6e993cdfc946eb1d61129b535d9d18b1c603.600x338.jpg?t=1751968973"], short: "Rogue", yt: "pTjqs-_eAhU",
+        title: "Assassin's Creed Rogue", setting: "North Atlantic · 1752–1760",
+        release: "Mar 10, 2015 (PC)", releaseTs: 20150310, dev: "Ubisoft Sofia",
+        snippet: "18th century, North America. Amidst the chaos and violence of the French and Indian War, Shay Patrick Cormac fearlessly claims his role in the events that will change history.",
+        desc: "Play the other side of the Creed. As Shay, an Assassin who turns Templar after a mission goes catastrophically wrong, hunt your former brothers across the North Atlantic and colonial river valleys — Black Flag's naval gameplay in icy waters, bridging AC III, Black Flag and Unity.",
+        tags: ["Naval Combat", "Templar", "Open World", "Action-Adventure", "Singleplayer", "Historical"],
+        allLabel: "Very Positive", allPct: "~85%", allCount: "12,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~85%", recentColor: C.pos,
+        story: 7.6, fun: 7.2, world: 7.4, replay: 6.5,
+        blurb: "The hidden gem. A short, sharp Templar-perspective story that hardcore lore fans rate far above its 'filler game' reputation.",
+        quote: "Consensus: the most underrated story in the franchise — Shay's fall to the Templars recontextualizes three other games, even if the game itself is openly Black Flag leftovers.",
+        praise1: "Shay's Assassin-to-Templar arc is the boldest narrative swing of the classic era and ties AC III, Black Flag and Unity together",
+        praise2: "Refined Black Flag naval combat in Arctic waters, plus clever assassin-hunter mechanics that turn your own tricks against you",
+        praise3: "Tight length and strong lore payoff make it the connoisseur's pick",
+        crit1: "Openly recycled: reused assets, mechanics and map style from Black Flag with little new",
+        crit2: "Short campaign (~10 hours) padded by collectible bloat",
+        crit3: "Launched same day as Unity on last-gen consoles, so it was orphaned — PC port came months later with no fanfare",
+        verdict: "Play it between Black Flag and Unity — its ending is literally Unity's opening scene." },
+      { rank: 13, slug: "unity", appid: 289650, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/289650/ss_19c1c8d52d714fe8d0a0277c36832b4e0ad5def3.600x338.jpg?t=1773328332","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/289650/ss_d825c8fd7c5472d17732bf3480760dd88924e551.600x338.jpg?t=1773328332","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/289650/ss_42c6e1765549541d5576ec5bdb01cbc45f376444.600x338.jpg?t=1773328332","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/289650/ss_facd76eb6789402e9caea63d0d0b18b84abdabae.600x338.jpg?t=1773328332"], short: "Unity", yt: "41Y8t1IBTlA",
+        title: "Assassin's Creed Unity", setting: "Revolutionary Paris · 1789–1794",
+        release: "Nov 11, 2014", releaseTs: 20141111, dev: "Ubisoft Montreal",
+        snippet: "Paris, 1789. The French Revolution turns a once-magnificent city into a place of terror and chaos. Take your skills to new heights as Arno Dorian and help the people of France carve an entirely new destiny.",
+        desc: "Master the most fluid parkour system the series ever shipped across a jaw-dropping 1:1-scale Paris, with customizable gear, black-box assassinations and 4-player co-op heists — a technical showcase whose crowds and interiors remain unmatched.",
+        tags: ["Parkour", "Paris", "Stealth", "Co-op", "Open World", "Action-Adventure"],
+        allLabel: "Mostly Positive", allPct: "~72%", allCount: "70,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~80%", recentColor: C.pos,
+        story: 6.2, fun: 7.6, world: 8.8, replay: 7.2,
+        blurb: "History's biggest redemption arc: a disastrous 2014 launch, now canonized by fans as the peak of AC parkour and crowd density.",
+        quote: "Consensus: patched and replayed a decade later, Unity's parkour and Paris are unmatched in the entire series — it's the story and the launch memories that keep it out of the top tier.",
+        praise1: "The parkour system is still the community's gold standard — no AC before or since moves like Arno",
+        praise2: "1:1 Paris with thousand-NPC crowds and seamless interiors remains a technical marvel; Notre-Dame alone is iconic",
+        praise3: "Black-box assassinations give real player freedom; the 2019 free giveaway triggered a genuine fan reappraisal",
+        crit1: "Arno's romance-driven story is widely called bland — an Ezio-lite arc that wastes the Revolution setting",
+        crit2: "The 2014 launch (face-glitch bugs, frame drops, companion-app gating) permanently scarred its reputation",
+        crit3: "Still CPU-heavy on PC today; co-op servers are a ghost town",
+        verdict: "Play it for the movement and the city, not the plot. Fun rating carried entirely by traversal." },
+      { rank: 15, slug: "valhalla", appid: 2208920, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2208920/ss_103481084a59b34837113daf27c04679caf743f3.600x338.jpg?t=1754572990","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2208920/ss_e7310b36689ec722d2ea4643efc15bd8fa720c67.600x338.jpg?t=1754572990","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2208920/ss_c3bff917ead50268eb7708ef3bf30e07b58929e9.600x338.jpg?t=1754572990","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2208920/ss_5e527e1e063ef041ca6680f503081274dcc5513a.600x338.jpg?t=1754572990"], short: "Valhalla", yt: "gncCKXqjtaE",
+        title: "Assassin's Creed Valhalla", setting: "Viking-age England · 872–878",
+        release: "Nov 10, 2020 (Steam: Dec 6, 2022)", releaseTs: 20201110, dev: "Ubisoft Montreal",
+        snippet: "Become Eivor, a legendary Viking warrior raised on tales of battle and glory. Explore a dynamic open world set in England's Dark Ages. Raid your enemies, grow your settlement, and earn a place in Valhalla.",
+        desc: "Lead raids from Norway's icy coasts to England's fractured kingdoms, grow your settlement at Ravensthorpe, forge political alliances, and dual-wield your way into Anglo-Saxon history — the best-selling AC ever, and the longest, with three expansions including Dawn of Ragnarök.",
+        tags: ["Vikings", "Open World", "Action RPG", "Settlement Building", "Mythology", "Singleplayer"],
+        allLabel: "Mixed", allPct: "68%", allCount: "14,206", allColor: C.mix,
+        recentLabel: "Mixed", recentPct: "68%", recentColor: C.mix,
+        story: 6.5, fun: 6.8, world: 7.8, replay: 6.2,
+        blurb: "Commercially the biggest, critically fine, but the fanbase's poster child for bloat — a 60-hour game inside a 130-hour box.",
+        quote: "Consensus: great raids, great settlement, great Eivor — buried under endless regional arcs that outstay their welcome. The game fans most often admit they never finished.",
+        praise1: "Viking fantasy delivered: raids, flytings, settlement building and the Norse mythology arcs are genuinely loved",
+        praise2: "Eivor is a strong lead, and Basim's storyline delivers one of the series' biggest lore bombs",
+        praise3: "Enormous post-launch support — three expansions including the massive Dawn of Ragnarök",
+        crit1: "Bloat is the defining complaint: repetitive regional story arcs stretch the main quest past 60+ hours",
+        crit2: "It's the least 'Assassin' AC — stealth and Hidden Ones content is a side dish to Viking power fantasy",
+        crit3: "Aggressive MTX store, late Steam port, and a 68% Mixed rating reflect lingering goodwill damage",
+        verdict: "Fun in its first 30 hours; the ranking punishes the next 70. Best played in seasons, not sittings." },
+      { rank: 14, slug: "ac1", appid: 15100, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/15100/0000003837.600x338.jpg?t=1602600542","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/15100/0000003838.600x338.jpg?t=1602600542","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/15100/0000003839.600x338.jpg?t=1602600542","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/15100/0000003840.600x338.jpg?t=1602600542"], short: "Assassin's Creed", yt: "nKjatZ24edM",
+        title: "Assassin's Creed: Director's Cut", setting: "The Holy Land · 1191",
+        release: "Apr 9, 2008", releaseTs: 20071113, dev: "Ubisoft Montreal",
+        snippet: "The Third Crusade is tearing the Holy Land apart. As Altaïr ibn-La'Ahad, a disgraced Master Assassin, redeem yourself by hunting nine men whose deaths will change the course of the war.",
+        desc: "Where it all began: Jerusalem, Acre and Damascus in 1191, the Animus framing device, social stealth invented from scratch, and Altaïr's nine-target redemption. Revolutionary in 2007, skeleton-bare today — and lore-essential forever.",
+        tags: ["Classic", "Crusades", "Stealth", "Parkour", "Action-Adventure", "Singleplayer"],
+        allLabel: "Mostly Positive", allPct: "~77%", allCount: "20,000+", allColor: C.pos,
+        recentLabel: "Mostly Positive", recentPct: "~78%", recentColor: C.pos,
+        story: 7.2, fun: 6.2, world: 7.8, replay: 5.8,
+        blurb: "The revolutionary skeleton: historic, atmospheric, and famously repetitive. Respected far more than replayed.",
+        quote: "Consensus: a genuinely visionary premise executed as nine near-identical missions — everyone agrees it invented something great and almost no one finishes a replay. The rumored AC1 remake is the most-requested project in the fandom.",
+        praise1: "Altaïr's arrogance-to-wisdom arc and the Al Mualim twist still hold up; the ending is an all-time cliffhanger",
+        praise2: "The Crusades-era cities drip with atmosphere no sequel quite recaptured",
+        praise3: "Invented the parkour/social-stealth/eagle-vision vocabulary every later game speaks",
+        crit1: "Nine assassinations, one identical loop: eavesdrop, pickpocket, interrogate, kill — repetition defines it",
+        crit2: "Rough PC port: no checkpoints mid-memory, dated controls, occasional crashes",
+        crit3: "Combat reduces to counter-spam; side content is flag-collecting",
+        verdict: "Lore homework with flashes of brilliance. Watch a recap or push through — then ACII rewards you." },
+      { rank: 16, slug: "ac3r", appid: 911400, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/911400/ss_3c0ef60ea9a2f72df176af41811dde6c5867c6c6.600x338.jpg?t=1692034844","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/911400/ss_ab1d62e4bcf7123f5797b16cd7c7e2984a470cb2.600x338.jpg?t=1692034844","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/911400/ss_63cd3caea8cbe8881aadd73a98a334a77d320f3a.600x338.jpg?t=1692034844","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/911400/ss_377fecbea5be7a09ba9b5de5f1914c03eb2ad72d.600x338.jpg?t=1692034844"], short: "III Remastered", yt: "L46CJlp9_E0",
+        title: "Assassin's Creed III Remastered", setting: "Colonial America · 1754–1783",
+        release: "Mar 29, 2019 (orig. 2012)", releaseTs: 20190329, dev: "Ubisoft Barcelona",
+        snippet: "Relive the American Revolution or experience it for the first time in Assassin's Creed III Remastered, with enhanced graphics and improved gameplay mechanics. Includes Assassin's Creed Liberation Remastered and all solo DLC.",
+        desc: "As Connor (Ratonhnhaké:ton), a Mohawk Assassin caught between two worlds, fight for liberty across bustling city streets and chaotic battlefields — remastered in 4K/HDR with higher-resolution textures, a reworked lighting engine, gameplay tweaks, and the wild Tyranny of King Washington DLC included.",
+        tags: ["American Revolution", "Open World", "Action-Adventure", "Remaster", "Naval", "Singleplayer"],
+        allLabel: "Mixed", allPct: "~64%", allCount: "4,500+", allColor: C.mix,
+        recentLabel: "Mixed", recentPct: "~66%", recentColor: C.mix,
+        story: 7.0, fun: 5.8, world: 6.8, replay: 5.5,
+        blurb: "A divisive game wrapped in a divisive remaster — washed-out faces and old frustrations intact, though Haytham and the Homestead still shine.",
+        quote: "Consensus: AC III's story is better than its 2012 reputation — Haytham is a series-best villain — but the remaster's waxy character lighting and untouched pacing problems earned its Mixed score honestly.",
+        praise1: "Haytham Kenway's opening act is an all-time series highlight, and Connor's tragic perspective has been warmly re-evaluated",
+        praise2: "The Homestead side content and the debut of naval combat (Black Flag's blueprint) remain genuinely great",
+        praise3: "Bundle value: Liberation Remastered and all DLC (including the wild Tyranny of King Washington) included",
+        crit1: "The remaster's new lighting makes faces look worse than the 2012 original — the single most common review complaint",
+        crit2: "Slow 6-hour tutorial prologue and mission design full of instant-fail conditions were not modernized",
+        crit3: "Connor's stoicism and the abrupt ending still split the fanbase",
+        verdict: "Near the bottom for fun, not for story. Worth it for Haytham, the Homestead, and lore completionists." },
+      { rank: 10, slug: "freedomcry", appid: 277590, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/277590/ss_42bd3cd7b54ac6269b7771889b0b7a9b818d5d1c.600x338.jpg?t=1747656414","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/277590/ss_53c4c79145939f5635dd083213cb58b8d729b932.600x338.jpg?t=1747656414","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/277590/ss_e46c06be6e686b42a0072aabba81eaf3d9aa1aa9.600x338.jpg?t=1747656414","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/277590/ss_71d4d9711132c91afed56c7087dab587e73ac170.600x338.jpg?t=1747656414"], short: "Freedom Cry", yt: "WKLQbvIoTUQ",
+        title: "Assassin's Creed Freedom Cry", setting: "Port-au-Prince, Haiti · 1735",
+        release: "Feb 25, 2014", releaseTs: 20140225, dev: "Ubisoft Quebec",
+        snippet: "Play as Adewale, an ex-slave turned Assassin, fighting for freedom in Port-au-Prince with the help of his own pirate crew.",
+        desc: "The standalone Black Flag chapter that outgrew its DLC roots: Adewale — Edward Kenway's former quartermaster — wages a personal war on the slave trade in 18th-century Haiti. Short, focused, and carrying the heaviest subject matter the series has touched.",
+        tags: ["Action", "Adventure", "Assassins", "Open World", "Pirates", "Stealth"],
+        allLabel: "Mostly Positive", allPct: "~74%", allCount: "1,100+", allColor: C.pos, recentLabel: "Mostly Positive", recentPct: "~73%", recentColor: C.pos,
+        story: 7.6, fun: 7.4, world: 7.4, replay: 6.2,
+        blurb: "The standalone Adewale chapter: Black Flag's systems in service of the series' boldest story.",
+        quote: "Consensus: the best protagonist the series ever gave only four hours to. The liberation theme is handled with real weight, and freeing plantations feels meaningfully different from collecting flags. Fans just wanted more of it.",
+        praise1: "Adewale is a fan-favorite lead — a story about freedom the series never told before or since",
+        praise2: "Naval combat and the machete/blunderbuss kit carry Black Flag's best systems forward",
+        praise3: "Tight 4-6 hour arc with zero filler — a complete story in one sitting",
+        crit1: "Short — full-game price sensitivity made fans wait for sales",
+        crit2: "Reuses Black Flag's engine and mission templates wholesale",
+        crit3: "The liberation side-loop gets repetitive if you chase 100%",
+        verdict: "The hidden gem of the Kenway era. Play it straight after Black Flag." },
+      { rank: 17, slug: "liberation", appid: 260210, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/260210/ss_f024ce101cd5ecdc2d62badc1cc8e39fae71b144.600x338.jpg?t=1747655342","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/260210/ss_0c199018cd0e3c80136ef35358be15c278c03bcc.600x338.jpg?t=1747655342","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/260210/ss_154b5ab3df1b83932a128d14df5378c71e4c3c21.600x338.jpg?t=1747655342","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/260210/ss_06bb7fd14b312d069cf97f33cdcddea51dd80d3b.600x338.jpg?t=1747655342"], short: "Liberation HD", yt: "zfpfhztOBVI",
+        title: "Assassin's Creed Liberation HD", setting: "New Orleans · 1765–1777",
+        release: "Jan 15, 2014 (orig. 2012)", releaseTs: 20140115, dev: "Ubisoft Sofia",
+        snippet: "As Aveline de Grandpré, the series' first female Assassin lead, fight for freedom in Spanish-colonial New Orleans and the Louisiana bayou.",
+        desc: "The PlayStation Vita chapter remastered for PC: Aveline — daughter of a French merchant and an African mother — works the streets, high society and swamps of New Orleans through a persona system that changes how the city treats her. Historically fascinating, technically humble.",
+        tags: ["Action", "Female Protagonist", "Open World", "Stealth", "Adventure", "Assassins"],
+        allLabel: "Mixed", allPct: "~48%", allCount: "1,300+", allColor: C.mix, recentLabel: "Mixed", recentPct: "~60%", recentColor: C.mix,
+        story: 6.4, fun: 6.2, world: 6.8, replay: 5.4,
+        blurb: "Aveline's handheld adventure on PC: a pioneering protagonist stuck in a Vita-shaped port.",
+        quote: "Consensus: Aveline and New Orleans deserve a full game; this isn't quite it. The persona system is genuinely clever, but the handheld origins show in mission design, and the PC port shipped rough. Fans grade the ideas high and the execution mixed.",
+        praise1: "Aveline — the series' first female lead — and the untouched New Orleans setting",
+        praise2: "The persona system (Lady, Slave, Assassin disguises) changes guard behavior and mission routes",
+        praise3: "Bayou traversal and ship missions add real variety for a handheld-born game",
+        crit1: "Vita-scale mission design feels thin next to its console siblings",
+        crit2: "The PC port launched with control and stutter issues that were never fully cleaned up",
+        crit3: "Story beats are compressed — key characters enter and exit in minutes",
+        verdict: "For series completionists and Aveline fans. The 48% is about the port, not her." }
+    ];
+    const mkT = (u) => ({ src: u, open: () => this.setState({ lightbox: u.replace(".600x338.", ".1920x1080.") }) });
+    const enrich = (g) => ({ ...g,
+      openImg: () => this.setState({ lightbox: g.imgOverride || "https://cdn.cloudflare.steamstatic.com/steam/apps/" + g.appid + "/header.jpg" }),
+      anchor: "#" + g.slug,
+      img: g.imgOverride || "https://cdn.cloudflare.steamstatic.com/steam/apps/" + g.appid + "/header.jpg",
+      url: "https://store.steampowered.com/app/" + g.appid + "/",
+      hasYt: !!g.yt, noYt: !g.yt,
+      ytEmbed: g.yt ? "https://www.youtube.com/embed/" + g.yt : "",
+      ytSearch: "https://www.youtube.com/results?search_query=" + encodeURIComponent(g.title + " official trailer"),
+      thumbs: (g.thumbsOverride || g.shots || (g.yt ? ["https://img.youtube.com/vi/" + g.yt + "/hq1.jpg", "https://img.youtube.com/vi/" + g.yt + "/hq2.jpg", "https://img.youtube.com/vi/" + g.yt + "/hq3.jpg", "https://img.youtube.com/vi/" + g.yt + "/hqdefault.jpg"] : [])).map(mkT),
+      rankLabel: "#" + g.rank, rankColor: g.rank <= 3 ? "#ffc82c" : "#8f98a0",
+      delay: (Math.min(g.rank, 12) * 0.04) + "s",
+      storyW: (g.story * 10) + "%", funW: (g.fun * 10) + "%", worldW: (g.world * 10) + "%", replayW: (g.replay * 10) + "%",
+      story: g.story.toFixed(1), fun: g.fun.toFixed(1), world: g.world.toFixed(1), replay: g.replay.toFixed(1) });
+    const all = G.map(enrich);
+    const rb = this.state.rankBy;
+    const dims = { "Story": "story", "Fun": "fun", "World": "world", "Replay value": "replay" };
+    let ranked = [...all];
+    if (rb === "Fan rank") ranked.sort((a, b) => b.rank - a.rank);
+    else if (rb === "Steam rating") ranked.sort((a, b) => parseInt(b.allPct.replace(/\D/g, "")) - parseInt(a.allPct.replace(/\D/g, "")));
+    else ranked.sort((a, b) => parseFloat(b[dims[rb]]) - parseFloat(a[dims[rb]]));
+    const chips = ["Fan rank", "Story", "Fun", "World", "Replay value", "Steam rating"].map((d) => ({
+      label: d, onClick: () => this.setState({ rankBy: d }),
+      bg: d === rb ? "linear-gradient(90deg,#67c1f5,#417a9b)" : "rgba(103,193,245,0.15)",
+      color: d === rb ? "#ffffff" : "#67c1f5" }));
+    const rankHint = rb === "Fan rank" ? "#17 → #1 · story + fun weighting" : "best first · sorted by " + rb.toLowerCase();
+    const sortBy = this.props.sortBy ?? "Fan rank";
+    let games = [...all];
+    if (sortBy === "Steam rating") games.sort((a, b) => parseInt(b.allPct.replace(/\D/g, "")) - parseInt(a.allPct.replace(/\D/g, "")));
+    else if (sortBy === "Release date") games.sort((a, b) => b.releaseTs - a.releaseTs);
+    else games.sort((a, b) => a.rank - b.rank);
+    const orders = [
+      { name: "Chronological Historical Order", why: "Walk history forward — from the Peloponnesian War to Victorian London. Best for players who care about the settings above all.",
+        items: [
+          { n: "01", name: "Odyssey", note: "431 BCE" }, { n: "02", name: "Origins", note: "49 BCE" },
+          { n: "03", name: "Mirage", note: "861 CE" }, { n: "04", name: "Valhalla", note: "872" },
+          { n: "05", name: "Assassin's Creed", note: "1191" }, { n: "06", name: "Assassin's Creed II", note: "1476" },
+          { n: "07", name: "Brotherhood", note: "1499" }, { n: "08", name: "Revelations", note: "1511" },
+          { n: "09", name: "Shadows", note: "1579" }, { n: "10", name: "Black Flag Resynced", note: "1715 · or the 2013 original" },
+          { n: "11", name: "Rogue", note: "1752" }, { n: "12", name: "III Remastered", note: "1754" },
+          { n: "13", name: "Unity", note: "1789" }, { n: "14", name: "Syndicate", note: "1868" }
+        ] },
+      { name: "Modern-Day Lore Order", why: "Follow the Animus-side meta-story the way it unfolded. Rogue's epilogue is literally Unity's opening; Resynced's modern day continues directly from Shadows, so it goes last.",
+        items: [
+          { n: "01", name: "Assassin's Creed", note: "Desmond begins" }, { n: "02", name: "Assassin's Creed II", note: "Desmond arc" },
+          { n: "03", name: "Brotherhood", note: "Desmond arc" }, { n: "04", name: "Revelations", note: "Desmond arc" },
+          { n: "05", name: "III Remastered", note: "Desmond finale" }, { n: "06", name: "Black Flag (2013)", note: "Abstergo era" },
+          { n: "07", name: "Rogue", note: "→ Unity setup" }, { n: "08", name: "Unity", note: "Helix era" },
+          { n: "09", name: "Syndicate", note: "Helix era" }, { n: "10", name: "Origins", note: "Layla arc" },
+          { n: "11", name: "Odyssey", note: "Layla arc" }, { n: "12", name: "Valhalla", note: "Layla + Basim" },
+          { n: "13", name: "Mirage", note: "Basim prequel" }, { n: "14", name: "Shadows", note: "Animus Hub" },
+          { n: "15", name: "Black Flag Resynced", note: "continues Shadows" }
+        ] },
+      { name: "Best Gameplay Progression", why: "Save the best for last — each game should feel like an upgrade on the one before it, ending on the two strongest all-round entries.",
+        items: [
+          { n: "01", name: "Assassin's Creed", note: "the origin" }, { n: "02", name: "III Remastered", note: "the rough patch" },
+          { n: "03", name: "Rogue", note: "naval taster" }, { n: "04", name: "Revelations", note: "classic wind-down" },
+          { n: "05", name: "Syndicate", note: "classic-era polish" }, { n: "06", name: "Unity", note: "peak parkour" },
+          { n: "07", name: "Valhalla", note: "RPG onboarding" }, { n: "08", name: "Mirage", note: "stealth reset" },
+          { n: "09", name: "Assassin's Creed II", note: "the heart" }, { n: "10", name: "Brotherhood", note: "Ezio's peak" },
+          { n: "11", name: "Origins", note: "RPG done right" }, { n: "12", name: "Odyssey", note: "peak fun" },
+          { n: "13", name: "Shadows", note: "peak stealth" }, { n: "14", name: "Black Flag (2013)", note: "the legend" },
+          { n: "15", name: "Black Flag Resynced", note: "the summit" }
+        ] }
+    ];
+    const mo = this.state.menuOpen; return { menuOpen: mo, toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), bar1: mo ? "translateY(6px) rotate(45deg)" : "none", bar2: mo ? "0" : "1", bar3: mo ? "translateY(-6px) rotate(-45deg)" : "none", menuMaxH: mo ? "300px" : "0px", menuOpacity: mo ? "1" : "0", ranked, games, orders, chips, rankHint, lightbox: this.state.lightbox, closeLightbox: () => this.setState({ lightbox: null }), sortLabel: sortBy, showCritiques: this.props.showCritiques ?? true };
+  }
+}
+</script>
+</body>
+</html>

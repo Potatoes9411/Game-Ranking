@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+html{scroll-behavior:smooth;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes growBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+body{margin:0;background:#1b2838;color:#c6d4df;font-family:'Motiva Sans',Arial,Helvetica,sans-serif;}
+a{color:#66c0f4;text-decoration:none;}
+a:hover{color:#a4d7f5;}
+::selection{background:#54a5d4;color:#fff;}
+</style>
+</helmet>
+<div id="top" style="min-width:1100px;background:#1b2838">
+  <div style="background:#171a21">
+    <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px">
+      <div style="display:flex;align-items:baseline;gap:16px">
+        <div style="font-size:22px;font-weight:700;letter-spacing:1px;color:#dcdedf;text-transform:uppercase">Game Ranking System</div>
+        <div style="font-size:11px;color:#8f98a0;text-transform:uppercase;letter-spacing:1px">fan-consensus edition · July 2026</div>
+      </div>
+      <div style="display:flex;gap:24px;font-size:14px;text-transform:uppercase;letter-spacing:.5px">
+        <a href="#ranking" style="color:#b8b6b4" style-hover="color:#ffffff;text-decoration:none">Ranking</a>
+        <a href="#games" style="color:#b8b6b4" style-hover="color:#ffffff;text-decoration:none">Game Pages</a>
+        <a href="#orders" style="color:#b8b6b4" style-hover="color:#ffffff;text-decoration:none">Play Orders</a>
+      </div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding:0 24px 12px">
+      <div onClick="{{ toggleMenu }}" style="display:inline-flex;align-items:center;gap:10px;cursor:pointer;padding:7px 12px;border-radius:2px;background:rgba(103,193,245,0.15);transition:background .15s" style-hover="background:rgba(103,193,245,0.3)">
+        <div style="display:flex;flex-direction:column;gap:4px;width:18px">
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:transform .3s ease;transform:{{ bar1 }}"></div>
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:opacity .25s ease;opacity:{{ bar2 }}"></div>
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:transform .3s ease;transform:{{ bar3 }}"></div>
+        </div>
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#67c1f5">Franchises · Far Cry</div>
+      </div>
+      <div style="overflow:hidden;max-height:{{ menuMaxH }};opacity:{{ menuOpacity }};transition:max-height .35s ease,opacity .3s ease">
+        <div style="display:flex;flex-direction:column;gap:2px;padding-top:8px;width:300px">
+        <a href="AC%20Fan%20Ranking%20Storefront%20v2.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Assassin's Creed</a>
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:linear-gradient(90deg,#67c1f5,#417a9b);color:#ffffff">Far Cry — you are here</div>
+        <a href="Mafia%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Mafia</a>
+        <a href="Resident%20Evil%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Resident Evil</a>
+        <a href="Tomb%20Raider%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Tomb Raider</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="background:linear-gradient(180deg,#2e4460 0%,#1b2838 420px)">
+    <div style="max-width:1240px;margin:0 auto;padding:48px 24px 28px">
+      <div style="font-size:12px;color:#66c0f4;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;animation:fadeUp .5s ease both">9 games · story × fun × world × replay · what the fanbase actually thinks</div>
+      <div style="font-size:44px;font-weight:700;line-height:1.1;color:#ffffff;max-width:880px;text-wrap:pretty;animation:fadeUp .6s ease .05s both">Every Far Cry, ranked by the people who actually finished them.</div>
+      <div style="font-size:15px;line-height:1.6;color:#acb2b8;max-width:820px;margin-top:16px;animation:fadeUp .6s ease .12s both">A store-page deep dive across the whole series — from Crytek's 2004 original through Blood Dragon to Far Cry 6 — Steam user ratings, store data, embedded trailers, and long-tail fan sentiment across four axes: <b style="color:#c6d4df">story</b>, <b style="color:#c6d4df">fun</b>, <b style="color:#c6d4df">world</b> and <b style="color:#c6d4df">replay value</b>. Ratings are snapshots (July 20, 2026); older titles approximate.</div>
+    </div>
+
+    <div id="ranking" style="max-width:1240px;margin:0 auto;padding:20px 24px 48px">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:4px">
+        <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">The Definitive Fan-Consensus Ranking</div>
+        <div style="font-size:12px;color:#8f98a0">{{ rankHint }}</div>
+      </div>
+      <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin-bottom:12px"></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+        <div style="font-size:11px;color:#556772;text-transform:uppercase;letter-spacing:1px">Rank by:</div>
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+          <div onClick="{{ c.onClick }}" style="cursor:pointer;font-size:12px;font-weight:600;padding:5px 14px;border-radius:2px;background:{{ c.bg }};color:{{ c.color }}">{{ c.label }}</div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{ ranked }}" as="g" hint-placeholder-count="9">
+          <a href="{{ g.anchor }}" style="display:grid;grid-template-columns:56px 154px 1fr 330px 140px;gap:16px;align-items:center;background:rgba(0,0,0,0.2);padding:8px 16px 8px 8px;color:inherit;text-decoration:none;border-radius:2px;transition:background .15s;animation:fadeUp .45s ease {{ g.delay }} both" style-hover="background:#2e4460;text-decoration:none">
+            <div style="font-size:30px;font-weight:700;color:{{ g.rankColor }};text-align:center">{{ g.rankLabel }}</div>
+            <img src="{{ g.img }}" alt="{{ g.title }}" style="width:154px;height:72px;object-fit:cover;display:block">
+            <div>
+              <div style="font-size:16px;font-weight:700;color:#c7d5e0">{{ g.title }}</div>
+              <div style="font-size:12.5px;line-height:1.45;color:#8f98a0;margin-top:3px;text-wrap:pretty">{{ g.blurb }}</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px">
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Story</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.storyW }};background:#ffc82c;transform-origin:left;animation:growBar .8s ease .2s both"></div></div><div style="color:#ffc82c;font-size:11px">{{ g.story }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Fun</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.funW }};background:#66c0f4;transform-origin:left;animation:growBar .8s ease .3s both"></div></div><div style="color:#66c0f4;font-size:11px">{{ g.fun }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>World</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.worldW }};background:#90ba3c;transform-origin:left;animation:growBar .8s ease .4s both"></div></div><div style="color:#90ba3c;font-size:11px">{{ g.world }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Replay</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.replayW }};background:#c586d8;transform-origin:left;animation:growBar .8s ease .5s both"></div></div><div style="color:#c586d8;font-size:11px">{{ g.replay }}</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:13px;font-weight:600;color:{{ g.allColor }}">{{ g.allLabel }}</div>
+              <div style="font-size:11px;color:#556772;margin-top:2px">{{ g.allPct }} of {{ g.allCount }}</div>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div id="games" style="max-width:1240px;margin:0 auto;padding:28px 24px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between">
+      <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">Game Pages</div>
+      <div style="font-size:12px;color:#8f98a0">sorted by: {{ sortLabel }} · change in Tweaks</div>
+    </div>
+    <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:6px 0 24px"></div>
+    <div style="display:flex;flex-direction:column;gap:40px">
+      <sc-for list="{{ games }}" as="g" hint-placeholder-count="3">
+        <div id="{{ g.slug }}" data-screen-label="{{ g.title }}" style="background:linear-gradient(180deg,rgba(62,90,121,0.35),rgba(27,40,56,0.1) 300px);padding:16px 20px 24px;border-radius:4px;animation:fadeUp .5s ease both">
+          <div style="font-size:12px;color:#56707f;margin-bottom:6px">All Games &gt; Action &gt; Far Cry Franchise &gt; <span style="color:#8f98a0">{{ g.short }}</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <div style="font-size:26px;font-weight:700;color:#ffffff">{{ g.title }}</div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="font-size:12px;color:#8f98a0">{{ g.setting }}</div>
+              <div style="font-size:14px;font-weight:700;color:#1b2838;background:{{ g.rankColor }};padding:3px 10px;border-radius:2px">FAN RANK {{ g.rankLabel }}</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 324px;gap:14px">
+            <div>
+              <div style="position:relative;width:100%;aspect-ratio:16/9;background:#000">
+                <iframe src="{{ g.ytEmbed }}" title="{{ g.title }} trailer" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px">
+                <sc-for list="{{ g.thumbs }}" as="t" hint-placeholder-count="4">
+                  <img src="{{ t.src }}" onClick="{{ t.open }}" alt="{{ g.short }} gameplay still" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.85;cursor:zoom-in;transition:opacity .2s,transform .2s" style-hover="opacity:1;transform:scale(1.03)">
+                </sc-for>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <img src="{{ g.img }}" onClick="{{ g.openImg }}" alt="{{ g.title }} key art" style="width:100%;display:block;cursor:zoom-in">
+              <div style="font-size:13px;line-height:1.5;color:#c6d4df;text-wrap:pretty">{{ g.snippet }}</div>
+              <div style="display:flex;flex-direction:column;gap:4px;font-size:12px">
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">All Reviews:</span><span style="color:{{ g.allColor }}">{{ g.allLabel }} ({{ g.allCount }})<span style="color:#556772"> — {{ g.allPct }} positive</span></span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Recent Reviews:</span><span style="color:{{ g.recentColor }}">{{ g.recentLabel }}<span style="color:#556772"> — {{ g.recentPct }} positive</span></span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Release Date:</span><span style="color:#8f98a0">{{ g.release }}</span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Developer:</span><span style="color:#66c0f4">{{ g.dev }}</span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Publisher:</span><span style="color:#66c0f4">Ubisoft</span></div>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#556772;text-transform:uppercase;margin-bottom:5px">Popular user-defined tags for this product:</div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px">
+                  <sc-for list="{{ g.tags }}" as="t" hint-placeholder-count="5">
+                    <div style="font-size:11px;padding:2px 8px;background:rgba(103,193,245,0.2);border-radius:2px;color:#67c1f5">{{ t }}</div>
+                  </sc-for>
+                </div>
+              </div>
+              <a href="{{ g.url }}" target="_blank" style="display:block;text-align:center;padding:9px;background:linear-gradient(to right,#75b022 5%,#588a1b 95%);color:#d2efa9;border-radius:2px;font-weight:600;font-size:14px;margin-top:auto" style-hover="background:linear-gradient(to right,#8ed629 5%,#6aa621 95%);color:#ffffff;text-decoration:none">View on Steam ↗</a>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 324px;gap:14px;margin-top:20px">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#ffffff;text-transform:uppercase">About This Game</div>
+              <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:5px 0 10px"></div>
+              <div style="font-size:14px;line-height:1.65;color:#acb2b8;text-wrap:pretty">{{ g.desc }}</div>
+              <div style="font-size:14px;font-weight:700;color:#ffffff;text-transform:uppercase;margin-top:20px">Deep-Dive Fan Sentiment</div>
+              <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:5px 0 10px"></div>
+              <blockquote style="margin:0 0 14px;padding:12px 16px;border-left:3px solid #66c0f4;background:rgba(0,0,0,0.2);font-size:13.5px;line-height:1.55;color:#c6d4df;font-style:italic">{{ g.quote }}</blockquote>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+                <div style="background:rgba(0,0,0,0.2);padding:12px 14px;border-radius:3px">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#66c0f4;margin-bottom:8px;text-transform:uppercase">👍 What fans praise</div>
+                  <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.5;color:#acb2b8">
+                    <div>· {{ g.praise1 }}</div>
+                    <div>· {{ g.praise2 }}</div>
+                    <div>· {{ g.praise3 }}</div>
+                  </div>
+                </div>
+                <sc-if value="{{ showCritiques }}" hint-placeholder-val="{{ true }}">
+                  <div style="background:rgba(0,0,0,0.2);padding:12px 14px;border-radius:3px">
+                    <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#a34c25;margin-bottom:8px;text-transform:uppercase">👎 Valid critiques</div>
+                    <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.5;color:#acb2b8">
+                      <div>· {{ g.crit1 }}</div>
+                      <div>· {{ g.crit2 }}</div>
+                      <div>· {{ g.crit3 }}</div>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+            <div>
+              <div style="background:rgba(0,0,0,0.2);padding:14px 16px;border-radius:3px">
+                <div style="font-size:11px;color:#556772;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Fan Scorecard</div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>Story</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.storyW }};background:#ffc82c;transform-origin:left;animation:growBar .8s ease .2s both"></div></div><div style="color:#ffc82c;font-size:12px">{{ g.story }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>Fun</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.funW }};background:#66c0f4;transform-origin:left;animation:growBar .8s ease .3s both"></div></div><div style="color:#66c0f4;font-size:12px">{{ g.fun }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>World</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.worldW }};background:#90ba3c;transform-origin:left;animation:growBar .8s ease .4s both"></div></div><div style="color:#90ba3c;font-size:12px">{{ g.world }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772">
+                  <div>Replay</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.replayW }};background:#c586d8;transform-origin:left;animation:growBar .8s ease .5s both"></div></div><div style="color:#c586d8;font-size:12px">{{ g.replay }}</div>
+                </div>
+                <div style="font-size:12.5px;line-height:1.55;color:#8f98a0;margin-top:12px;text-wrap:pretty">{{ g.verdict }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="orders" style="max-width:1240px;margin:0 auto;padding:40px 24px 24px">
+    <div style="display:flex;align-items:baseline;gap:14px">
+      <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">Customized Play Orders</div>
+      <div style="font-size:12px;color:#8f98a0">pick the pathway that matches how you want to experience it</div>
+    </div>
+    <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:6px 0 18px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+      <sc-for list="{{ orders }}" as="o" hint-placeholder-count="3">
+        <div style="background:rgba(0,0,0,0.2);border-radius:3px;padding:16px 18px;animation:fadeUp .5s ease both">
+          <div style="font-size:16px;font-weight:700;color:#ffffff">{{ o.name }}</div>
+          <div style="font-size:12.5px;line-height:1.5;color:#8f98a0;margin:6px 0 14px;text-wrap:pretty">{{ o.why }}</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <sc-for list="{{ o.items }}" as="s" hint-placeholder-count="9">
+              <div style="display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:baseline;border-bottom:1px solid rgba(103,193,245,0.08);padding-bottom:6px">
+                <div style="font-size:11px;color:#66c0f4">{{ s.n }}</div>
+                <div style="font-size:13px;font-weight:600;color:#c6d4df">{{ s.name }}</div>
+                <div style="font-size:11px;color:#556772">{{ s.note }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:14px;background:rgba(103,193,245,0.08);border-radius:3px;padding:14px 18px;font-size:13px;line-height:1.6;color:#acb2b8;text-wrap:pretty"><b style="color:#66c0f4">Short on time?</b> The greatest-hits cut: Far Cry 3 → Far Cry 5 → Far Cry 4. Each is standalone — villain, island, chaos. Stop whenever.</div>
+  </div>
+
+  <sc-if value="{{ lightbox }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;background:rgba(0,0,0,0.88);display:flex;align-items:center;justify-content:center;z-index:1000;cursor:zoom-out;animation:fadeIn .2s ease">
+      <img src="{{ lightbox }}" alt="Expanded view" style="max-width:92vw;max-height:92vh;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,0.8)">
+    </div>
+  </sc-if>
+  <a href="#top" title="Back to top" style="position:fixed;right:22px;bottom:22px;z-index:900;width:44px;height:44px;border-radius:50%;background:rgba(23,26,33,0.9);border:1px solid rgba(103,193,245,0.4);color:#67c1f5;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,0.5);transition:background .15s,transform .15s" style-hover="background:#2e4460;transform:translateY(-2px);text-decoration:none">↑</a>
+  <div style="background:#171a21;margin-top:28px">
+    <div style="max-width:1240px;margin:0 auto;padding:22px 24px;font-size:11px;line-height:1.7;color:#556772">Independent fan analysis — not affiliated with or endorsed by Ubisoft or Valve. Far Cry is a trademark of Ubisoft Entertainment. Key art © Ubisoft, referenced from public store assets; trailers embedded from YouTube. Review figures are point-in-time snapshots (July 20, 2026), approximate for older titles. Scorecards are a synthesis of long-tail community sentiment, not official metrics.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;sortBy&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Fan rank&quot;,&quot;Steam rating&quot;,&quot;Release date&quot;],&quot;default&quot;:&quot;Fan rank&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Game pages&quot;},&quot;showCritiques&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Game pages&quot;}}">
+class Component extends DCLogic {
+  state = { rankBy: "Fan rank", lightbox: null, menuOpen: false };
+  renderVals() {
+    const C = { pos: "#66c0f4", mix: "#b9a074", neg: "#a34c25" };
+    const G = [
+      { rank: 1, slug: "fc3", appid: 220240, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/220240/ss_eed79518c510b7b8ce6fce9d1c350bfcea530993.600x338.jpg?t=1781619366","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/220240/ss_83af36773eb0393144cfefa80ceb6baf5c608cf7.600x338.jpg?t=1781619366","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/220240/ss_ea2c0211c7c9d64264b40d715ba0822db96da42c.600x338.jpg?t=1781619366","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/220240/ss_b318ad7c388f9a2d2d9afa1c35789e130f46333e.600x338.jpg?t=1781619366"], short: "Far Cry 3", yt: "i2c1f_RDgGg",
+        title: "Far Cry 3", setting: "Rook Islands · Tropics",
+        release: "Nov 29, 2012", releaseTs: 20121129, dev: "Ubisoft Montreal",
+        snippet: "Discover the dark secrets of a lawless island ruled by violence and take the fight to the enemy as you try to escape. You'll need more than luck to escape alive.",
+        desc: "Stranded on a tropical island run by pirates and mercenaries, Jason Brody must rescue his friends and escape — by any means necessary. The game that defined the modern Far Cry formula: outposts, towers, crafting, a skill tree inked as a tattoo, and Vaas Montenegro, one of gaming's most iconic villains. Did I ever tell you the definition of insanity?",
+        tags: ["Open World", "FPS", "Action", "Stealth", "Singleplayer", "Story Rich", "Co-op"],
+        allLabel: "Overwhelmingly Positive", allPct: "~95%", allCount: "90,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~94%", recentColor: C.pos,
+        story: 8.8, fun: 9.0, world: 8.2, replay: 8.4,
+        blurb: "Still the fan-consensus king. Vaas, the insanity speech, and the tightest loop the series ever had.",
+        quote: "Consensus: over a decade later this is still the benchmark — every later Far Cry gets measured against Vaas and loses. The formula was new here, and it's never felt this fresh since.",
+        praise1: "Vaas Montenegro is routinely voted one of the greatest villains in gaming; Jason's descent into violence gives the story real teeth",
+        praise2: "The outpost/tower loop was revolutionary in 2012 — liberating camps silently with a bow remains peak Far Cry",
+        praise3: "Tight pacing and a contained map: the fun-per-hour never dips across ~20 hours",
+        crit1: "Vaas exits the story too early; the second island and Hoyt are a noticeable drop",
+        crit2: "Aged tech: 2012 shooting feel, dated AI, and a port that needs patches on modern PCs",
+        crit3: "The tower-climbing formula it invented is now the series' most mocked trope — it started here",
+        verdict: "The one everyone compares the rest to. Story and fun in balance no sequel has matched." },
+      { rank: 2, slug: "fc4", appid: 298110, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/298110/ss_ba2f250b4986a7b6aa5133bba13b2004c410d68b.600x338.jpg?t=1778697412","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/298110/ss_bc4db88cc60dbbf1b33347ea7a84752f1e256480.600x338.jpg?t=1778697412","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/298110/ss_dafab79021e112001f0cdb2b20121d99585e35ca.600x338.jpg?t=1778697412","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/298110/ss_2e7b8e01e12b4932b83b802318d8aae5eb59bacb.600x338.jpg?t=1778697412"], short: "Far Cry 4", yt: "tBgATntnzRY",
+        title: "Far Cry 4", setting: "Kyrat · Himalayas",
+        release: "Nov 18, 2014", releaseTs: 20141118, dev: "Ubisoft Montreal",
+        snippet: "Hidden in the towering Himalayas lies Kyrat, a country steeped in tradition and violence. You are Ajay Ghale. Traveling to Kyrat to fulfill your mother's dying wish, you find yourself caught in a civil war to overthrow the oppressive regime of dictator Pagan Min.",
+        desc: "Fight the Royal Army with an arsenal from grenade launchers to elephant-back rampages, co-op chaos across an open Himalayan world, gyrocopters, honey badgers, and one of the series' best villains — a dictator who mostly just wants you to come to dinner.",
+        tags: ["Open World", "FPS", "Action", "Co-op", "Adventure", "Singleplayer", "Sandbox"],
+        allLabel: "Very Positive", allPct: "~88%", allCount: "55,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~89%", recentColor: C.pos,
+        story: 7.8, fun: 8.4, world: 8.4, replay: 7.8,
+        blurb: "FC3's formula polished and relocated to the Himalayas. Pagan Min charms; elephants deliver.",
+        quote: "Consensus: 'Far Cry 3.5' as a compliment — Kyrat is gorgeous, Pagan Min is magnetic in his limited screen time, and riding an elephant through an outpost never gets old.",
+        praise1: "Pagan Min is a fan-favorite villain — genuinely funny and menacing, with the famous 15-minute secret ending",
+        praise2: "Kyrat's verticality (gyrocopter, wingsuit, grapple) makes it the most fun map to traverse in the series",
+        praise3: "Full campaign co-op and the Shangri-La sequences add real variety",
+        crit1: "Openly iterative — systems, UI and mission design are lifted straight from FC3",
+        crit2: "Pagan Min is barely in the game; the Golden Path leaders you actually deal with are less interesting",
+        crit3: "Collectible bloat and repetitive side content set the template for later excess",
+        verdict: "The safest pick after FC3: same highs, bigger world, slightly less soul." },
+      { rank: 3, slug: "fc5", appid: 552520, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/552520/ss_a52c732d62a26d20bcfb0525929178749392f4fc.600x338.jpg?t=1762190084","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/552520/ss_64406d71653c589377e8c589ece9e3941b6fff50.600x338.jpg?t=1762190084","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/552520/ss_5b5701cb9cc39b661d6a2903a97e0bb75eb2a6c6.600x338.jpg?t=1762190084","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/552520/ss_60894d685a0f3488ceaf0592625fc904aa2bfeb1.600x338.jpg?t=1762190084"], short: "Far Cry 5", yt: "oxyE3djTc98",
+        title: "Far Cry 5", setting: "Hope County, Montana · USA",
+        release: "Mar 27, 2018", releaseTs: 20180327, dev: "Ubisoft Montreal",
+        snippet: "Welcome to Hope County, Montana, land of the free and the brave, but also home to a fanatical doomsday cult known as The Project at Eden's Gate. Stand up to cult leader Joseph Seed and spark the fires of resistance.",
+        desc: "Liberate a stunning slice of rural America with a friend, a bear named Cheeseburger, or a plane — dynamic resistance systems, fishing, full co-op, and an arsenal of guns-for-hire. The best-selling Far Cry ever, with the series' most divisive ending.",
+        tags: ["Open World", "FPS", "Co-op", "Action", "America", "Sandbox", "Singleplayer"],
+        allLabel: "Very Positive", allPct: "~88%", allCount: "190,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~87%", recentColor: C.pos,
+        story: 7.0, fun: 8.6, world: 8.6, replay: 8.0,
+        blurb: "The fun pick: gorgeous Montana, perfect co-op chaos, Cheeseburger the bear — dragged down by forced kidnappings and that ending.",
+        quote: "Consensus: the sandbox is the series' best — Hope County with a buddy is pure joy — but the story fights you, literally yanking you out of play for scripted kidnappings, and the ending still makes people angry.",
+        praise1: "Hope County is the most beautiful, densest map in the franchise, and the guns/fangs-for-hire system (Boomer! Cheeseburger!) is beloved",
+        praise2: "Full-campaign co-op turns it into the best chaos generator in the series",
+        praise3: "Joseph Seed is genuinely unsettling — the cult aesthetic and 'Amazing Grace' set-pieces stick with people",
+        crit1: "Forced kidnapping missions interrupt free play whenever a region's resistance meter fills — the single most hated design choice in the series",
+        crit2: "The ending (both of them) is widely considered a slap in the face after 30 hours of resistance-building",
+        crit3: "Story themes tease more than they deliver; the Seed siblings' regions get repetitive",
+        verdict: "Play it for the sandbox and co-op, not for closure. Fun ceiling: series-best." },
+      { rank: 4, slug: "blooddragon", appid: 233270, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/233270/ss_4670702422e948a9666c29814ac6cfdb941c5a4a.600x338.jpg?t=1752169303","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/233270/ss_ec219fdc637cf6e740bcafae01c484bafd6b55bf.600x338.jpg?t=1752169303","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/233270/ss_032dc44cef8ff4d33bdd53f68bb7358f2173b963.600x338.jpg?t=1752169303","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/233270/ss_040958f3839e7d1c3ae50c76200d0891c5ca6883.600x338.jpg?t=1752169303"], short: "Blood Dragon", yt: "zbe5DS_ZU04",
+        title: "Far Cry 3: Blood Dragon", setting: "Neon future of 2007 · VHS apocalypse",
+        release: "May 1, 2013", releaseTs: 20130501, dev: "Ubisoft Montreal",
+        snippet: "The year is 2007. It is the future. As Sergeant Rex 'Power' Colt, a Mark IV Cyber-Commando, you must get the girl, kill the baddies, and save the world — in glorious neon.",
+        desc: "A standalone 80s-action-movie fever dream built on FC3: laser guns, cyber-sharks, Michael Biehn one-liners, a synthwave Power Glove soundtrack, and the titular blood dragons — the most beloved spin-off Ubisoft ever shipped, credited with kicking off the neon-retro wave.",
+        tags: ["Cyberpunk", "80s", "FPS", "Comedy", "Standalone", "Cult Classic", "Synthwave"],
+        allLabel: "Overwhelmingly Positive", allPct: "~95%", allCount: "25,000+", allColor: C.pos,
+        recentLabel: "Overwhelmingly Positive", recentPct: "~95%", recentColor: C.pos,
+        story: 7.0, fun: 8.6, world: 7.4, replay: 7.6,
+        blurb: "The cult classic: six hours of pure neon joy with the highest Steam rating in the franchise.",
+        quote: "Consensus: the funniest thing Ubisoft ever made — a perfect parody with a perfect soundtrack that knows exactly when to end. Fans have demanded a sequel for a decade straight.",
+        praise1: "Michael Biehn's Rex Colt and the VHS-tutorial gags land every joke; the Power Glove soundtrack is legendary",
+        praise2: "Blood dragons as roaming super-predators you can turn on enemy bases is inspired sandbox design",
+        praise3: "Tight and cheap: a complete, polished experience with zero bloat — the anti-open-world-fatigue game",
+        crit1: "Short (~6 hours) with a small map — more expansion than full game",
+        crit2: "Deliberately shallow mechanically; the joke carries more weight than the systems",
+        crit3: "Permanent night and neon palette can wear on the eyes in long sessions",
+        verdict: "Highest fun-per-minute in the series. The fan-rank #4 with the #1 Steam score." },
+      { rank: 5, slug: "fc2", appid: 19900, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/19900/0000004532.600x338.jpg?t=1709317476","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/19900/0000004533.600x338.jpg?t=1709317476","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/19900/0000004534.600x338.jpg?t=1709317476","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/19900/0000004535.600x338.jpg?t=1709317476"], short: "Far Cry 2", yt: "gf5h4co4Ydc",
+        title: "Far Cry 2", setting: "Unnamed African nation · 2008",
+        release: "Oct 21, 2008", releaseTs: 20081021, dev: "Ubisoft Montreal",
+        snippet: "Caught between two rival factions in war-torn Africa, you are sent to take out 'The Jackal', a mysterious arms dealer who has rekindled the conflict.",
+        desc: "The immersive-sim outlier: malaria attacks, jamming rusty guns, dynamic fire propagation, buddy rescue systems, and a bleak Heart of Darkness tone. Dismissed in 2008, canonized since — game designers cite it constantly, and its systems remain unmatched in the series.",
+        tags: ["Open World", "FPS", "Immersive Sim", "Africa", "Atmospheric", "Singleplayer", "Cult Classic"],
+        allLabel: "Mostly Positive", allPct: "~79%", allCount: "12,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~84%", recentColor: C.pos,
+        story: 6.8, fun: 7.0, world: 8.6, replay: 7.4,
+        blurb: "The designers' favorite: brutal, systemic, decades ahead of its time — and famously hostile to casual fun.",
+        quote: "Consensus: the most interesting Far Cry and the least comfortable one — fire that spreads, guns that jam, malaria that strikes mid-firefight. Half the fanbase calls it the secret best entry; the other half quit at the second respawning checkpoint.",
+        praise1: "Systemic depth no sequel matched: propagating fire, degrading weapons, buddy rescues, physical maps and GPS",
+        praise2: "The Jackal is the series' most philosophically interesting antagonist; the ending is stone-cold brutal",
+        praise3: "Africa's savanna at dusk remains one of the most atmospheric open worlds ever shipped",
+        crit1: "Instantly-respawning guard posts and constant malaria interruptions are legendarily annoying",
+        crit2: "Missions are repetitive two-faction busywork; the story is thin connective tissue",
+        crit3: "No fast travel worth using — expect long, ambushed drives everywhere",
+        verdict: "An acquired taste that ages upward. World score elite, patience required." },
+      { rank: 6, slug: "primal", appid: 371660, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/371660/ss_d820e20568ae777eda44fdebe23690e1e5c3d3a0.600x338.jpg?t=1772640435","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/371660/ss_ba889584f1312c18efc11b8bbea916a9e118272a.600x338.jpg?t=1772640435","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/371660/ss_308b86502c1ca398a3f47995ab7a13ff8f0f2050.600x338.jpg?t=1772640435","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/371660/ss_80e2245daaa7180e4c84f4399285af8a4e3a2137.600x338.jpg?t=1772640435"], short: "Primal", yt: "NWlOtBV5zO0",
+        title: "Far Cry Primal", setting: "Oros · 10,000 BCE",
+        release: "Mar 1, 2016 (PC)", releaseTs: 20160301, dev: "Ubisoft Montreal",
+        snippet: "The award-winning Far Cry franchise that stormed the tropics and the Himalayas now enters the original fight for humanity's survival with its innovative open-world sandbox gameplay, bringing together massive beasts, breathtaking environments, and unpredictable savage encounters.",
+        desc: "Play as Takkar, a hunter who becomes the Beast Master: tame sabretooth tigers, ride mammoths, and unite the Wenja tribe in Stone Age Oros. No guns, no vehicles — clubs, bows, spears, and a fully constructed proto-language spoken by every character.",
+        tags: ["Open World", "Survival", "Stone Age", "Action-Adventure", "Crafting", "Singleplayer", "Atmospheric"],
+        allLabel: "Very Positive", allPct: "~83%", allCount: "30,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~84%", recentColor: C.pos,
+        story: 6.2, fun: 7.4, world: 8.0, replay: 6.4,
+        blurb: "The boldest experiment: beast-taming in the Stone Age. Fans respect it more than they replay it.",
+        quote: "Consensus: taming a sabretooth and sending it into a camp is a top-five franchise moment — but with no guns, no vehicles and a thin story, the loop wears out before the map does.",
+        praise1: "The Beast Master system is genuinely fresh — owl scouting and predator companions change how every encounter plays",
+        praise2: "Oros is atmospheric and hostile; night actually feels dangerous, and the invented Wenja language is a remarkable commitment",
+        praise3: "Proof the formula works without firearms — melee/bow combat is more tactile than any other entry",
+        crit1: "Villains and story are the series' thinnest — Ull and Batari get a fraction of Vaas/Pagan's development",
+        crit2: "Reuses FC4's map topology beneath the new skin, which fans noticed immediately",
+        crit3: "Progression flattens once you've tamed the apex beasts; little reason to return after the credits",
+        verdict: "A fascinating detour. World and novelty carry it; story and replay hold it back." },
+      { rank: 7, slug: "fc6", appid: 2369390, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2369390/ss_65c6467467795423bb959aa2c76ad2659f6553cd.600x338.jpg?t=1781619334","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2369390/ss_195eb286dad05d3b9e56f22eafacce7efe9c9ebf.600x338.jpg?t=1781619334","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2369390/ss_8bf4118728c0df8340c665329b78e428ed0a7c9f.600x338.jpg?t=1781619334","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2369390/ss_b0fa07116df319216ac4a4e7855a4c4a1d224bd0.600x338.jpg?t=1781619334"], short: "Far Cry 6", yt: "DFze21M_O6s",
+        title: "Far Cry 6", setting: "Yara · Caribbean",
+        release: "Oct 7, 2021 (Steam: 2023)", releaseTs: 20211007, dev: "Ubisoft Toronto",
+        snippet: "Welcome to Yara, a tropical paradise frozen in time. As the dictator of Yara, Antón Castillo is intent on restoring his nation back to its former glory by any means, with his son, Diego, following in his bloody footsteps. Become a guerrilla and ignite the revolution.",
+        desc: "Play as Dani Rojas and liberate Yara with makeshift 'Resolver' weapons, a backpack that fires homing rockets, rideable horses, and amigos like Chorizo the dachshund — with Giancarlo Esposito as the dictator Antón Castillo in the series' biggest world.",
+        tags: ["Open World", "FPS", "Action", "Guerrilla", "Co-op", "Singleplayer", "Revolution"],
+        allLabel: "Mostly Positive", allPct: "~74%", allCount: "60,000+", allColor: C.pos,
+        recentLabel: "Mostly Positive", recentPct: "~75%", recentColor: C.pos,
+        story: 6.5, fun: 7.2, world: 8.2, replay: 6.6,
+        blurb: "Esposito menaces, Yara dazzles, but formula fatigue peaked here — fans call it the series on autopilot.",
+        quote: "Consensus: Giancarlo Esposito deserved a tighter game — Yara is huge and gorgeous, Chorizo is a national treasure, but by hour 20 you've seen every idea it has, and Castillo is barely in it.",
+        praise1: "Antón Castillo's scenes (especially with Diego) are the best-acted in the franchise",
+        praise2: "Yara is the biggest, prettiest map yet, and Resolver weapons + Supremo backpacks inject welcome absurdity",
+        praise3: "Quality-of-life wins: weapon swapping anywhere, no forced towers, seamless co-op",
+        crit1: "Formula fatigue is the defining complaint — the loop is unchanged since 2012 and it shows",
+        crit2: "The story wastes Esposito: long stretches of unremarkable guerrilla busywork between his scenes",
+        crit3: "RPG-lite gear levels and bullet-sponge enemies frustrated series veterans; the ending divides again",
+        verdict: "A competent greatest-hits package. World score high, everything else mid." },
+      { rank: 8, slug: "fc1", appid: 13520, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/13520/0000003757.600x338.jpg?t=1602602361","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/13520/0000003758.600x338.jpg?t=1602602361","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/13520/0000003759.600x338.jpg?t=1602602361","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/13520/0000003760.600x338.jpg?t=1602602361"], short: "Far Cry", yt: "axHGJjh1_oU",
+        title: "Far Cry (2004)", setting: "South Pacific archipelago · 2004",
+        release: "Mar 23, 2004", releaseTs: 20040323, dev: "Crytek",
+        snippet: "The one that started it all. Ex-Special Forces skipper Jack Carver searches a stunning tropical archipelago for a missing journalist — and finds mercenaries, mutants and a mad scientist.",
+        desc: "Crytek's 2004 landmark: jaw-dropping draw distances, open-ended jungle firefights against genuinely smart mercenaries, and the infamous Trigen mutants. A technical marvel that founded the franchise before Ubisoft Montreal took it in-house.",
+        tags: ["FPS", "Classic", "Tropical", "Open-Ended", "Singleplayer", "Sci-fi"],
+        allLabel: "Mostly Positive", allPct: "~79%", allCount: "8,000+", allColor: C.pos,
+        recentLabel: "Mostly Positive", recentPct: "~78%", recentColor: C.pos,
+        story: 5.8, fun: 7.2, world: 7.6, replay: 6.4,
+        blurb: "The 2004 pioneer: revolutionary then, rough now. Respected as history more than replayed for fun.",
+        quote: "Consensus: in 2004 nothing looked or played like it — the open jungle firefights still hold up. Then the Trigens show up, the difficulty spikes into the stratosphere, and modern players tap out.",
+        praise1: "The first half's open-ended jungle combat against flanking mercenary AI is still genuinely great",
+        praise2: "A landmark of PC graphics history — CryEngine's island vistas defined a generation",
+        praise3: "Binoculars-and-plan approach seeded the DNA every sequel built on",
+        crit1: "The Trigen mutant half turns a smart shooter into a cheap corridor horror slog",
+        crit2: "Brutal old-school difficulty spikes and checkpoint scarcity",
+        crit3: "No controller support, dated systems, and it shares nothing but a name with the Ubisoft formula",
+        verdict: "For franchise historians. Play the first half, savor it, forgive the second." },
+      { rank: 9, slug: "newdawn", appid: 939960, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/939960/ss_14d17774c8843fa0a7f44c1afadb5258af8b450d.600x338.jpg?t=1750925197","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/939960/ss_7a80ba40c596387f98ab6ae7438e8739cd4fe586.600x338.jpg?t=1750925197","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/939960/ss_2fff582b3d3fc721c2f4a7d329fb63e15d09899c.600x338.jpg?t=1750925197","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/939960/ss_6627af432ce20020477ef29cb8dd4a02e76a4b32.600x338.jpg?t=1750925197"], short: "New Dawn", yt: "qHqLuuaIvoU",
+        title: "Far Cry New Dawn", setting: "Hope County · 17 years after the bombs",
+        release: "Feb 15, 2019", releaseTs: 20190215, dev: "Ubisoft Montreal",
+        snippet: "Dive into a transformed vibrant post-apocalyptic Hope County, Montana, 17 years after a global nuclear catastrophe. Fight for survival in a lawless frontier where Highwaymen roam and everyone fends for themselves.",
+        desc: "A direct sequel to Far Cry 5: rebuild Prosperity, take on the twin warlords Mickey and Lou, run Expeditions across post-nuke America, and face the return of a changed Joseph Seed — a shorter, brighter, light-RPG spin on Hope County.",
+        tags: ["Post-apocalyptic", "Open World", "FPS", "Action", "Co-op", "Singleplayer"],
+        allLabel: "Mostly Positive", allPct: "~73%", allCount: "25,000+", allColor: C.pos,
+        recentLabel: "Mostly Positive", recentPct: "~74%", recentColor: C.pos,
+        story: 5.8, fun: 6.8, world: 7.0, replay: 6.0,
+        blurb: "A $40 expansion-sized epilogue. Pleasant, pretty, forgettable — the fanbase's least-discussed entry.",
+        quote: "Consensus: the superbloom Hope County looks lovely and the outpost-escalation idea is clever, but the twins are the series' weakest villains and the whole thing evaporates from memory within a week.",
+        praise1: "Escalating outposts (recapture at higher difficulty for better loot) is a genuinely good idea fans want back",
+        praise2: "The pastel post-apocalypse is a striking, underrated look — and it resolves FC5's cliffhanger",
+        praise3: "Short and honest: 15 hours, budget-priced, with co-op throughout",
+        crit1: "Mickey and Lou are flat, one-note villains — a painful drop after Joseph Seed",
+        crit2: "Light-RPG damage tiers (enemy health bars, weapon ranks) clash with Far Cry's grounded shooting",
+        crit3: "Reused FC5 map with fewer regions; Expeditions are repetitive teleport-missions",
+        verdict: "For FC5 completionists. Lowest stakes, lowest scores, still decent fun in co-op." }
+    ];
+    const mkT = (u) => ({ src: u, open: () => this.setState({ lightbox: u.replace(".600x338.", ".1920x1080.") }) });
+    const enrich = (g) => ({ ...g,
+      openImg: () => this.setState({ lightbox: g.imgOverride || "https://cdn.cloudflare.steamstatic.com/steam/apps/" + g.appid + "/header.jpg" }),
+      anchor: "#" + g.slug,
+      img: g.imgOverride || "https://cdn.cloudflare.steamstatic.com/steam/apps/" + g.appid + "/header.jpg",
+      url: g.urlOverride || "https://store.steampowered.com/app/" + g.appid + "/",
+      ytEmbed: "https://www.youtube.com/embed/" + g.yt,
+      thumbs: (g.thumbsOverride || g.shots || ["https://img.youtube.com/vi/" + g.yt + "/hq1.jpg", "https://img.youtube.com/vi/" + g.yt + "/hq2.jpg", "https://img.youtube.com/vi/" + g.yt + "/hq3.jpg", "https://img.youtube.com/vi/" + g.yt + "/hqdefault.jpg"]).map(mkT),
+      rankLabel: "#" + g.rank, rankColor: g.rank <= 3 ? "#ffc82c" : "#8f98a0",
+      hasYt: !!g.yt, noYt: !g.yt,
+      ytSearch: "https://www.youtube.com/results?search_query=" + encodeURIComponent(g.title + " official trailer"),
+      delay: (g.rank * 0.04) + "s",
+      storyW: (g.story * 10) + "%", funW: (g.fun * 10) + "%", worldW: (g.world * 10) + "%", replayW: (g.replay * 10) + "%",
+      story: g.story.toFixed(1), fun: g.fun.toFixed(1), world: g.world.toFixed(1), replay: g.replay.toFixed(1) });
+    const all = G.map(enrich);
+    const rb = this.state.rankBy;
+    const dims = { "Story": "story", "Fun": "fun", "World": "world", "Replay value": "replay" };
+    let ranked = [...all];
+    if (rb === "Fan rank") ranked.sort((a, b) => b.rank - a.rank);
+    else if (rb === "Steam rating") ranked.sort((a, b) => parseInt(b.allPct.replace(/\D/g, "")) - parseInt(a.allPct.replace(/\D/g, "")));
+    else ranked.sort((a, b) => parseFloat(b[dims[rb]]) - parseFloat(a[dims[rb]]));
+    const chips = ["Fan rank", "Story", "Fun", "World", "Replay value", "Steam rating"].map((d) => ({
+      label: d, onClick: () => this.setState({ rankBy: d }),
+      bg: d === rb ? "linear-gradient(90deg,#67c1f5,#417a9b)" : "rgba(103,193,245,0.15)",
+      color: d === rb ? "#ffffff" : "#67c1f5" }));
+    const rankHint = rb === "Fan rank" ? "#9 → #1 · story + fun weighting" : "best first · sorted by " + rb.toLowerCase();
+    const sortBy = this.props.sortBy ?? "Fan rank";
+    let games = [...all];
+    if (sortBy === "Steam rating") games.sort((a, b) => parseInt(b.allPct.replace(/\D/g, "")) - parseInt(a.allPct.replace(/\D/g, "")));
+    else if (sortBy === "Release date") games.sort((a, b) => b.releaseTs - a.releaseTs);
+    else games.sort((a, b) => a.rank - b.rank);
+    const orders = [
+      { name: "Chronological Timeline Order", why: "Walk the world's history forward — from the Stone Age to the post-nuclear frontier. FC6's Yara sits apart from the Montana timeline.",
+        items: [
+          { n: "01", name: "Primal", note: "10,000 BCE" }, { n: "02", name: "Far Cry (2004)", note: "2004" },
+          { n: "03", name: "Far Cry 2", note: "2008" }, { n: "04", name: "Far Cry 3", note: "2012" },
+          { n: "05", name: "Blood Dragon", note: "'the future' of 2007" }, { n: "06", name: "Far Cry 4", note: "2014" },
+          { n: "07", name: "Far Cry 5", note: "2018" }, { n: "08", name: "Far Cry 6", note: "2021 · Yara" },
+          { n: "09", name: "New Dawn", note: "2035" }
+        ] },
+      { name: "Villain-First Order", why: "Far Cry lives and dies by its antagonists — meet them in descending order of menace, ending with the experiments.",
+        items: [
+          { n: "01", name: "Far Cry 3", note: "Vaas" }, { n: "02", name: "Far Cry 4", note: "Pagan Min" },
+          { n: "03", name: "Far Cry 5", note: "Joseph Seed" }, { n: "04", name: "Far Cry 2", note: "the Jackal" },
+          { n: "05", name: "Far Cry 6", note: "Antón Castillo" }, { n: "06", name: "Blood Dragon", note: "Sloan" },
+          { n: "07", name: "Primal", note: "Ull + Batari" }, { n: "08", name: "New Dawn", note: "the Twins" },
+          { n: "09", name: "Far Cry (2004)", note: "Dr. Krieger" }
+        ] },
+      { name: "Best Gameplay Progression", why: "Save the best for last — each entry should feel like an upgrade, ending on the two the fanbase rates highest.",
+        items: [
+          { n: "01", name: "Far Cry (2004)", note: "the origin" }, { n: "02", name: "Far Cry 2", note: "the systems" },
+          { n: "03", name: "New Dawn", note: "the appetizer" }, { n: "04", name: "Primal", note: "the experiment" },
+          { n: "05", name: "Far Cry 6", note: "biggest world" }, { n: "06", name: "Blood Dragon", note: "the palate cleanser" },
+          { n: "07", name: "Far Cry 4", note: "formula refined" }, { n: "08", name: "Far Cry 5", note: "peak sandbox" },
+          { n: "09", name: "Far Cry 3", note: "the summit" }
+        ] }
+    ];
+    const mo = this.state.menuOpen; return { menuOpen: mo, toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), bar1: mo ? "translateY(6px) rotate(45deg)" : "none", bar2: mo ? "0" : "1", bar3: mo ? "translateY(-6px) rotate(-45deg)" : "none", menuMaxH: mo ? "300px" : "0px", menuOpacity: mo ? "1" : "0", ranked, games, orders, chips, rankHint, lightbox: this.state.lightbox, closeLightbox: () => this.setState({ lightbox: null }), sortLabel: sortBy, showCritiques: this.props.showCritiques ?? true };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+html{scroll-behavior:smooth;}
+body{margin:0;background:#1b2838;color:#c6d4df;font-family:'Motiva Sans',Arial,Helvetica,sans-serif;}
+a{color:#66c0f4;text-decoration:none;}
+a:hover{color:#a4d7f5;}
+::selection{background:#54a5d4;color:#fff;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes growBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</helmet>
+<div id="top" style="min-width:1100px;background:#1b2838">
+  <div style="background:#171a21">
+    <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px">
+      <div style="display:flex;align-items:baseline;gap:16px">
+        <div style="font-size:22px;font-weight:700;letter-spacing:1px;color:#dcdedf;text-transform:uppercase">Game Ranking System</div>
+        <div style="font-size:11px;color:#8f98a0;text-transform:uppercase;letter-spacing:1px">fan-consensus edition · July 2026</div>
+      </div>
+      <div style="display:flex;gap:24px;font-size:14px;text-transform:uppercase;letter-spacing:.5px">
+        <a href="#ranking" style="color:#b8b6b4;transition:color .15s" style-hover="color:#ffffff;text-decoration:none">Ranking</a>
+        <a href="#games" style="color:#b8b6b4;transition:color .15s" style-hover="color:#ffffff;text-decoration:none">Game Pages</a>
+        <a href="#orders" style="color:#b8b6b4;transition:color .15s" style-hover="color:#ffffff;text-decoration:none">Play Orders</a>
+      </div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding:0 24px 12px">
+      <div onClick="{{ toggleMenu }}" style="display:inline-flex;align-items:center;gap:10px;cursor:pointer;padding:7px 12px;border-radius:2px;background:rgba(103,193,245,0.15);transition:background .15s" style-hover="background:rgba(103,193,245,0.3)">
+        <div style="display:flex;flex-direction:column;gap:4px;width:18px">
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:transform .3s ease;transform:{{ bar1 }}"></div>
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:opacity .25s ease;opacity:{{ bar2 }}"></div>
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:transform .3s ease;transform:{{ bar3 }}"></div>
+        </div>
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#67c1f5">Franchises · Resident Evil</div>
+      </div>
+      <div style="overflow:hidden;max-height:{{ menuMaxH }};opacity:{{ menuOpacity }};transition:max-height .35s ease,opacity .3s ease">
+        <div style="display:flex;flex-direction:column;gap:2px;padding-top:8px;width:300px">
+        <a href="AC%20Fan%20Ranking%20Storefront%20v2.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Assassin's Creed</a>
+        <a href="Far%20Cry%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Far Cry</a>
+        <a href="Mafia%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Mafia</a>
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:linear-gradient(90deg,#67c1f5,#417a9b);color:#ffffff">Resident Evil — you are here</div>
+        <a href="Tomb%20Raider%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Tomb Raider</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="background:linear-gradient(180deg,#2e4460 0%,#1b2838 420px)">
+    <div style="max-width:1240px;margin:0 auto;padding:48px 24px 28px">
+      <div style="font-size:12px;color:#66c0f4;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;animation:fadeUp .5s ease both">17 games · story × fun × world × replay · what the fanbase actually thinks</div>
+      <div style="font-size:44px;font-weight:700;line-height:1.1;color:#ffffff;max-width:880px;text-wrap:pretty;animation:fadeUp .6s ease .05s both">The Resident Evil saga on Steam, ranked by the people who actually survived it.</div>
+      <div style="font-size:15px;line-height:1.6;color:#acb2b8;max-width:820px;margin-top:16px;animation:fadeUp .6s ease .12s both">A store-page deep dive across the mainline series — the HD classics, the RE Engine remakes, the Winters saga and Requiem — Steam user ratings, store data, embedded trailers, and long-tail fan sentiment across four axes: <b style="color:#c6d4df">story</b>, <b style="color:#c6d4df">fun</b>, <b style="color:#c6d4df">world</b> and <b style="color:#c6d4df">replay value</b>. Ratings are snapshots (July 20, 2026); older titles approximate.</div>
+    </div>
+
+    <div id="ranking" style="max-width:1240px;margin:0 auto;padding:20px 24px 48px">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:4px">
+        <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">The Definitive Fan-Consensus Ranking</div>
+        <div style="font-size:12px;color:#8f98a0">{{ rankHint }}</div>
+      </div>
+      <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin-bottom:12px"></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+        <div style="font-size:11px;color:#556772;text-transform:uppercase;letter-spacing:1px">Rank by:</div>
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+          <div onClick="{{ c.onClick }}" style="cursor:pointer;font-size:12px;font-weight:600;padding:5px 14px;border-radius:2px;background:{{ c.bg }};color:{{ c.color }};transition:background .15s,color .15s">{{ c.label }}</div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{ ranked }}" as="g" hint-placeholder-count="11">
+          <a href="{{ g.anchor }}" style="display:grid;grid-template-columns:56px 154px 1fr 330px 140px;gap:16px;align-items:center;background:rgba(0,0,0,0.2);padding:8px 16px 8px 8px;color:inherit;text-decoration:none;border-radius:2px;transition:background .15s;animation:fadeUp .45s ease {{ g.delay }} both" style-hover="background:#2e4460;text-decoration:none">
+            <div style="font-size:30px;font-weight:700;color:{{ g.rankColor }};text-align:center">{{ g.rankLabel }}</div>
+            <img src="{{ g.img }}" alt="{{ g.title }}" style="width:154px;height:72px;object-fit:cover;display:block">
+            <div>
+              <div style="font-size:16px;font-weight:700;color:#c7d5e0">{{ g.title }}</div>
+              <div style="font-size:12.5px;line-height:1.45;color:#8f98a0;margin-top:3px;text-wrap:pretty">{{ g.blurb }}</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px">
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Story</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.storyW }};background:#ffc82c;transform-origin:left;animation:growBar .8s ease .2s both"></div></div><div style="color:#ffc82c;font-size:11px">{{ g.story }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Fun</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.funW }};background:#66c0f4;transform-origin:left;animation:growBar .8s ease .3s both"></div></div><div style="color:#66c0f4;font-size:11px">{{ g.fun }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>World</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.worldW }};background:#90ba3c;transform-origin:left;animation:growBar .8s ease .4s both"></div></div><div style="color:#90ba3c;font-size:11px">{{ g.world }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Replay</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.replayW }};background:#c586d8;transform-origin:left;animation:growBar .8s ease .5s both"></div></div><div style="color:#c586d8;font-size:11px">{{ g.replay }}</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:13px;font-weight:600;color:{{ g.allColor }}">{{ g.allLabel }}</div>
+              <div style="font-size:11px;color:#556772;margin-top:2px">{{ g.allPct }} of {{ g.allCount }}</div>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div id="games" style="max-width:1240px;margin:0 auto;padding:28px 24px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between">
+      <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">Game Pages</div>
+      <div style="font-size:12px;color:#8f98a0">sorted by: {{ sortLabel }} · change in Tweaks</div>
+    </div>
+    <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:6px 0 24px"></div>
+    <div style="display:flex;flex-direction:column;gap:40px">
+      <sc-for list="{{ games }}" as="g" hint-placeholder-count="2">
+        <div id="{{ g.slug }}" data-screen-label="{{ g.title }}" style="background:linear-gradient(180deg,rgba(62,90,121,0.35),rgba(27,40,56,0.1) 300px);padding:16px 20px 24px;border-radius:4px;animation:fadeUp .5s ease both">
+          <div style="font-size:12px;color:#56707f;margin-bottom:6px">All Games &gt; Action &gt; Resident Evil Franchise &gt; <span style="color:#8f98a0">{{ g.short }}</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <div style="font-size:26px;font-weight:700;color:#ffffff">{{ g.title }}</div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="font-size:12px;color:#8f98a0">{{ g.setting }}</div>
+              <div style="font-size:14px;font-weight:700;color:#1b2838;background:{{ g.rankColor }};padding:3px 10px;border-radius:2px">FAN RANK {{ g.rankLabel }}</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 324px;gap:14px">
+            <div>
+              <sc-if value="{{ g.hasYt }}" hint-placeholder-val="{{ true }}">
+                <div style="position:relative;width:100%;aspect-ratio:16/9;background:#000">
+                  <iframe src="{{ g.ytEmbed }}" title="{{ g.title }} trailer" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px">
+                  <sc-for list="{{ g.thumbs }}" as="t" hint-placeholder-count="4">
+                    <img src="{{ t.src }}" onClick="{{ t.open }}" alt="{{ g.short }} gameplay still" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.85;cursor:zoom-in;transition:opacity .2s,transform .2s" style-hover="opacity:1;transform:scale(1.03)">
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ g.noYt }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ g.ytSearch }}" target="_blank" style="position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden" style-hover="text-decoration:none">
+                  <img src="{{ g.img }}" alt="{{ g.title }} key art" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55">
+                  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+                    <div style="width:64px;height:64px;border-radius:50%;background:rgba(23,26,33,0.85);border:2px solid #66c0f4;display:flex;align-items:center;justify-content:center;color:#66c0f4;font-size:22px;padding-left:5px">▶</div>
+                    <div style="font-size:13px;color:#c6d4df">Watch the official trailer on YouTube ↗</div>
+                  </div>
+                </a>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px">
+                  <sc-for list="{{ g.thumbs }}" as="t" hint-placeholder-count="4">
+                    <img src="{{ t.src }}" onClick="{{ t.open }}" alt="{{ g.short }} gameplay still" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.85;cursor:zoom-in;transition:opacity .2s,transform .2s" style-hover="opacity:1;transform:scale(1.03)">
+                  </sc-for>
+                </div>
+              </sc-if>
+              <div style="font-size:13px;line-height:1.5;color:#c6d4df;margin-top:12px;text-wrap:pretty">{{ g.snippet }}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <img src="{{ g.img }}" onClick="{{ g.openImg }}" alt="{{ g.title }} key art" style="width:100%;display:block;cursor:zoom-in">
+              <div style="display:flex;flex-direction:column;gap:4px;font-size:12px">
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">All Reviews:</span><span style="color:{{ g.allColor }}">{{ g.allLabel }} ({{ g.allCount }})<span style="color:#556772"> — {{ g.allPct }} positive</span></span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Recent Reviews:</span><span style="color:{{ g.recentColor }}">{{ g.recentLabel }}<span style="color:#556772"> — {{ g.recentPct }} positive</span></span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Release Date:</span><span style="color:#8f98a0">{{ g.release }}</span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Developer:</span><span style="color:#66c0f4">{{ g.dev }}</span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Publisher:</span><span style="color:#66c0f4">Capcom</span></div>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#556772;text-transform:uppercase;margin-bottom:5px">Popular user-defined tags for this product:</div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px">
+                  <sc-for list="{{ g.tags }}" as="t" hint-placeholder-count="5">
+                    <div style="font-size:11px;padding:2px 8px;background:rgba(103,193,245,0.2);border-radius:2px;color:#67c1f5;transition:background .15s" style-hover="background:rgba(103,193,245,0.4)">{{ t }}</div>
+                  </sc-for>
+                </div>
+              </div>
+              <a href="{{ g.url }}" target="_blank" style="display:block;text-align:center;padding:9px;background:linear-gradient(to right,#75b022 5%,#588a1b 95%);color:#d2efa9;border-radius:2px;font-weight:600;font-size:14px;margin-top:auto;transition:filter .15s" style-hover="filter:brightness(1.2);color:#ffffff;text-decoration:none">View on Steam ↗</a>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 324px;gap:14px;margin-top:20px">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#ffffff;text-transform:uppercase">About This Game</div>
+              <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:5px 0 10px"></div>
+              <div style="font-size:14px;line-height:1.65;color:#acb2b8;text-wrap:pretty">{{ g.desc }}</div>
+              <div style="font-size:14px;font-weight:700;color:#ffffff;text-transform:uppercase;margin-top:20px">Deep-Dive Fan Sentiment</div>
+              <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:5px 0 10px"></div>
+              <blockquote style="margin:0 0 14px;padding:12px 16px;border-left:3px solid #66c0f4;background:rgba(0,0,0,0.2);font-size:13.5px;line-height:1.55;color:#c6d4df;font-style:italic">{{ g.quote }}</blockquote>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+                <div style="background:rgba(0,0,0,0.2);padding:12px 14px;border-radius:3px">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#66c0f4;margin-bottom:8px;text-transform:uppercase">👍 What fans praise</div>
+                  <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.5;color:#acb2b8">
+                    <div>· {{ g.praise1 }}</div>
+                    <div>· {{ g.praise2 }}</div>
+                    <div>· {{ g.praise3 }}</div>
+                  </div>
+                </div>
+                <sc-if value="{{ showCritiques }}" hint-placeholder-val="{{ true }}">
+                  <div style="background:rgba(0,0,0,0.2);padding:12px 14px;border-radius:3px">
+                    <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#a34c25;margin-bottom:8px;text-transform:uppercase">👎 Valid critiques</div>
+                    <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.5;color:#acb2b8">
+                      <div>· {{ g.crit1 }}</div>
+                      <div>· {{ g.crit2 }}</div>
+                      <div>· {{ g.crit3 }}</div>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+            <div>
+              <div style="background:rgba(0,0,0,0.2);padding:14px 16px;border-radius:3px">
+                <div style="font-size:11px;color:#556772;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Fan Scorecard</div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>Story</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.storyW }};background:#ffc82c;transform-origin:left;animation:growBar .8s ease .2s both"></div></div><div style="color:#ffc82c;font-size:12px">{{ g.story }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>Fun</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.funW }};background:#66c0f4;transform-origin:left;animation:growBar .8s ease .3s both"></div></div><div style="color:#66c0f4;font-size:12px">{{ g.fun }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>World</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.worldW }};background:#90ba3c;transform-origin:left;animation:growBar .8s ease .4s both"></div></div><div style="color:#90ba3c;font-size:12px">{{ g.world }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772">
+                  <div>Replay</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.replayW }};background:#c586d8;transform-origin:left;animation:growBar .8s ease .5s both"></div></div><div style="color:#c586d8;font-size:12px">{{ g.replay }}</div>
+                </div>
+                <div style="font-size:12.5px;line-height:1.55;color:#8f98a0;margin-top:12px;text-wrap:pretty">{{ g.verdict }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="orders" style="max-width:1240px;margin:0 auto;padding:40px 24px 24px">
+    <div style="display:flex;align-items:baseline;gap:14px">
+      <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">Customized Play Orders</div>
+      <div style="font-size:12px;color:#8f98a0">pick the pathway that matches how you want to experience it</div>
+    </div>
+    <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:6px 0 18px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+      <sc-for list="{{ orders }}" as="o" hint-placeholder-count="3">
+        <div style="background:rgba(0,0,0,0.2);border-radius:3px;padding:16px 18px;animation:fadeUp .5s ease both">
+          <div style="font-size:16px;font-weight:700;color:#ffffff">{{ o.name }}</div>
+          <div style="font-size:12.5px;line-height:1.5;color:#8f98a0;margin:6px 0 14px;text-wrap:pretty">{{ o.why }}</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <sc-for list="{{ o.items }}" as="s" hint-placeholder-count="10">
+              <div style="display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:baseline;border-bottom:1px solid rgba(103,193,245,0.08);padding-bottom:6px">
+                <div style="font-size:11px;color:#66c0f4">{{ s.n }}</div>
+                <div style="font-size:13px;font-weight:600;color:#c6d4df">{{ s.name }}</div>
+                <div style="font-size:11px;color:#556772">{{ s.note }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:14px;background:rgba(103,193,245,0.08);border-radius:3px;padding:14px 18px;font-size:13px;line-height:1.6;color:#acb2b8;text-wrap:pretty"><b style="color:#66c0f4">Short on time?</b> The RE Engine greatest hits: Resident Evil 2 (2019) → Resident Evil 7 → Resident Evil 4 (2023). Three genres of horror, three masterpieces, no lore required.</div>
+  </div>
+
+  <sc-if value="{{ lightbox }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;background:rgba(0,0,0,0.88);display:flex;align-items:center;justify-content:center;z-index:1000;cursor:zoom-out;animation:fadeIn .2s ease">
+      <img src="{{ lightbox }}" alt="Expanded view" style="max-width:92vw;max-height:92vh;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,0.8)">
+    </div>
+  </sc-if>
+  <a href="#top" title="Back to top" style="position:fixed;right:22px;bottom:22px;z-index:900;width:44px;height:44px;border-radius:50%;background:rgba(23,26,33,0.9);border:1px solid rgba(103,193,245,0.4);color:#67c1f5;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,0.5);transition:background .15s,transform .15s" style-hover="background:#2e4460;transform:translateY(-2px);text-decoration:none">↑</a>
+  <div style="background:#171a21;margin-top:28px">
+    <div style="max-width:1240px;margin:0 auto;padding:22px 24px;font-size:11px;line-height:1.7;color:#556772">Independent fan analysis — not affiliated with or endorsed by Capcom or Valve. Resident Evil is a trademark of Capcom Co., Ltd. Key art © Capcom, referenced from public store assets; trailers embedded from YouTube. Review figures are point-in-time snapshots (July 20, 2026), approximate for older titles. Scorecards are a synthesis of long-tail community sentiment, not official metrics.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;sortBy&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Fan rank&quot;,&quot;Steam rating&quot;,&quot;Release date&quot;],&quot;default&quot;:&quot;Fan rank&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Game pages&quot;},&quot;showCritiques&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Game pages&quot;}}">
+class Component extends DCLogic {
+  state = { rankBy: "Fan rank", lightbox: null, menuOpen: false };
+  renderVals() {
+    const C = { pos: "#66c0f4", mix: "#b9a074", neg: "#a34c25" };
+    const G = [
+      { rank: 1, slug: "re4r", appid: 2050650, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/ss_59d1b19964cc532213df92c8287b75a0bffeb33c.600x338.jpg?t=1772502922","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/ss_ab807f8ad9e968a620777caf483cb6020367b9ee.600x338.jpg?t=1772502922","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/ss_0442f7fb4327d79802c2db8ea8d23d228a28d896.600x338.jpg?t=1772502922","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/ss_69810f4cd155912fdfdd21da70181df7d454c874.600x338.jpg?t=1772502922"], short: "Resident Evil 4 (2023)", yt: "j5Xv2lM9wes",
+        title: "Resident Evil 4 (2023)", setting: "Rural Spain · 2004", release: "Mar 24, 2023", releaseTs: 20230324, dev: "Capcom",
+        snippet: "Survival is just the beginning. Six years after Raccoon City, Leon S. Kennedy tracks the president's kidnapped daughter to a secluded European village where something is terribly wrong with the locals.",
+        desc: "The remake of the most influential action-horror game ever made: reimagined combat with parry-capable knife play, expanded Ashley and Luis arcs, the Mercenaries mode, and Separate Ways DLC. State-of-the-art RE Engine horror that fans immediately crowned the series' new benchmark.",
+        tags: ["Survival Horror", "Action", "Remake", "Third Person", "Singleplayer", "Story Rich"],
+        allLabel: "Overwhelmingly Positive", allPct: "~97%", allCount: "120,000+", allColor: C.pos, recentLabel: "Overwhelmingly Positive", recentPct: "~96%", recentColor: C.pos,
+        story: 8.6, fun: 9.6, world: 8.8, replay: 9.4,
+        blurb: "The consensus modern masterpiece — a remake that honors 2005's legend and somehow tightens it.",
+        quote: "Consensus: the rare remake that neither replaces nor embarrasses the original — combat flows like a dream, the pacing never dips, and NG+ chases the professional-rank itch for hundreds of hours.",
+        praise1: "Combat is the series' best ever: knife parries, crowd control and resource tension in perfect balance",
+        praise2: "Respectful reinvention — cheese retained (ballroom Salazar included), filler cut, characters deepened",
+        praise3: "Immense replay value: NG+, Professional rank runs, Mercenaries and Separate Ways",
+        crit1: "Some beloved 2005 camp (U-3, certain one-liners) didn't make the cut",
+        crit2: "Ashley sections and island stretch still sag slightly, remake or not",
+        crit3: "Occasional launch-era RE Engine stutter on PC",
+        verdict: "Fan rank #1 with a bullet. If you play one modern RE, it's this." },
+      { rank: 2, slug: "re2r", appid: 883710, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/883710/ss_1392581cd29817e44099cf05416b70ffb159c58b.600x338.jpg?t=1779433152","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/883710/ss_153bd5afa0b45e74b0242a3805dc29aab9f1685e.600x338.jpg?t=1779433152","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/883710/ss_cb998634747b70bbcf2dba34a2aef34808d039bf.600x338.jpg?t=1779433152","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/883710/ss_cd289d2e809b3fcb236a4f193a43a16787c6bc87.600x338.jpg?t=1779433152"], short: "Resident Evil 2 (2019)", yt: "vcS5H43mPhA",
+        title: "Resident Evil 2 (2019)", setting: "Raccoon City · 1998", release: "Jan 25, 2019", releaseTs: 20190125, dev: "Capcom",
+        snippet: "A deadly virus engulfs the residents of Raccoon City in September of 1998. Rookie cop Leon Kennedy and college student Claire Redfield fight to survive the nightmare that started it all.",
+        desc: "The remake that resurrected classic survival horror: the RPD precinct rebuilt as gaming's best haunted house, dual Leon/Claire campaigns, and Mr. X — an unstoppable pursuer whose footsteps still haunt players. The template every horror remake since has chased.",
+        tags: ["Survival Horror", "Zombies", "Remake", "Third Person", "Singleplayer", "Atmospheric"],
+        allLabel: "Overwhelmingly Positive", allPct: "~97%", allCount: "130,000+", allColor: C.pos, recentLabel: "Overwhelmingly Positive", recentPct: "~96%", recentColor: C.pos,
+        story: 8.4, fun: 9.2, world: 8.6, replay: 9.0,
+        blurb: "The remake gold standard. The RPD is the best-designed space in the series and Mr. X is a legend.",
+        quote: "Consensus: this is how you remake a classic — dread-first pacing, an immaculate metroidvania police station, and gore tech that still looks unmatched. Fans replay it yearly.",
+        praise1: "The RPD precinct is a masterclass in interlocking level design; every shortcut unlock feels earned",
+        praise2: "Mr. X's dynamic pursuit changed horror games — the thudding footsteps are iconic",
+        praise3: "Four campaign routes (Leon/Claire A+B) plus Hunk and Tofu keep speedrunners busy for years",
+        crit1: "B-scenarios overlap heavily instead of truly interlocking like 1998's zapping system",
+        crit2: "Some cut content vs. the original (giant spiders, zapping choices) still stings purists",
+        crit3: "Boss arenas lean action-y compared to the exploration brilliance around them",
+        verdict: "The one that proved remakes could be art. Essential." },
+      { rank: 5, slug: "re4og", appid: 254700, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/254700/ss_c357417228e56321988362e8bda271b58a840277.600x338.jpg?t=1768960618","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/254700/ss_967184a307f57c18fbe140c23eaf137ba26b5282.600x338.jpg?t=1768960618","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/254700/ss_82e7509b972bd648bce288c714973a5c3c02ce0b.600x338.jpg?t=1768960618","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/254700/ss_a135a701db01338704482c144e0b8d601b489571.600x338.jpg?t=1768960618"], short: "Resident Evil 4 (2005)", yt: "1KTghW30ZuY",
+        title: "Resident Evil 4 (2005)", setting: "Rural Spain · 2004", release: "Feb 27, 2014 (orig. 2005)", releaseTs: 20050111, dev: "Capcom",
+        snippet: "The game that redefined action-horror. Leon Kennedy's mission to rescue the president's daughter from a mysterious cult changed third-person shooters forever — now in Ultimate HD.",
+        desc: "The most influential game of its generation: over-the-shoulder aiming, attaché-case inventory tetris, the merchant ('Whaddya buyin'?'), Las Plagas, and set-piece pacing that half the industry copied. The Ultimate HD Edition brings 60fps and improved textures to the untouchable original.",
+        tags: ["Action", "Survival Horror", "Classic", "Third Person", "Singleplayer", "Cult Classic"],
+        allLabel: "Overwhelmingly Positive", allPct: "~96%", allCount: "45,000+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~94%", recentColor: C.pos,
+        story: 8.0, fun: 9.4, world: 8.2, replay: 9.2,
+        blurb: "The 2005 original remains a perfect video game — fans rank it above almost everything two decades on.",
+        quote: "Consensus: still one of the greatest games ever made, full stop. The remake modernizes it, but the original's pacing, camp and game-feel are lightning that struck once.",
+        praise1: "Arguably the best-paced action game ever — twenty hours with no dead spots, endlessly quotable",
+        praise2: "Invented the modern third-person shooter camera; its DNA is in everything from Gears to TLOU",
+        praise3: "Mercenaries mode and Professional runs made it infinitely replayable before that was standard",
+        crit1: "The Ultimate HD port needs community patches (or the fan HD Project) to shine on modern PCs",
+        crit2: "Tank-ish controls and QTEs show their age for players arriving after the remake",
+        crit3: "Ashley escort sections were annoying in 2005 and remain so",
+        verdict: "History's pick. Play the remake for comfort, the original for the legend." },
+      { rank: 6, slug: "re7", appid: 418370, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418370/ss_d07fd9fca3644350782356667ce78d436c574680.600x338.jpg?t=1778464947","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418370/ss_93663d90ead22ac9481b7c75eaea57509cdf41cb.600x338.jpg?t=1778464947","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418370/ss_4ba2efde83e86ad41dd962b6802c45029efbe75d.600x338.jpg?t=1778464947","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418370/ss_48bece562e150aa557b7debda63af059ef5ca1be.600x338.jpg?t=1778464947"], short: "Resident Evil 7", yt: "W1OUs3HwIuo",
+        title: "Resident Evil 7 biohazard", setting: "Dulvey, Louisiana · 2017", release: "Jan 24, 2017", releaseTs: 20170124, dev: "Capcom",
+        snippet: "Fear comes home. The series' dramatic shift to first-person horror: Ethan Winters searches for his missing wife in a derelict Louisiana plantation occupied by the Baker family.",
+        desc: "The reboot that saved the franchise: photorealistic first-person dread on the debut of the RE Engine, the unforgettable Baker family dinner, VHS-tape flashbacks, and a return to item-box survival horror after RE6's action excess.",
+        tags: ["Survival Horror", "First-Person", "Atmospheric", "Singleplayer", "Story Rich", "VR"],
+        allLabel: "Very Positive", allPct: "~94%", allCount: "90,000+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~93%", recentColor: C.pos,
+        story: 8.6, fun: 8.8, world: 8.4, replay: 7.8,
+        blurb: "The course-correction that saved RE: the Baker house is the scariest the series has ever been.",
+        quote: "Consensus: the first half is the most terrifying mainline RE ever shipped — Jack Baker chasing you through the house is all-timer horror — even if the ship section can't sustain it.",
+        praise1: "The Baker estate and family are horror icons; 'Welcome to the family, son' entered the culture",
+        praise2: "First-person + RE Engine photogrammetry made familiar survival-horror loops terrifying again",
+        praise3: "Genuine survival design: item boxes, scarce ammo, dread-soaked exploration",
+        crit1: "Loses steam in the final third (the ship and mine sections)",
+        crit2: "Ethan is deliberately blank — fans wanted more character than a pair of gloves",
+        crit3: "Boss fights lean gross-out action over the exploration horror the house perfects",
+        verdict: "The modern era's foundation. Play before Village — the Winters saga starts here." },
+      { rank: 8, slug: "village", appid: 1196590, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1196590/ss_d25704b01be292d1337df4fea0fba2aab322b58a.600x338.jpg?t=1776927117","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1196590/ss_8113ec993ec474055c4cdce5ee86f91f7cf6663f.600x338.jpg?t=1776927117","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1196590/ss_50283e6df9d2f3f24ff4a1a36a94ae307e21cee8.600x338.jpg?t=1776927117","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1196590/ss_363d9c05ee0a974b766938610a3352e7a89b9c92.600x338.jpg?t=1776927117"], short: "Village", yt: "taglcFwAAwA",
+        title: "Resident Evil Village", setting: "Eastern Europe · 2021", release: "May 7, 2021", releaseTs: 20210507, dev: "Capcom",
+        snippet: "Experience survival horror like never before in the eighth major installment — Ethan Winters' daughter is taken, and his rescue leads to a snow-swept village ruled by four twisted lords.",
+        desc: "RE7's direct sequel swings from gothic horror to action spectacle: Castle Dimitrescu and its towering lady, the terrifying Beneviento dollhouse, werewolf sieges, the Duke's shop, and the Winters saga's operatic finale. Includes the Shadows of Rose DLC and Mercenaries.",
+        tags: ["Survival Horror", "First-Person", "Action", "Gothic", "Singleplayer", "Story Rich"],
+        allLabel: "Very Positive", allPct: "~92%", allCount: "120,000+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~91%", recentColor: C.pos,
+        story: 7.8, fun: 8.8, world: 8.6, replay: 8.2,
+        blurb: "RE4-style variety in RE7's engine: four lords, four genres of horror, one very tall vampire.",
+        quote: "Consensus: a horror theme park — Beneviento's dollhouse is the scariest hour in the series and Heisenberg is a delight; it trades RE7's dread for spectacle, and most fans happily took the deal.",
+        praise1: "The four-lords structure keeps every hour fresh — castle, dollhouse, reservoir, factory",
+        praise2: "House Beneviento is unanimously rated one of the greatest horror sequences ever made",
+        praise3: "Punchy first-person combat, the Duke's economy, and Mercenaries give it real replay legs",
+        crit1: "Barely survival horror by the finale — the last act is a first-person shooter",
+        crit2: "Lady Dimitrescu, the marketing star, exits far too early",
+        crit3: "The Winters saga's ending divides fans; Shadows of Rose is a mild epilogue",
+        verdict: "The crowd-pleaser. Less scary, more fun — the fan scores say exactly that." },
+      { rank: 3, slug: "requiem", appid: 3764200, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3764200/08af4e9398b8e45152bfbedce3bc24d22e2c0990/ss_08af4e9398b8e45152bfbedce3bc24d22e2c0990.600x338.jpg?t=1779840172","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3764200/4921eb5fb45f6b7a3b62195e47c6d7b4175935a8/ss_4921eb5fb45f6b7a3b62195e47c6d7b4175935a8.600x338.jpg?t=1779840172","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3764200/e7b791b703759aebe774b813eb29a364008552b8/ss_e7b791b703759aebe774b813eb29a364008552b8.600x338.jpg?t=1779840172","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3764200/bbe5c4e0ba4fc551d9389cf2411c2cefe413af1d/ss_bbe5c4e0ba4fc551d9389cf2411c2cefe413af1d.600x338.jpg?t=1779840172"], short: "Requiem", yt: "9lrThxCoznw",
+        imgOverride: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg?t=1779840172",
+        title: "Resident Evil Requiem", setting: "Raccoon City ruins · 2026", release: "Feb 26, 2026", releaseTs: 20260226, dev: "Capcom",
+        snippet: "Requiem for the dead. Nightmare for the living. FBI analyst Grace Ashcroft returns to the shadow of Raccoon City to investigate a string of deaths tied to the outbreak that killed her mother.",
+        desc: "The ninth mainline entry: a new-generation survival horror that switches between first- and third-person, stars series newcomer Grace Ashcroft, and drags the saga back to the irradiated ruins of Raccoon City. The freshest critical darling of the 2026 release calendar.",
+        tags: ["Survival Horror", "New Release", "Third Person", "First-Person", "Singleplayer", "Story Rich"],
+        allLabel: "Overwhelmingly Positive", allPct: "~96%", allCount: "52,000+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~94%", recentColor: C.pos,
+        story: 8.2, fun: 8.6, world: 8.8, replay: 8.0,
+        blurb: "The 2026 smash: Grace is an instant fan favorite, the dual-perspective horror lands, and 96% of 52,000 reviews agree.",
+        quote: "Early consensus: a confident new era — the perspective-switching is more than a gimmick, Grace is the most relatable lead since Claire, and returning to Raccoon City actually pays off. Long-tail standing still settling.",
+        praise1: "Grace Ashcroft — an anxious analyst, not a super-soldier — is a refreshing, instantly beloved protagonist",
+        praise2: "Switchable first/third-person horror serves both classic and modern fans in one game",
+        praise3: "The ruined Raccoon City setting delivers series-history payoffs without leaning on pure nostalgia",
+        crit1: "Six months out, its final ranking is unsettled — recency bias cuts both ways",
+        crit2: "Some veterans find the mid-game safe-zone structure too forgiving",
+        crit3: "Ties to older lore land better if you've played RE2/RE3 first",
+        verdict: "Settled at #3 — 96% positive five months in. The climb happened." },
+      { rank: 9, slug: "re1hd", appid: 304240, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/304240/ss_d75906451d3a57bb8fc65fdea7ce09fbf1d3b726.600x338.jpg?t=1768956401","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/304240/ss_d27983bb8176325d81cf0ca83dfb30ec247e6f23.600x338.jpg?t=1768956401","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/304240/ss_ea73c8a2900d3954fac684104167a6a1eb778026.600x338.jpg?t=1768956401","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/304240/ss_2ad5847f8eb39c09187dfafc240bfd821d50a8ba.600x338.jpg?t=1768956401"], short: "RE HD Remaster", yt: "60nnPLJqgYQ",
+        title: "Resident Evil HD Remaster", setting: "Spencer Mansion · 1998", release: "Jan 20, 2015", releaseTs: 20150120, dev: "Capcom",
+        snippet: "The game that defined survival horror returns. The 2002 GameCube remake of the 1996 original, remastered in HD — the Spencer Mansion, Jill and Chris, and the genre's founding blueprint.",
+        desc: "Widely considered the finest classic-style RE: pre-rendered gothic beauty, brutal item management, Crimson Heads that punish sloppy kills, and Lisa Trevor's tragedy. The definitive way to experience where it all began.",
+        tags: ["Survival Horror", "Classic", "Remaster", "Fixed Camera", "Singleplayer", "Atmospheric"],
+        allLabel: "Very Positive", allPct: "~92%", allCount: "30,000+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~93%", recentColor: C.pos,
+        story: 7.4, fun: 7.8, world: 8.8, replay: 8.0,
+        blurb: "The classic-formula peak: the Spencer Mansion remains the genre's most perfectly designed haunted house.",
+        quote: "Consensus: the 2002 REmake is still the best 'old-style' Resident Evil ever made — patient, punishing, gorgeous — and this remaster is the definitive version of the series' foundation.",
+        praise1: "The Spencer Mansion's interlocking design has never been bettered in the fixed-camera era",
+        praise2: "Crimson Heads and limited ink-ribbon saves create tension modern games can't replicate",
+        praise3: "Jill/Chris dual campaigns, Real Survival mode and speedruns give it lasting depth",
+        crit1: "Fixed cameras and tank controls are a genuine wall for players raised on the remakes",
+        crit2: "Backtracking-heavy structure demands note-taking patience",
+        crit3: "A remaster of a 2002 game — cutscene quality and UI show their age",
+        verdict: "For anyone who wants to understand the series' soul. Highest 'world' score of the classics." },
+      { rank: 11, slug: "re5", appid: 21690, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/21690/ss_88c3dc8ebcdc75b1bfc588f9db597604110741a3.600x338.jpg?t=1768960574","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/21690/ss_b45879022ff47044cfe8efe6ff6f5b52727330a4.600x338.jpg?t=1768960574","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/21690/ss_ae5285a9d30103cc9a5ca107d4e9c597bbd0b6cd.600x338.jpg?t=1768960574","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/21690/ss_a941c302f0855214a3514a09b6adeed52d9826ef.600x338.jpg?t=1768960574"], short: "Resident Evil 5", yt: "kJmwCygg0r0",
+        title: "Resident Evil 5", setting: "Kijuju, Africa · 2009", release: "Sep 15, 2009", releaseTs: 20090915, dev: "Capcom",
+        snippet: "Chris Redfield and Sheva Alomar investigate a bioterrorist threat in Africa's Kijuju region — the series' co-op blockbuster and the conclusion of the Wesker saga.",
+        desc: "RE4's formula scaled into a two-player action blockbuster: full campaign co-op, the punch-a-boulder finale, Mercenaries with a friend, and Albert Wesker at maximum ham. Not very scary — endlessly playable.",
+        tags: ["Co-op", "Action", "Third Person", "Zombies", "Multiplayer", "Classic"],
+        allLabel: "Very Positive", allPct: "~87%", allCount: "50,000+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~88%", recentColor: C.pos,
+        story: 6.8, fun: 8.4, world: 7.2, replay: 8.2,
+        blurb: "The co-op comfort food. Zero horror, maximum Wesker — fans stopped pretending it's not a blast years ago.",
+        quote: "Consensus: judged as horror it fails; judged as a co-op action campaign it's one of the best ever made. 'Seven minutes' and the boulder punch are immortal.",
+        praise1: "Campaign co-op is the series' best multiplayer experience — a perfect duo game to this day",
+        praise2: "Wesker's saga finale is gloriously over-the-top; Mercenaries co-op has infinite legs",
+        praise3: "Tight RE4-derived combat with a proper arsenal and upgrade economy",
+        crit1: "Horror is gone entirely — bright deserts and cover shooting replaced dread",
+        crit2: "Solo play suffers: Sheva's AI hoards ammo and fails QTEs",
+        crit3: "The setting's handling drew fair criticism; inventory juggling mid-combat frustrates",
+        verdict: "Bring a friend and it jumps three ranks. Solo, it's mid-tier." },
+      { rank: 13, slug: "re3r", appid: 952060, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/952060/ss_77eda710487b89293f109cf7dcf96b4ffab0d1a1.600x338.jpg?t=1780362329","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/952060/ss_ef618256720e6e665f4b8b5dd11726a561e0b16e.600x338.jpg?t=1780362329","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/952060/ss_34f01910d65fb171a27e058cb74623c0eb53ba69.600x338.jpg?t=1780362329","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/952060/ss_bec8b7cef716135ea5bbd726a3342ed9ca475b31.600x338.jpg?t=1780362329"], short: "Resident Evil 3 (2020)", yt: "N33ry9GFZLk",
+        title: "Resident Evil 3 (2020)", setting: "Raccoon City · 1998", release: "Apr 3, 2020", releaseTs: 20200403, dev: "Capcom",
+        snippet: "Jill Valentine's last escape from Raccoon City as Nemesis — a relentless bioweapon built to hunt S.T.A.R.S. members — burns the city down around her.",
+        desc: "RE2's engine and craft applied to Jill's doomed city: spectacular set-pieces, a perfect dodge mechanic, and Carlos' precinct interlude — in a campaign famously finishable before the popcorn's done. Bundled at launch with the RE:Resistance multiplayer.",
+        tags: ["Survival Horror", "Zombies", "Remake", "Third Person", "Singleplayer", "Action"],
+        allLabel: "Very Positive", allPct: "~89%", allCount: "60,000+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~90%", recentColor: C.pos,
+        story: 7.2, fun: 7.8, world: 7.6, replay: 6.8,
+        blurb: "Great craft, criminal length: fans love Jill and resent the cuts — the shortest, most contested remake.",
+        quote: "Consensus: what's here is excellent — Jill is fantastic and the dodge feels great — but 5 hours, a leashed scripted Nemesis, and the cut clock tower made it the era's biggest 'wait, that's it?'",
+        praise1: "Jill Valentine's best portrayal ever, with Carlos a surprise fan favorite",
+        praise2: "The dodge-roll perfect-evade mechanic is the best pure combat verb in the classic remakes",
+        praise3: "Opening Raccoon City streets sequence is a stunning disaster set-piece",
+        crit1: "~5-hour campaign with cut content (clock tower, park, live selections) — the defining complaint",
+        crit2: "Nemesis is scripted into corridors — far less menacing than RE2's free-roaming Mr. X",
+        crit3: "Little exploration or puzzle density; it's a corridor rollercoaster in remake clothing",
+        verdict: "Buy on sale, enjoy thoroughly, finish the same evening. Fans' asterisked remake." },
+      { rank: 14, slug: "re0", appid: 339340, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/339340/ss_d5a3942f55ef3740038f47b3cba060d8f7c30796.600x338.jpg?t=1768953920","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/339340/ss_b0199743726c2c5a2ce61069dce8e106a80add04.600x338.jpg?t=1768953920","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/339340/ss_07f1cd2e785c0fc107727d7d3a87c6bfa8a2a14f.600x338.jpg?t=1768953920","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/339340/ss_118273fd3c8aec4e98fc90e257cc01e30a133687.600x338.jpg?t=1768953920"], short: "RE 0", yt: "IRm_izTOlEE",
+        title: "Resident Evil 0 HD Remaster", setting: "Ecliptic Express · 1998", release: "Jan 19, 2016", releaseTs: 20160119, dev: "Capcom",
+        snippet: "The prequel to the mansion incident: rookie S.T.A.R.S. medic Rebecca Chambers and death-row convict Billy Coen fight through a derailed train and a hidden training facility.",
+        desc: "The series' partner-zapping experiment in HD: swap between Rebecca and Billy anywhere, drop items on the ground (no item boxes), and uncover Umbrella's origins aboard the gorgeous Ecliptic Express.",
+        tags: ["Survival Horror", "Classic", "Remaster", "Fixed Camera", "Singleplayer", "Prequel"],
+        allLabel: "Mostly Positive", allPct: "~79%", allCount: "15,000+", allColor: C.pos, recentLabel: "Mostly Positive", recentPct: "~80%", recentColor: C.pos,
+        story: 6.6, fun: 6.9, world: 7.8, replay: 6.6,
+        blurb: "The beautiful, frustrating one: a stunning train, a clunky partner system, and lore fans defend it anyway.",
+        quote: "Consensus: the Ecliptic Express is one of the best settings in the series and Rebecca/Billy deserve more love — but no item boxes plus partner-juggling makes it the classic era's most tedious inventory game.",
+        praise1: "The train chapter is an all-time atmospheric opening; pre-rendered backgrounds are gorgeous in HD",
+        praise2: "Rebecca and Billy's odd-couple dynamic wins people over; Wesker Mode is a fun bonus",
+        praise3: "Fills in Umbrella's origin lore that the remakes now build on",
+        crit1: "Item management without item boxes means constant floor-drop backtracking",
+        crit2: "Partner-zapping puzzles are more chore than clever after the train",
+        crit3: "Difficulty spikes (leech zombies, the Leech Hunter mode) test patience",
+        verdict: "For classic-formula devotees only — but they genuinely love it." },
+      { rank: 15, slug: "re6", appid: 221040, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/221040/ss_42cfd0ed6ef0bf03a28e48f1faf25c21777d6fa6.600x338.jpg?t=1768960676","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/221040/ss_23c74c345e615e8296d03dc78f328e7a75f8d5d5.600x338.jpg?t=1768960676","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/221040/ss_5908a7f8e9dec8385ad657025b1ac0873ed56443.600x338.jpg?t=1768960676","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/221040/ss_14d9261471fea1cf17a7874132c1c10bedf2d7f7.600x338.jpg?t=1768960676"], short: "Resident Evil 6", yt: "XCkc5HjC5FM",
+        title: "Resident Evil 6", setting: "Global · 2013", release: "Mar 22, 2013", releaseTs: 20130322, dev: "Capcom",
+        snippet: "No hope left. Four interlocking campaigns — Leon, Chris, Jake and Ada — span a global bioterror outbreak in the series' biggest, most action-heavy entry.",
+        desc: "The maximalist one: four crossover campaigns, full co-op, sliding/diving/suplexing combat with surprising mechanical depth, and the beloved Mercenaries mode. The entry that pushed 'action RE' so far the series had to reboot — and that a cult of fans now defends fiercely.",
+        tags: ["Action", "Co-op", "Third Person", "Zombies", "Multiplayer", "Set Pieces"],
+        allLabel: "Mostly Positive", allPct: "~79%", allCount: "60,000+", allColor: C.pos, recentLabel: "Mostly Positive", recentPct: "~81%", recentColor: C.pos,
+        story: 5.8, fun: 7.2, world: 6.4, replay: 7.6,
+        blurb: "The glorious mess. Horror's rock bottom, co-op chaos's guilty pleasure — its cult grows yearly.",
+        quote: "Consensus: as a Resident Evil game it's the nadir; as a co-op B-movie with secretly deep melee mechanics it's a blast. Leon's campaign is decent, Chris' is a cover shooter, and Mercenaries is elite.",
+        praise1: "The movement/melee system (sliding, counters, suplexes) has genuine hidden depth — Mercenaries devotees swear by it",
+        praise2: "Four campaigns with crossover co-op moments was legitimately ambitious",
+        praise3: "In co-op with the right attitude, it's some of the dumbest fun in the series",
+        crit1: "QTE avalanches, vehicle sections and endless set-pieces bury the survival horror entirely",
+        crit2: "Four campaigns of wildly uneven quality — Chris' is a generic third-person shooter",
+        crit3: "The convoluted global plot is the series' weakest-written story",
+        verdict: "Last place with a fanclub. Grab it for $5, bring a friend, embrace the chaos." },
+      { rank: 4, slug: "re21998", appid: 4249110, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249110/daa4c5f111ce4aec73f996bf6f08bff485f29774/ss_daa4c5f111ce4aec73f996bf6f08bff485f29774.600x338.jpg?t=1775090214","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249110/bff184be7b2a645ab4f4e3facc21c485184cc363/ss_bff184be7b2a645ab4f4e3facc21c485184cc363.600x338.jpg?t=1775090214","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249110/25760567f5f03c045f148e2b8b353c06bee86d03/ss_25760567f5f03c045f148e2b8b353c06bee86d03.600x338.jpg?t=1775090214","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249110/819e6652ca85565a0c0bb32334a29dfa4590b26d/ss_819e6652ca85565a0c0bb32334a29dfa4590b26d.600x338.jpg?t=1775090214"], short: "RE 2 (1998)", yt: null,
+        imgOverride: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249110/db95a4fbb11b56b6dc065dc0d6c662dab47498e5/header.jpg?t=1775090214",
+        title: "Resident Evil 2 (1998)", setting: "Raccoon City · 1998", release: "Apr 1, 2026 (orig. 1998)", releaseTs: 19980121, dev: "Capcom",
+        snippet: "Command rookie cop Leon S. Kennedy or Claire Redfield, desperately searching for her missing brother, through the original Raccoon City outbreak — the 1998 classic, now natively on Steam.",
+        desc: "The best classic-formula Resident Evil, per decades of fan consensus: the A/B zapping system, the R.P.D. station, Mr. X, and four interlocking campaigns. Capcom's 2026 classic ports finally put the untouched original on modern PC — and it shot straight to ~90% positive.",
+        tags: ["Survival Horror", "Classic", "Zombies", "Adventure", "Horror", "Retro"],
+        allLabel: "Very Positive", allPct: "~90%", allCount: "1,800+", allColor: C.pos, recentLabel: "Overwhelmingly Positive", recentPct: "~95%", recentColor: C.pos,
+        story: 8.0, fun: 8.4, world: 9.0, replay: 8.4,
+        blurb: "The 1998 original, finally native on PC — the classic formula's undisputed peak.",
+        quote: "Consensus: the greatest classic RE, full stop. The zapping system made two discs feel like four games, and the R.P.D. remains the series' best-designed space. The 2026 port is bare-bones but faithful — exactly what the preservation crowd asked for.",
+        praise1: "A/B scenario zapping — choices in Leon's run visibly ripple into Claire's",
+        praise2: "The R.P.D. police station is the finest survival-horror map ever drawn",
+        praise3: "The 2026 port runs the real 1998 game — no filters, no revisionism, saves anywhere",
+        crit1: "Tank controls and fixed cameras are a genuine wall for remake-era players",
+        crit2: "Port is deliberately minimal — no rewind, few extras beyond the original bonuses",
+        crit3: "Voice acting is gloriously, unfixably 1998",
+        verdict: "The classic pick. Play the remake for polish, this for the blueprint — fans keep ranking it top-five regardless." },
+      { rank: 7, slug: "re1996", appid: 4249100, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249100/28a917f81c38a779214468fce6938458b8d188ba/ss_28a917f81c38a779214468fce6938458b8d188ba.600x338.jpg?t=1783037618","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249100/8d5ae1f0295fafc412c86d09c69e077a417ed7f3/ss_8d5ae1f0295fafc412c86d09c69e077a417ed7f3.600x338.jpg?t=1783037618","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249100/93a31c5cb17e193807e062b527c4a6e1552a9507/ss_93a31c5cb17e193807e062b527c4a6e1552a9507.600x338.jpg?t=1783037618","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249100/569ea4f3d4273f47d15b48eb26c03c01cd546d48/ss_569ea4f3d4273f47d15b48eb26c03c01cd546d48.600x338.jpg?t=1783037618"], short: "RE (1996)", yt: null,
+        imgOverride: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249100/370da9c8c5e4573ea3c9d6ff22c88e89728fa0ed/header.jpg?t=1783037618",
+        title: "Resident Evil (1996)", setting: "Spencer Mansion · 1998", release: "Apr 1, 2026 (orig. 1996)", releaseTs: 19960322, dev: "Capcom",
+        snippet: "Your S.T.A.R.S. squad is choppered to a remote mansion to investigate a bio-experiment gone wrong. Arm yourself, solve puzzles — and beware the deadly embrace of the original Resident Evil.",
+        desc: "Where survival horror got its name: the 1996 PlayStation original with the live-action intro, the door-loading dread, and the 'Jill sandwich'. The 2026 classic port preserves it all — a museum piece that still bites.",
+        tags: ["Survival Horror", "Classic", "Zombies", "Horror", "Retro", "Puzzle"],
+        allLabel: "Very Positive", allPct: "~88%", allCount: "1,400+", allColor: C.pos, recentLabel: "Overwhelmingly Positive", recentPct: "~96%", recentColor: C.pos,
+        story: 6.8, fun: 7.6, world: 8.8, replay: 7.8,
+        blurb: "The 1996 genesis, preserved untouched — camp, dread, door animations and all.",
+        quote: "Consensus: the founding document. Clunkier than its own 2002 remake in every way, and fans love it anyway — the B-movie voice acting and mansion dread are inseparable from what the series is. Preservation done right.",
+        praise1: "The genre's origin point, playable natively on PC for the first time",
+        praise2: "Jill/Chris dual campaigns with real differences in items, allies and difficulty",
+        praise3: "The infamous live-action FMV intro, uncut — a time capsule fans quote line-for-line",
+        crit1: "The 2002 remake (also on this list) does everything this does, better — except history",
+        crit2: "Original inventory management is punishing even by classic standards",
+        crit3: "No quality-of-life additions beyond save states",
+        verdict: "For fans doing the pilgrimage. As a museum piece: essential. As an entry point: start elsewhere." },
+      { rank: 10, slug: "re31999", appid: 4249120, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249120/b903183bd445532484e1c147237f89078da78686/ss_b903183bd445532484e1c147237f89078da78686.600x338.jpg?t=1775090236","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249120/08803b21ec16d82072ad4904f41fddd29c4ae7b2/ss_08803b21ec16d82072ad4904f41fddd29c4ae7b2.600x338.jpg?t=1775090236","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249120/e6ddd081a3e962676365b3818b275dfa247157cc/ss_e6ddd081a3e962676365b3818b275dfa247157cc.600x338.jpg?t=1775090236","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249120/cc6eb6225657ab65011d1c58eb953b26faf7cece/ss_cc6eb6225657ab65011d1c58eb953b26faf7cece.600x338.jpg?t=1775090236"], short: "RE 3 (1999)", yt: null,
+        imgOverride: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4249120/a882eb9852c45108a0e4d725cd15132387ab038e/header.jpg?t=1775090236",
+        title: "Resident Evil 3: Nemesis (1999)", setting: "Raccoon City · 1998", release: "Apr 1, 2026 (orig. 1999)", releaseTs: 19990922, dev: "Capcom",
+        snippet: "Jill Valentine fights her way out of a Raccoon City crawling with zombies — stalked block by block by the Nemesis, a bioweapon built to hunt S.T.A.R.S. members.",
+        desc: "The original Nemesis experience: a faster, more action-forward classic where the series' scariest stalker actually follows you between areas, live-selection choices branch the route, and The Mercenaries mode was born. Everything fans missed in the 2020 remake, preserved.",
+        tags: ["Survival Horror", "Classic", "Zombies", "Horror", "Retro", "Action"],
+        allLabel: "Very Positive", allPct: "~87%", allCount: "950+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~91%", recentColor: C.pos,
+        story: 7.2, fun: 8.0, world: 8.4, replay: 8.0,
+        blurb: "The real Nemesis: the 1999 stalker classic the 2020 remake left on the cutting-room floor.",
+        quote: "Consensus: the definitive answer to 'what did the RE3 remake cut?' — the Clock Tower, the park, live selections, and a Nemesis who genuinely hunts. Fans rank it above its own remake, and the ~87% score backs them up.",
+        praise1: "Nemesis' semi-random pursuit is still scarier than his scripted 2020 counterpart",
+        praise2: "Live-selection branches and randomized item spots built real replay value in 1999",
+        praise3: "The Mercenaries debuted here — the series' best bonus mode",
+        crit1: "Shortest of the classic trilogy even before the remake comparison",
+        crit2: "More ammo, more action — classic purists dock it for the tonal shift",
+        crit3: "Dodge mechanic is essential and the game barely teaches it",
+        verdict: "The fan-preferred RE3. Three slots above its own remake, and the fanbase considers that fair." },
+      { rank: 12, slug: "revelations", appid: 222480, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/222480/ss_fd5cce21ff888076c2fae31ffa5b2b35ab166dc9.600x338.jpg?t=1769125357","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/222480/ss_55d1aff65fb1cf6437b741e2fd353a0082e717c6.600x338.jpg?t=1769125357","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/222480/ss_b1cb1ecf3721f31660a9a6dac9f9b66426ddbada.600x338.jpg?t=1769125357","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/222480/ss_da0c1f14ab42c43a96ae017c6a41466d89138674.600x338.jpg?t=1769125357"], short: "Revelations", yt: "lDTglF76SDQ",
+        title: "Resident Evil Revelations", setting: "M.V. Queen Zenobia · 2005", release: "May 21, 2013", releaseTs: 20130521, dev: "Capcom",
+        snippet: "Jill Valentine boards the ghost ship Queen Zenobia in search of Chris Redfield — a return to claustrophobic survival horror, remastered for PC from the acclaimed 3DS original.",
+        desc: "The handheld experiment that out-horrored its console siblings: episodic structure, the scanning-driven exploration of a derelict cruise liner, and Raid Mode — the co-op loot grind fans sank hundreds of hours into. A bridge between RE5's action era and RE7's rebirth.",
+        tags: ["Horror", "Action", "Zombies", "Survival Horror", "Co-op", "Adventure"],
+        allLabel: "Mostly Positive", allPct: "~77%", allCount: "4,200+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~83%", recentColor: C.pos,
+        story: 6.6, fun: 7.4, world: 7.8, replay: 7.6,
+        blurb: "The ghost-ship chapter: real horror in the action era, plus the endlessly replayable Raid Mode.",
+        quote: "Consensus: the Queen Zenobia sections are the scariest thing Capcom made between RE4 and RE7 — and Raid Mode quietly became the reason half its owners kept playing. The land-based episodes drag; the ship carries it.",
+        praise1: "The Queen Zenobia is a proper haunted house — cramped, wet, and hostile",
+        praise2: "Raid Mode: the series' most replayable bonus mode, with co-op and a real loot loop",
+        praise3: "Jill and the episodic 'previously on...' structure give it a distinct identity",
+        crit1: "Chris and Quint/Keith side-episodes break the ship's tension badly",
+        crit2: "3DS origins show in texture work and enemy variety",
+        crit3: "The plot's BSAA/FBC conspiracy is convoluted even for this series",
+        verdict: "Underrated then, quietly beloved now. Buy on sale, stay for Raid Mode." },
+      { rank: 16, slug: "resistance", appid: 952070, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/952070/ss_d0a4e8d7ad132b84dcfa81b159e9966546a3c4d8.600x338.jpg?t=1770602603","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/952070/ss_43b2e9f4a8ae4669bba7aec19c5c05abcbfa61da.600x338.jpg?t=1770602603","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/952070/ss_3cad66e33d8bb3030e958a48a236bb1d65031c0e.600x338.jpg?t=1770602603","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/952070/ss_94878f724d6c81ae94aedde4da81e964801c013f.600x338.jpg?t=1770602603"], short: "Resistance", yt: "fsFrFxbnDek",
+        title: "Resident Evil Resistance", setting: "Raccoon City experiments · 1998", release: "Apr 3, 2020", releaseTs: 20200403, dev: "Capcom / NeoBards",
+        snippet: "A 1-vs-4 asymmetric online experiment: four survivors race to escape while a Mastermind spawns traps, cameras and Mr. X against them.",
+        desc: "The multiplayer half of the RE3 remake package: survivors cooperate through timed escape rooms while a fifth player plays sadistic dungeon master. A genuinely clever premise the fanbase judged half-finished — and whose servers now decide its fate.",
+        tags: ["Multiplayer", "Zombies", "Survival Horror", "Online Co-Op", "Action", "Asymmetric"],
+        allLabel: "Mostly Negative", allPct: "~39%", allCount: "2,300+", allColor: C.neg, recentLabel: "Mostly Negative", recentPct: "~26%", recentColor: C.neg,
+        story: 4.0, fun: 5.8, world: 5.6, replay: 5.0,
+        blurb: "The 4v1 experiment: a clever Mastermind premise the matchmaking couldn't save.",
+        quote: "Consensus: playing Mastermind — spawning Mr. X on four panicking friends — is genuinely great for a weekend. Everything around it (queues, balance, cheaters, abandonment) is why it sits at 39%. Fans mourn the concept, not the game.",
+        praise1: "Mastermind play is a legitimately fresh idea — RE as a haunted-house tycoon",
+        praise2: "Survivor kits are distinct and team synergy matters when a lobby cooperates",
+        praise3: "Free with RE3 (2020) — nobody paid full price for it alone",
+        crit1: "Matchmaking, balance and cheating were never fixed; support ended within a year",
+        crit2: "Survivor-side play is repetitive within hours",
+        crit3: "Server-dependent: when the lights go out, the game effectively ceases to exist",
+        verdict: "A footnote with one great idea. Ranked above nothing but its own servers' uptime." },
+      { rank: 17, slug: "veronica", appid: 4824610, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4824610/5f574a15cb682397b7a03ff06a09969e65201c9d/ss_5f574a15cb682397b7a03ff06a09969e65201c9d.600x338.jpg?t=1780990195","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4824610/a9caac1b58c088ee5ca7fcc41068fbe35d16e199/ss_a9caac1b58c088ee5ca7fcc41068fbe35d16e199.600x338.jpg?t=1780990195","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4824610/1bbd0659e0318713e518a80db33dc7190d192947/ss_1bbd0659e0318713e518a80db33dc7190d192947.600x338.jpg?t=1780990195","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4824610/3ab23ddf1330d9ffb2697a0fae666ad8684e889c/ss_3ab23ddf1330d9ffb2697a0fae666ad8684e889c.600x338.jpg?t=1780990195"], short: "Veronica (2027)", yt: "1wAvJoWyfrM",
+        imgOverride: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4824610/28045d733a3ada082858b5b1a5149e33ee40f378/header.jpg?t=1780990195",
+        title: "Resident Evil Veronica", setting: "Rockfort Island · 2027", release: "2027 (announced)", releaseTs: 20270101, dev: "Capcom",
+        snippet: "A ground-up remake of 2000's Code: Veronica — Claire Redfield's search for Chris leads from a prison island to Antarctica as the Ashford family's madness unfolds.",
+        desc: "The remake fans demanded loudest, finally announced: Code: Veronica rebuilt on RE Engine for 2027. Claire and Steve, the Ashford twins, Rockfort Island and Antarctica — the one major classic the remake era skipped. No reviews yet; hype meter only.",
+        tags: ["Survival Horror", "Remake", "Zombies", "Female Protagonist", "Upcoming", "Horror"],
+        allLabel: "Coming 2027", allPct: "TBA", allCount: "no reviews yet", allColor: C.mix, recentLabel: "Wishlist it", recentPct: "TBA", recentColor: C.mix,
+        story: 0, fun: 0, world: 0, replay: 0,
+        blurb: "The announced Code: Veronica remake — unranked until it ships. Listed for the watchlist.",
+        quote: "Anticipation consensus: the most-requested remake in the series, and the announcement broke the fanbase's 'no more remakes' resolve overnight. Scores stay empty until 2027 — this entry is a bookmark, not a ranking.",
+        praise1: "Code: Veronica's story (Claire, Steve, the Ashfords) is top-tier RE canon awaiting modern treatment",
+        praise2: "First remake-era title to leave Raccoon City entirely",
+        praise3: "Capcom's remake track record (RE2, RE4) has earned the benefit of the doubt",
+        crit1: "Unreleased — everything here is announcement-trailer inference",
+        crit2: "Fans fear RE3-remake-style cuts to the sprawling original",
+        crit3: "The original's fixed-camera pacing may resist the over-shoulder translation",
+        verdict: "Slot #17 is provisional and says nothing about quality — it simply doesn't exist yet." }
+    ];
+    const mkT = (u) => ({ src: u, open: () => this.setState({ lightbox: u.replace(".600x338.", ".1920x1080.") }) });
+    const enrich = (g) => ({ ...g,
+      openImg: () => this.setState({ lightbox: g.imgOverride || "https://cdn.cloudflare.steamstatic.com/steam/apps/" + g.appid + "/header.jpg" }),
+      anchor: "#" + g.slug,
+      img: g.imgOverride || "https://cdn.cloudflare.steamstatic.com/steam/apps/" + g.appid + "/header.jpg",
+      url: g.urlOverride || "https://store.steampowered.com/app/" + g.appid + "/",
+      hasYt: !!g.yt, noYt: !g.yt,
+      ytEmbed: g.yt ? "https://www.youtube.com/embed/" + g.yt : "",
+      ytSearch: "https://www.youtube.com/results?search_query=" + encodeURIComponent(g.title + " official trailer"),
+      thumbs: (g.thumbsOverride || g.shots || (g.yt ? ["https://img.youtube.com/vi/" + g.yt + "/hq1.jpg", "https://img.youtube.com/vi/" + g.yt + "/hq2.jpg", "https://img.youtube.com/vi/" + g.yt + "/hq3.jpg", "https://img.youtube.com/vi/" + g.yt + "/hqdefault.jpg"] : [])).map(mkT),
+      rankLabel: "#" + g.rank, rankColor: g.rank <= 3 ? "#ffc82c" : "#8f98a0",
+      storyW: (g.story * 10) + "%", funW: (g.fun * 10) + "%", worldW: (g.world * 10) + "%", replayW: (g.replay * 10) + "%",
+      delay: (Math.min(g.rank, 10) * 0.04) + "s",
+      story: g.story.toFixed(1), fun: g.fun.toFixed(1), world: g.world.toFixed(1), replay: g.replay.toFixed(1) });
+    const all = G.map(enrich);
+    const rb = this.state.rankBy;
+    const dims = { "Story": "story", "Fun": "fun", "World": "world", "Replay value": "replay" };
+    let ranked = [...all];
+    if (rb === "Fan rank") ranked.sort((a, b) => b.rank - a.rank);
+    else if (rb === "Steam rating") ranked.sort((a, b) => parseInt(b.allPct.replace(/\D/g, "")) - parseInt(a.allPct.replace(/\D/g, "")));
+    else ranked.sort((a, b) => parseFloat(b[dims[rb]]) - parseFloat(a[dims[rb]]));
+    const chips = ["Fan rank", "Story", "Fun", "World", "Replay value", "Steam rating"].map((d) => ({
+      label: d, onClick: () => this.setState({ rankBy: d }),
+      bg: d === rb ? "linear-gradient(90deg,#67c1f5,#417a9b)" : "rgba(103,193,245,0.15)",
+      color: d === rb ? "#ffffff" : "#67c1f5" }));
+    const rankHint = rb === "Fan rank" ? "#17 → #1 · story + fun weighting" : "best first · sorted by " + rb.toLowerCase();
+    const sortBy = this.props.sortBy ?? "Fan rank";
+    let games = [...all];
+    if (sortBy === "Steam rating") games.sort((a, b) => parseInt(b.allPct.replace(/\D/g, "")) - parseInt(a.allPct.replace(/\D/g, "")));
+    else if (sortBy === "Release date") games.sort((a, b) => b.releaseTs - a.releaseTs);
+    else games.sort((a, b) => a.rank - b.rank);
+    const orders = [
+      { name: "Story Timeline Order", why: "Follow the outbreak's history from the mansion incident to the ruins of Raccoon City — using the remakes as the canonical retellings.",
+        items: [
+          { n: "01", name: "RE 0 HD", note: "Jul 1998" }, { n: "02", name: "RE HD Remaster", note: "Jul 1998" },
+          { n: "03", name: "RE 2 (2019)", note: "Sep 1998" }, { n: "04", name: "RE 3 (2020)", note: "Sep-Oct 1998" },
+          { n: "05", name: "RE 4 (2023)", note: "2004" }, { n: "06", name: "RE 5", note: "2009" },
+          { n: "07", name: "RE 6", note: "2013" }, { n: "08", name: "RE 7", note: "2017" },
+          { n: "09", name: "Village", note: "2021" }, { n: "10", name: "Requiem", note: "2026" }
+        ] },
+      { name: "Newcomer On-Ramp", why: "Start with the modern masterpieces, then work backward into the classics once the bug bites. No lore prerequisites for the first three.",
+        items: [
+          { n: "01", name: "RE 2 (2019)", note: "the hook" }, { n: "02", name: "RE 7", note: "pure fear" },
+          { n: "03", name: "RE 4 (2023)", note: "the peak" }, { n: "04", name: "Village", note: "the ride" },
+          { n: "05", name: "Requiem", note: "the present" }, { n: "06", name: "RE 3 (2020)", note: "the epilogue" },
+          { n: "07", name: "RE HD Remaster", note: "the roots" }, { n: "08", name: "RE 5", note: "co-op break" },
+          { n: "09", name: "RE 0 HD", note: "deep lore" }, { n: "10", name: "RE 6", note: "the dare" }
+        ] },
+      { name: "Horror → Action Spectrum", why: "Order by dread: start with pure survival horror and slide toward full action blockbuster. Stop wherever your nerves prefer.",
+        items: [
+          { n: "01", name: "RE 7", note: "maximum dread" }, { n: "02", name: "RE HD Remaster", note: "classic dread" },
+          { n: "03", name: "RE 0 HD", note: "classic dread" }, { n: "04", name: "RE 2 (2019)", note: "tense" },
+          { n: "05", name: "Requiem", note: "tense" }, { n: "06", name: "Village", note: "horror ride" },
+          { n: "07", name: "RE 3 (2020)", note: "action-horror" }, { n: "08", name: "RE 4 (2023)", note: "action-horror" },
+          { n: "09", name: "RE 4 (2005)", note: "action classic" }, { n: "10", name: "RE 5 + RE 6", note: "full action" }
+        ] }
+    ];
+    const mo = this.state.menuOpen; return { menuOpen: mo, toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), bar1: mo ? "translateY(6px) rotate(45deg)" : "none", bar2: mo ? "0" : "1", bar3: mo ? "translateY(-6px) rotate(-45deg)" : "none", menuMaxH: mo ? "300px" : "0px", menuOpacity: mo ? "1" : "0", ranked, games, orders, chips, rankHint, lightbox: this.state.lightbox, closeLightbox: () => this.setState({ lightbox: null }), sortLabel: sortBy, showCritiques: this.props.showCritiques ?? true };
+  }
+}
+</script>
+</body>
+</html>

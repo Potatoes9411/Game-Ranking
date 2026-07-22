@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+html{scroll-behavior:smooth;}
+body{margin:0;background:#1b2838;color:#c6d4df;font-family:'Motiva Sans',Arial,Helvetica,sans-serif;}
+a{color:#66c0f4;text-decoration:none;}
+a:hover{color:#a4d7f5;}
+::selection{background:#54a5d4;color:#fff;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes growBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</helmet>
+<div id="top" style="min-width:1100px;background:#1b2838">
+  <div style="background:#171a21">
+    <div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px">
+      <div style="display:flex;align-items:baseline;gap:16px">
+        <div style="font-size:22px;font-weight:700;letter-spacing:1px;color:#dcdedf;text-transform:uppercase">Game Ranking System</div>
+        <div style="font-size:11px;color:#8f98a0;text-transform:uppercase;letter-spacing:1px">fan-consensus edition · July 2026</div>
+      </div>
+      <div style="display:flex;gap:24px;font-size:14px;text-transform:uppercase;letter-spacing:.5px">
+        <a href="#ranking" style="color:#b8b6b4;transition:color .15s" style-hover="color:#ffffff;text-decoration:none">Ranking</a>
+        <a href="#games" style="color:#b8b6b4;transition:color .15s" style-hover="color:#ffffff;text-decoration:none">Game Pages</a>
+        <a href="#orders" style="color:#b8b6b4;transition:color .15s" style-hover="color:#ffffff;text-decoration:none">Play Orders</a>
+      </div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding:0 24px 12px">
+      <div onClick="{{ toggleMenu }}" style="display:inline-flex;align-items:center;gap:10px;cursor:pointer;padding:7px 12px;border-radius:2px;background:rgba(103,193,245,0.15);transition:background .15s" style-hover="background:rgba(103,193,245,0.3)">
+        <div style="display:flex;flex-direction:column;gap:4px;width:18px">
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:transform .3s ease;transform:{{ bar1 }}"></div>
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:opacity .25s ease;opacity:{{ bar2 }}"></div>
+          <div style="height:2px;background:#67c1f5;border-radius:1px;transition:transform .3s ease;transform:{{ bar3 }}"></div>
+        </div>
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#67c1f5">Franchises · Tomb Raider</div>
+      </div>
+      <div style="overflow:hidden;max-height:{{ menuMaxH }};opacity:{{ menuOpacity }};transition:max-height .35s ease,opacity .3s ease">
+        <div style="display:flex;flex-direction:column;gap:2px;padding-top:8px;width:300px">
+        <a href="AC%20Fan%20Ranking%20Storefront%20v2.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Assassin's Creed</a>
+        <a href="Far%20Cry%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Far Cry</a>
+        <a href="Mafia%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Mafia</a>
+        <a href="Resident%20Evil%20Fan%20Ranking%20Storefront.dc.html" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:rgba(103,193,245,0.12);color:#67c1f5;transition:background .15s,color .15s" style-hover="background:rgba(103,193,245,0.3);color:#ffffff;text-decoration:none">Resident Evil</a>
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border-radius:2px;background:linear-gradient(90deg,#67c1f5,#417a9b);color:#ffffff">Tomb Raider — you are here</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="background:linear-gradient(180deg,#2e4460 0%,#1b2838 420px)">
+    <div style="max-width:1240px;margin:0 auto;padding:48px 24px 28px">
+      <div style="font-size:12px;color:#66c0f4;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;animation:fadeUp .5s ease both">14 games · story × fun × world × replay · what the fanbase actually thinks</div>
+      <div style="font-size:44px;font-weight:700;line-height:1.1;color:#ffffff;max-width:880px;text-wrap:pretty;animation:fadeUp .6s ease .05s both">The Tomb Raider saga on Steam, ranked by the raiders who cleared every tomb.</div>
+      <div style="font-size:15px;line-height:1.6;color:#acb2b8;max-width:820px;margin-top:16px;animation:fadeUp .6s ease .12s both">A store-page deep dive across three decades of Lara Croft — the Core Design classics, the Crystal Dynamics reinvention, and the Survivor trilogy — Steam user ratings, store data, embedded trailers, and long-tail fan sentiment across four axes: <b style="color:#c6d4df">story</b>, <b style="color:#c6d4df">fun</b>, <b style="color:#c6d4df">world</b> and <b style="color:#c6d4df">replay value</b>. Ratings are snapshots (July 20, 2026); older titles approximate.</div>
+    </div>
+
+    <div id="ranking" style="max-width:1240px;margin:0 auto;padding:20px 24px 48px">
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:4px">
+        <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">The Definitive Fan-Consensus Ranking</div>
+        <div style="font-size:12px;color:#8f98a0">{{ rankHint }}</div>
+      </div>
+      <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin-bottom:12px"></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+        <div style="font-size:11px;color:#556772;text-transform:uppercase;letter-spacing:1px">Rank by:</div>
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+          <div onClick="{{ c.onClick }}" style="cursor:pointer;font-size:12px;font-weight:600;padding:5px 14px;border-radius:2px;background:{{ c.bg }};color:{{ c.color }};transition:background .15s,color .15s">{{ c.label }}</div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{ ranked }}" as="g" hint-placeholder-count="11">
+          <a href="{{ g.anchor }}" style="display:grid;grid-template-columns:56px 154px 1fr 330px 140px;gap:16px;align-items:center;background:rgba(0,0,0,0.2);padding:8px 16px 8px 8px;color:inherit;text-decoration:none;border-radius:2px;transition:background .15s;animation:fadeUp .45s ease {{ g.delay }} both" style-hover="background:#2e4460;text-decoration:none">
+            <div style="font-size:30px;font-weight:700;color:{{ g.rankColor }};text-align:center">{{ g.rankLabel }}</div>
+            <img src="{{ g.img }}" alt="{{ g.title }}" style="width:154px;height:72px;object-fit:cover;display:block">
+            <div>
+              <div style="font-size:16px;font-weight:700;color:#c7d5e0">{{ g.title }}</div>
+              <div style="font-size:12.5px;line-height:1.45;color:#8f98a0;margin-top:3px;text-wrap:pretty">{{ g.blurb }}</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px">
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Story</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.storyW }};background:#ffc82c;transform-origin:left;animation:growBar .8s ease .2s both"></div></div><div style="color:#ffc82c;font-size:11px">{{ g.story }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Fun</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.funW }};background:#66c0f4;transform-origin:left;animation:growBar .8s ease .3s both"></div></div><div style="color:#66c0f4;font-size:11px">{{ g.fun }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>World</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.worldW }};background:#90ba3c;transform-origin:left;animation:growBar .8s ease .4s both"></div></div><div style="color:#90ba3c;font-size:11px">{{ g.world }}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:40px 1fr 26px;gap:6px;align-items:center;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#556772">
+                <div>Replay</div><div style="height:5px;background:#16202d;border-radius:2px;overflow:hidden"><div style="height:5px;width:{{ g.replayW }};background:#c586d8;transform-origin:left;animation:growBar .8s ease .5s both"></div></div><div style="color:#c586d8;font-size:11px">{{ g.replay }}</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:13px;font-weight:600;color:{{ g.allColor }}">{{ g.allLabel }}</div>
+              <div style="font-size:11px;color:#556772;margin-top:2px">{{ g.allPct }} of {{ g.allCount }}</div>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div id="games" style="max-width:1240px;margin:0 auto;padding:28px 24px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between">
+      <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">Game Pages</div>
+      <div style="font-size:12px;color:#8f98a0">sorted by: {{ sortLabel }} · change in Tweaks</div>
+    </div>
+    <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:6px 0 24px"></div>
+    <div style="display:flex;flex-direction:column;gap:40px">
+      <sc-for list="{{ games }}" as="g" hint-placeholder-count="2">
+        <div id="{{ g.slug }}" data-screen-label="{{ g.title }}" style="background:linear-gradient(180deg,rgba(62,90,121,0.35),rgba(27,40,56,0.1) 300px);padding:16px 20px 24px;border-radius:4px;animation:fadeUp .5s ease both">
+          <div style="font-size:12px;color:#56707f;margin-bottom:6px">All Games &gt; Adventure &gt; Tomb Raider Franchise &gt; <span style="color:#8f98a0">{{ g.short }}</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <div style="font-size:26px;font-weight:700;color:#ffffff">{{ g.title }}</div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="font-size:12px;color:#8f98a0">{{ g.setting }}</div>
+              <div style="font-size:14px;font-weight:700;color:#1b2838;background:{{ g.rankColor }};padding:3px 10px;border-radius:2px">FAN RANK {{ g.rankLabel }}</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 324px;gap:14px">
+            <div>
+              <sc-if value="{{ g.hasYt }}" hint-placeholder-val="{{ true }}">
+                <div style="position:relative;width:100%;aspect-ratio:16/9;background:#000">
+                  <iframe src="{{ g.ytEmbed }}" title="{{ g.title }} trailer" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px">
+                  <sc-for list="{{ g.thumbs }}" as="t" hint-placeholder-count="4">
+                    <img src="{{ t.src }}" onClick="{{ t.open }}" alt="{{ g.short }} gameplay still" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.85;cursor:zoom-in;transition:opacity .2s,transform .2s" style-hover="opacity:1;transform:scale(1.03)">
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ g.noYt }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ g.ytSearch }}" target="_blank" style="position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden" style-hover="text-decoration:none">
+                  <img src="{{ g.img }}" alt="{{ g.title }} key art" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55">
+                  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+                    <div style="width:64px;height:64px;border-radius:50%;background:rgba(23,26,33,0.85);border:2px solid #66c0f4;display:flex;align-items:center;justify-content:center;color:#66c0f4;font-size:22px;padding-left:5px">▶</div>
+                    <div style="font-size:13px;color:#c6d4df">Watch the official trailer on YouTube ↗</div>
+                  </div>
+                </a>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px">
+                  <sc-for list="{{ g.thumbs }}" as="t" hint-placeholder-count="4">
+                    <img src="{{ t.src }}" onClick="{{ t.open }}" alt="{{ g.short }} gameplay still" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;opacity:.85;cursor:zoom-in;transition:opacity .2s,transform .2s" style-hover="opacity:1;transform:scale(1.03)">
+                  </sc-for>
+                </div>
+              </sc-if>
+              <div style="font-size:13px;line-height:1.5;color:#c6d4df;margin-top:12px;text-wrap:pretty">{{ g.snippet }}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <img src="{{ g.img }}" onClick="{{ g.openImg }}" alt="{{ g.title }} key art" style="width:100%;display:block;cursor:zoom-in">
+              <div style="display:flex;flex-direction:column;gap:4px;font-size:12px">
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">All Reviews:</span><span style="color:{{ g.allColor }}">{{ g.allLabel }} ({{ g.allCount }})<span style="color:#556772"> — {{ g.allPct }} positive</span></span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Recent Reviews:</span><span style="color:{{ g.recentColor }}">{{ g.recentLabel }}<span style="color:#556772"> — {{ g.recentPct }} positive</span></span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Release Date:</span><span style="color:#8f98a0">{{ g.release }}</span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Developer:</span><span style="color:#66c0f4">{{ g.dev }}</span></div>
+                <div style="display:grid;grid-template-columns:118px 1fr;gap:8px"><span style="color:#556772;text-transform:uppercase">Publisher:</span><span style="color:#66c0f4">{{ g.pub }}</span></div>
+              </div>
+              <div>
+                <div style="font-size:11px;color:#556772;text-transform:uppercase;margin-bottom:5px">Popular user-defined tags for this product:</div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px">
+                  <sc-for list="{{ g.tags }}" as="t" hint-placeholder-count="5">
+                    <div style="font-size:11px;padding:2px 8px;background:rgba(103,193,245,0.2);border-radius:2px;color:#67c1f5;transition:background .15s" style-hover="background:rgba(103,193,245,0.4)">{{ t }}</div>
+                  </sc-for>
+                </div>
+              </div>
+              <a href="{{ g.url }}" target="_blank" style="display:block;text-align:center;padding:9px;background:linear-gradient(to right,#75b022 5%,#588a1b 95%);color:#d2efa9;border-radius:2px;font-weight:600;font-size:14px;margin-top:auto;transition:filter .15s" style-hover="filter:brightness(1.2);color:#ffffff;text-decoration:none">View on Steam ↗</a>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 324px;gap:14px;margin-top:20px">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#ffffff;text-transform:uppercase">About This Game</div>
+              <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:5px 0 10px"></div>
+              <div style="font-size:14px;line-height:1.65;color:#acb2b8;text-wrap:pretty">{{ g.desc }}</div>
+              <div style="font-size:14px;font-weight:700;color:#ffffff;text-transform:uppercase;margin-top:20px">Deep-Dive Fan Sentiment</div>
+              <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:5px 0 10px"></div>
+              <blockquote style="margin:0 0 14px;padding:12px 16px;border-left:3px solid #66c0f4;background:rgba(0,0,0,0.2);font-size:13.5px;line-height:1.55;color:#c6d4df;font-style:italic">{{ g.quote }}</blockquote>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+                <div style="background:rgba(0,0,0,0.2);padding:12px 14px;border-radius:3px">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#66c0f4;margin-bottom:8px;text-transform:uppercase">👍 What fans praise</div>
+                  <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.5;color:#acb2b8">
+                    <div>· {{ g.praise1 }}</div>
+                    <div>· {{ g.praise2 }}</div>
+                    <div>· {{ g.praise3 }}</div>
+                  </div>
+                </div>
+                <sc-if value="{{ showCritiques }}" hint-placeholder-val="{{ true }}">
+                  <div style="background:rgba(0,0,0,0.2);padding:12px 14px;border-radius:3px">
+                    <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#a34c25;margin-bottom:8px;text-transform:uppercase">👎 Valid critiques</div>
+                    <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;line-height:1.5;color:#acb2b8">
+                      <div>· {{ g.crit1 }}</div>
+                      <div>· {{ g.crit2 }}</div>
+                      <div>· {{ g.crit3 }}</div>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+            <div>
+              <div style="background:rgba(0,0,0,0.2);padding:14px 16px;border-radius:3px">
+                <div style="font-size:11px;color:#556772;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Fan Scorecard</div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>Story</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.storyW }};background:#ffc82c;transform-origin:left;animation:growBar .8s ease .2s both"></div></div><div style="color:#ffc82c;font-size:12px">{{ g.story }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>Fun</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.funW }};background:#66c0f4;transform-origin:left;animation:growBar .8s ease .3s both"></div></div><div style="color:#66c0f4;font-size:12px">{{ g.fun }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772;margin-bottom:8px">
+                  <div>World</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.worldW }};background:#90ba3c;transform-origin:left;animation:growBar .8s ease .4s both"></div></div><div style="color:#90ba3c;font-size:12px">{{ g.world }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:48px 1fr 36px;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;color:#556772">
+                  <div>Replay</div><div style="height:7px;background:#16202d;border-radius:3px;overflow:hidden"><div style="height:7px;width:{{ g.replayW }};background:#c586d8;transform-origin:left;animation:growBar .8s ease .5s both"></div></div><div style="color:#c586d8;font-size:12px">{{ g.replay }}</div>
+                </div>
+                <div style="font-size:12.5px;line-height:1.55;color:#8f98a0;margin-top:12px;text-wrap:pretty">{{ g.verdict }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="orders" style="max-width:1240px;margin:0 auto;padding:40px 24px 24px">
+    <div style="display:flex;align-items:baseline;gap:14px">
+      <div style="font-size:15px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.5px">Customized Play Orders</div>
+      <div style="font-size:12px;color:#8f98a0">pick the pathway that matches how you want to experience it</div>
+    </div>
+    <div style="height:2px;background:linear-gradient(90deg,#66c0f4,rgba(102,192,244,0));margin:6px 0 18px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+      <sc-for list="{{ orders }}" as="o" hint-placeholder-count="3">
+        <div style="background:rgba(0,0,0,0.2);border-radius:3px;padding:16px 18px;animation:fadeUp .5s ease both">
+          <div style="font-size:16px;font-weight:700;color:#ffffff">{{ o.name }}</div>
+          <div style="font-size:12.5px;line-height:1.5;color:#8f98a0;margin:6px 0 14px;text-wrap:pretty">{{ o.why }}</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <sc-for list="{{ o.items }}" as="s" hint-placeholder-count="11">
+              <div style="display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:baseline;border-bottom:1px solid rgba(103,193,245,0.08);padding-bottom:6px">
+                <div style="font-size:11px;color:#66c0f4">{{ s.n }}</div>
+                <div style="font-size:13px;font-weight:600;color:#c6d4df">{{ s.name }}</div>
+                <div style="font-size:11px;color:#556772">{{ s.note }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:14px;background:rgba(103,193,245,0.08);border-radius:3px;padding:14px 18px;font-size:13px;line-height:1.6;color:#acb2b8;text-wrap:pretty"><b style="color:#66c0f4">Short on time?</b> Play the Survivor trilogy: Tomb Raider (2013) → Rise → Shadow. One complete origin story, modern controls, zero backlog guilt.</div>
+  </div>
+
+  <sc-if value="{{ lightbox }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;background:rgba(0,0,0,0.88);display:flex;align-items:center;justify-content:center;z-index:1000;cursor:zoom-out;animation:fadeIn .2s ease">
+      <img src="{{ lightbox }}" alt="Expanded view" style="max-width:92vw;max-height:92vh;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,0.8)">
+    </div>
+  </sc-if>
+  <a href="#top" title="Back to top" style="position:fixed;right:22px;bottom:22px;z-index:900;width:44px;height:44px;border-radius:50%;background:rgba(23,26,33,0.9);border:1px solid rgba(103,193,245,0.4);color:#67c1f5;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,0.5);transition:background .15s,transform .15s" style-hover="background:#2e4460;transform:translateY(-2px);text-decoration:none">↑</a>
+  <div style="background:#171a21;margin-top:28px">
+    <div style="max-width:1240px;margin:0 auto;padding:22px 24px;font-size:11px;line-height:1.7;color:#556772">Independent fan analysis — not affiliated with or endorsed by Crystal Dynamics, Square Enix, Embracer or Valve. Tomb Raider and Lara Croft are trademarks of Crystal Dynamics group of companies. Key art referenced from public store assets; trailers embedded from YouTube. Review figures are point-in-time snapshots (July 20, 2026), approximate for older titles. Scorecards are a synthesis of long-tail community sentiment, not official metrics.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;sortBy&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Fan rank&quot;,&quot;Steam rating&quot;,&quot;Release date&quot;],&quot;default&quot;:&quot;Fan rank&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Game pages&quot;},&quot;showCritiques&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Game pages&quot;}}">
+class Component extends DCLogic {
+  state = { rankBy: "Fan rank", lightbox: null, menuOpen: false };
+  renderVals() {
+    const C = { pos: "#66c0f4", mix: "#b9a074", neg: "#a34c25" };
+    const G = [
+      { rank: 1, slug: "tr2013", appid: 203160, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/203160/ss_65861a8ea2efcb01fca8aa4b1233663bb053ab54.600x338.jpg?t=1765220424","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/203160/ss_cd920308517efb19c11b44e251af89e40fb412d5.600x338.jpg?t=1765220424","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/203160/ss_8f34a87469f3a0c73049cbd0469bdff6e3d22713.600x338.jpg?t=1765220424","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/203160/ss_822faf14b04eac6140067109e75a5a859f4f42db.600x338.jpg?t=1765220424"], short: "Tomb Raider (2013)", yt: "RN7_8Yholm4",
+        title: "Tomb Raider (2013)", setting: "Yamatai · 2013", release: "Mar 4, 2013", releaseTs: 20130304, dev: "Crystal Dynamics", pub: "Square Enix",
+        snippet: "A survivor is born. Shipwrecked on the cursed island of Yamatai, a young, untested Lara Croft must push beyond human endurance to save her friends and escape the Solarii Brotherhood.",
+        desc: "The reboot that reinvented Lara: a gritty, cinematic origin story with modern bow-and-climbing-axe combat, semi-open hubs, optional challenge tombs and the famous radio-tower moment. The best-selling Tomb Raider ever, and the fanbase's most-recommended entry point.",
+        tags: ["Adventure", "Action", "Female Protagonist", "Story Rich", "Third Person", "Reboot"],
+        allLabel: "Very Positive", allPct: "~94%", allCount: "51,000+", allColor: C.pos, recentLabel: "Overwhelmingly Positive", recentPct: "~95%", recentColor: C.pos,
+        story: 8.4, fun: 9.0, world: 8.2, replay: 7.8,
+        blurb: "The reboot that saved the franchise — the fanbase's consensus favorite and the modern entry point.",
+        quote: "Consensus: the strongest single campaign in the series — relentless pacing, a Lara you actually worry about, and combat that still feels great. Fans of the classics grumble it's more Uncharted than tombs, and buy it anyway.",
+        praise1: "The origin-story arc — from terrified castaway to survivor — is the series' best character writing",
+        praise2: "Bow combat, traversal and set-piece pacing hold up perfectly a decade on",
+        praise3: "Yamatai's hubs reward exploration with challenge tombs, relics and upgrade loops",
+        crit1: "Actual tomb raiding is optional — the challenge tombs are short and few",
+        crit2: "Heavier on combat encounters and QTEs than any classic fan wanted",
+        crit3: "The multiplayer mode was dead on arrival (nobody counts it)",
+        verdict: "Fan rank #1. If you play one Tomb Raider, it's this — then keep going." },
+      { rank: 2, slug: "rise", appid: 391220, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/391220/ss_4ef0868ecfc6b19bc1af18b88cabe33fe8147cf7.600x338.jpg?t=1766187095","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/391220/ss_be8bcd75e7dbf8cf7d8c861e15c12211b39f160d.600x338.jpg?t=1766187095","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/391220/ss_3b46aa127290e6ad2f62c125096bf5e901458ad6.600x338.jpg?t=1766187095","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/391220/ss_0602fd918166985793cbae01df4c8a944f1f76dd.600x338.jpg?t=1766187095"], short: "Rise of the Tomb Raider", yt: "Dcipw1aKIbc",
+        title: "Rise of the Tomb Raider", setting: "Siberia · 2015", release: "Feb 9, 2016", releaseTs: 20160209, dev: "Crystal Dynamics", pub: "Square Enix",
+        snippet: "Lara picks up where her father left off, racing Trinity through the Siberian wilderness for the Divine Source — the secret to immortality hidden in the lost city of Kitezh.",
+        desc: "The Survivor trilogy's high point for most fans: bigger hubs, far better and longer challenge tombs, the Blood Ties Croft Manor story, Endurance survival mode, and the 20 Year Celebration content included. The reboot formula, refined.",
+        tags: ["Adventure", "Action", "Female Protagonist", "Exploration", "Third Person", "Stealth"],
+        allLabel: "Very Positive", allPct: "~91%", allCount: "90,000+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~92%", recentColor: C.pos,
+        story: 8.0, fun: 8.8, world: 8.8, replay: 8.4,
+        blurb: "The refined one: better tombs, better hubs, Croft Manor — many fans' quiet pick for trilogy best.",
+        quote: "Consensus: everything 2013 did, tuned — the challenge tombs are real puzzles again, the Geothermal Valley is a gorgeous hub, and Blood Ties is a love letter. The villains are forgettable; nobody cares.",
+        praise1: "Challenge tombs are back to proper scale — multi-room puzzles with unique rewards",
+        praise2: "Siberia's seasons-spanning hubs are the trilogy's best spaces to inhabit",
+        praise3: "20 Year Celebration packs in Blood Ties, Endurance mode and Lara's Nightmare",
+        crit1: "Trinity and Konstantin are cardboard antagonists",
+        crit2: "Story beats retread 2013's 'ancient immortality cult' template",
+        crit3: "Crafting/collectible bloat creeps in around the edges",
+        verdict: "The connoisseur's Survivor entry — #2 by a nose, #1 for tomb purists." },
+      { rank: 3, slug: "tr2", appid: 225300, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/225300/ss_e82fdd39e9001cfc0e4ecb64b9b6248b12ccae13.600x338.jpg?t=1729010173","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/225300/ss_086a92aa50d64bbe9ca9a7517c9de288d74c5371.600x338.jpg?t=1729010173","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/225300/ss_122dd1bde04727f6a390ae8ac905c15ac739d496.600x338.jpg?t=1729010173","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/225300/ss_e707c4c6a64cc3dae1648bcd479fff9ad4624f33.600x338.jpg?t=1729010173"], short: "Tomb Raider II", yt: "zNaxTx_POK4",
+        title: "Tomb Raider II", setting: "Great Wall → Venice → Tibet · 1997", release: "Nov 28, 2012 (orig. 1997)", releaseTs: 19971031, dev: "Core Design", pub: "Eidos Interactive",
+        snippet: "The Dagger of Xian grants its bearer the power of the dragon. Lara races a Venetian cult across the globe — the Great Wall, Venice by speedboat, a sunken ocean liner, and the monasteries of Tibet.",
+        desc: "The classic-era peak by fan acclaim: bigger levels, dual pistols plus a real arsenal, vehicles, and the most iconic location run in the series. The gold standard of 90s Tomb Raider — also fully playable inside Tomb Raider I-III Remastered.",
+        tags: ["Classic", "Adventure", "Action", "Platformer", "Female Protagonist", "Retro"],
+        allLabel: "Very Positive", allPct: "~90%", allCount: "5,000+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~91%", recentColor: C.pos,
+        story: 7.2, fun: 8.6, world: 9.0, replay: 7.6,
+        blurb: "The classic-era champion: Venice, the Maria Doria, Tibet — the best level run of the 90s.",
+        quote: "Consensus: the best classic Tomb Raider, full stop. Venice into the sunken Maria Doria into Tibet is an all-time location streak, and the difficulty is firm but fair. Play it remastered with modern controls if the tank turns scare you.",
+        praise1: "Level design masterclass — the Maria Doria wreck is still studied by designers",
+        praise2: "The arsenal and vehicles (speedboat! snowmobile!) expanded the formula perfectly",
+        praise3: "Croft Manor's assault course and the freezer full of... surprises — peak 90s charm",
+        crit1: "Tank controls and grid platforming demand patience from modern hands",
+        crit2: "Later levels lean on gunmen over tombs — a complaint fans have made since 1997",
+        crit3: "No in-level saves on original PS1 rules; the Steam PC version saves anywhere, thankfully",
+        verdict: "The best of Core Design. If the classics call to you, answer with this one." },
+      { rank: 4, slug: "tr1", appid: 224960, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/224960/ss_99c0ed55fce7a035c2ae20aa3e475acffe8a9e16.600x338.jpg?t=1729009969","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/224960/ss_dc9e004b12f7e5a682674aca6650ced4dbde9026.600x338.jpg?t=1729009969","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/224960/ss_0ef43def4b26b4a22bb92a5a82bd7b84b1fd94a7.600x338.jpg?t=1729009969","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/224960/ss_2f918dad4dd3e93153a43f202e9325fee0612fd3.600x338.jpg?t=1729009969"], short: "Tomb Raider (1996)", yt: null,
+        title: "Tomb Raider (1996)", setting: "Peru → Greece → Egypt → Atlantis · 1996", release: "Nov 28, 2012 (orig. 1996)", releaseTs: 19961025, dev: "Core Design", pub: "Eidos Interactive",
+        snippet: "Adventurer Lara Croft is hired to recover the pieces of an ancient artifact known as the Scion — a trail of empty tombs and gun cartridges from the mountains of Peru to the heart of Atlantis.",
+        desc: "Where it all began: the 1996 original that invented the 3D action-adventure — lonely, methodical, architecture-first tomb exploration with barely a human enemy in sight. The purest expression of what 'Tomb Raider' means, and the blueprint for everything after.",
+        tags: ["Classic", "Adventure", "Platformer", "Puzzle", "Female Protagonist", "1990's"],
+        allLabel: "Very Positive", allPct: "~92%", allCount: "7,000+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~92%", recentColor: C.pos,
+        story: 6.8, fun: 8.2, world: 9.2, replay: 7.4,
+        blurb: "The 1996 original — lonely, monumental, and still the purest 'tomb' in any Tomb Raider.",
+        quote: "Consensus: the most atmospheric game in the series. No cover shooting, no crafting — just you, impossible architecture, and St. Francis' Folly. The remaster made it approachable; the loneliness was always the point.",
+        praise1: "Unmatched isolation and scale — the Lost Valley's T-Rex reveal is gaming history",
+        praise2: "Puzzle-platforming built on readable geometry; every jump is a decision",
+        praise3: "St. Francis' Folly, the Cistern, Atlantis — the series' most revered level lineup",
+        crit1: "The most demanding tank-control platforming in the series",
+        crit2: "Sparse story delivered in a handful of cutscenes",
+        crit3: "Atlantis' final stretch spikes hard in difficulty",
+        verdict: "The origin monument. World score 9.2 — the highest in the saga — for a reason." },
+      { rank: 5, slug: "shadow", appid: 750920, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/750920/ss_04b30aaa0ce083b1bcff63d06432707ab9c35c74.600x338.jpg?t=1765239925","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/750920/ss_3f370f69eef0caeceb533d06925cc48f0f26c83c.600x338.jpg?t=1765239925","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/750920/ss_3fcd62a2831bcc1e557a0fe2a061b6369ba030d1.600x338.jpg?t=1765239925","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/750920/ss_06a2446b7ccef5eaac1ef4200acdb3f02dac9ae0.600x338.jpg?t=1765239925"], short: "Shadow of the Tomb Raider", yt: "r_WbvIDAcA4",
+        title: "Shadow of the Tomb Raider", setting: "Peru · Paititi · 2018", release: "Sep 14, 2018", releaseTs: 20180914, dev: "Eidos-Montréal", pub: "Square Enix",
+        snippet: "As Lara races to stop a Maya apocalypse she herself triggered, she must master a deadly jungle, overcome terrifying tombs, and become the Tomb Raider she is destined to be.",
+        desc: "The trilogy finale swings back toward exploration: the hidden city of Paititi is the biggest hub ever built for the series, the challenge tombs are the trilogy's largest and deadliest, and combat takes a back seat to stealth and traversal. Definitive Edition includes all seven DLC tombs.",
+        tags: ["Adventure", "Exploration", "Female Protagonist", "Stealth", "Story Rich", "Puzzle"],
+        allLabel: "Very Positive", allPct: "~87%", allCount: "60,000+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~89%", recentColor: C.pos,
+        story: 7.4, fun: 8.2, world: 9.0, replay: 7.8,
+        blurb: "The divisive finale: the best tombs and biggest hub of the trilogy, the most contested tone and story.",
+        quote: "Consensus: the tombs are the trilogy's best and Paititi is stunning — but the story wobbles, the pacing sags in the hub, and 'become the Tomb Raider' arrives an hour before the credits. Aging well as expectations fade.",
+        praise1: "Challenge tombs are genuinely spectacular — huge, lethal, puzzle-first",
+        praise2: "Paititi and the Peruvian jungle are the most beautiful spaces in the trilogy",
+        praise3: "Dial-a-difficulty (separate sliders for combat/puzzles/traversal) respects every player type",
+        crit1: "Story stakes (Lara starts the apocalypse) never get the reckoning they set up",
+        crit2: "Long stretches of walking-and-talking in Paititi kill momentum",
+        crit3: "Combat, when it appears, is the trilogy's least interesting",
+        verdict: "Underrated at launch, re-rated since. Tomb purists rank it a full tier higher." },
+      { rank: 7, slug: "legend", appid: 7000, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/7000/0000001591.600x338.jpg?t=1729009388","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/7000/0000001592.600x338.jpg?t=1729009388","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/7000/0000001593.600x338.jpg?t=1729009388","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/7000/0000001594.600x338.jpg?t=1729009388"], short: "Tomb Raider: Legend", yt: "hrFiWrB_D4s",
+        title: "Tomb Raider: Legend", setting: "Bolivia → Kazakhstan → Cornwall · 2006", release: "Jun 7, 2006", releaseTs: 20060407, dev: "Crystal Dynamics", pub: "Eidos Interactive",
+        snippet: "Follow Lara down a path of discovery as she travels to remote, exotic locales in search of one of history's greatest artifacts — one that unleashes unwelcome figures from her mysterious past.",
+        desc: "Crystal Dynamics' first Lara: the 2006 revival that rescued the series after Angel of Darkness — fluid magnetic-grapple acrobatics, a globe-trotting Excalibur mystery, and a witty, confident Lara with Zip and Alister in her ear. Short, slick, and beloved.",
+        tags: ["Adventure", "Action", "Classic", "Female Protagonist", "Third Person", "Platformer"],
+        allLabel: "Very Positive", allPct: "~89%", allCount: "6,000+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~90%", recentColor: C.pos,
+        story: 7.8, fun: 8.4, world: 7.6, replay: 7.0,
+        blurb: "The 2006 rescue mission: fluid, funny, and the fan-favorite 'comfort food' Tomb Raider.",
+        quote: "Consensus: the most purely likeable game in the series — 8 hours of momentum, banter and clean acrobatics. Fans replay it like a favorite movie. The King Arthur museum level is an all-timer.",
+        praise1: "Traversal flow — grapple, swing, vault — made Lara feel athletic again",
+        praise2: "The Excalibur storyline and Croft family mystery set up the beloved LAU arc",
+        praise3: "Perfect length: no filler, every level a different country",
+        crit1: "Short — a focused 8 hours with modest replay hooks",
+        crit2: "Motorcycle interludes and QTEs date it squarely to 2006",
+        crit3: "The PC port needs a config nudge for modern widescreen",
+        verdict: "Start here for the LAU era: Legend → Anniversary → Underworld." },
+      { rank: 8, slug: "tr4", appid: 224980, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/224980/ss_37fbf63a5bc88bc071c0f41fd9ee2ee91705a14f.600x338.jpg?t=1729010052","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/224980/ss_a3302f2d5ec4fbbac1e88486efa65077632462f9.600x338.jpg?t=1729010052","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/224980/ss_7a25e068adc951dfc4c8286b7047ccbc3f460f96.600x338.jpg?t=1729010052","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/224980/ss_39ed828118eb4ce7ed76b141c6971abef6e1bd74.600x338.jpg?t=1729010052"], short: "The Last Revelation", yt: null,
+        title: "Tomb Raider IV: The Last Revelation", setting: "Egypt · 1999", release: "Nov 28, 2012 (orig. 1999)", releaseTs: 19991124, dev: "Core Design", pub: "Eidos Interactive",
+        snippet: "A young Lara's mistake unleashes the god Set upon the world. One country, one continuous adventure — the series' deepest dive into Egyptology, and its darkest classic-era ending.",
+        desc: "The classic-era swan song: an all-Egypt epic that interconnects its levels into one huge pilgrimage, opens with the famous young-Lara Angkor Wat tutorial, and ends on the boldest cliffhanger Core ever wrote. The classic fans' 'actually the best one' pick.",
+        tags: ["Classic", "Adventure", "Puzzle", "Platformer", "Female Protagonist", "Retro"],
+        allLabel: "Very Positive", allPct: "~85%", allCount: "3,000+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~86%", recentColor: C.pos,
+        story: 7.6, fun: 7.8, world: 8.6, replay: 6.8,
+        blurb: "The all-Egypt epic — classic devotees' dark-horse pick for Core Design's masterpiece.",
+        quote: "Consensus: the most cohesive classic — one country explored to exhaustion, real Egyptology, interconnected levels, and that ending. It's also long and maze-like enough to break casual runs. The remaster (IV-VI collection) is the way in.",
+        praise1: "Single-setting focus gives it the strongest atmosphere-per-hour of the classics",
+        praise2: "Interconnected level hubs (Karnak, Cairo) were years ahead of their time",
+        praise3: "Young Lara prologue and the Von Croy rivalry are fan-canon treasures",
+        crit1: "35+ levels of Egypt can blur together in the back half",
+        crit2: "Some puzzle gating is obtuse even by 1999 standards",
+        crit3: "The darkest, least forgiving classic — bring a guide, no shame",
+        verdict: "The deep cut that classic fans defend loudest. Ranked #7, loved like a #2." },
+      { rank: 9, slug: "underworld", appid: 8140, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8140/0000005727.600x338.jpg?t=1729009496","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8140/0000005728.600x338.jpg?t=1729009496","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8140/0000005729.600x338.jpg?t=1729009496","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/8140/0000005730.600x338.jpg?t=1729009496"], short: "Tomb Raider: Underworld", yt: "TBv4PfVOzKo",
+        title: "Tomb Raider: Underworld", setting: "Mediterranean → Thailand → Arctic · 2008", release: "Nov 21, 2008", releaseTs: 20081121, dev: "Crystal Dynamics", pub: "Eidos Interactive",
+        snippet: "In search of her lost mother, Lara descends through Norse myth itself — Niflheim, Valhalla, Helheim — as the Croft family mystery of the Legend arc reaches its end.",
+        desc: "The LAU finale: bigger, wilder ruins rendered with 2008's most ambitious tech, free-form climbing, the doppelgänger, and the conclusion of the Amelia Croft storyline. Ambitious, gorgeous, and slightly janky — the fan consensus in one sentence.",
+        tags: ["Adventure", "Action", "Classic", "Female Protagonist", "Exploration", "Platformer"],
+        allLabel: "Very Positive", allPct: "~85%", allCount: "4,000+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~84%", recentColor: C.pos,
+        story: 7.0, fun: 7.8, world: 8.2, replay: 6.6,
+        blurb: "The ambitious LAU finale: breathtaking Norse ruins, slightly haunted camera and controls.",
+        quote: "Consensus: the best environments of the LAU era — the Mediterranean dive and Thailand's cliff temples are stunning — undermined by a camera and checkpoint system fans still grumble about. Worth it for the Croft saga's real ending.",
+        praise1: "The Norse-myth premise and underwater Mediterranean opening are series highlights",
+        praise2: "Free-form climbing on organic geometry was a real step forward from Legend's gym",
+        praise3: "Resolves the Legend/Anniversary storyline properly — essential for LAU fans",
+        crit1: "The camera fights you in tight spaces; the controls slip on precision jumps",
+        crit2: "Buggier than its siblings; quicksave often",
+        crit3: "The Croft Manor section's aftermath (no spoilers) divides the fanbase to this day",
+        verdict: "Finish the LAU arc here. Forgive the jank; keep the screenshots." },
+      { rank: 11, slug: "tr3", appid: 225320, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/225320/ss_86bdfa36ce858f8dc6b75638cd2212cf2bae3742.600x338.jpg?t=1729010354","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/225320/ss_b54587ab5700362437ba19f42ab57bd4469badee.600x338.jpg?t=1729010354","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/225320/ss_28c13da17406d54387b77912903704a42fb88272.600x338.jpg?t=1729010354","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/225320/ss_0287d6528e352f857986bec6d8738c84c389b1a8.600x338.jpg?t=1729010354"], short: "Tomb Raider III", yt: null,
+        title: "Tomb Raider III", setting: "India → London → Nevada → Antarctica · 1998", release: "Nov 28, 2012 (orig. 1998)", releaseTs: 19981120, dev: "Core Design", pub: "Eidos Interactive",
+        snippet: "Fragments of an ancient meteorite scatter across the globe. Pick your route — India, London, Nevada, the South Pacific — before the trail ends in Antarctica.",
+        desc: "The hardest classic: non-linear world order, sprawling gadget-heavy levels, and a difficulty curve that took no prisoners in 1998 and still doesn't. Fans respect it the way climbers respect a mountain that's killed people.",
+        tags: ["Classic", "Adventure", "Platformer", "Difficult", "Female Protagonist", "Retro"],
+        allLabel: "Very Positive", allPct: "~84%", allCount: "3,500+", allColor: C.pos, recentLabel: "Mostly Positive", recentPct: "~82%", recentColor: C.pos,
+        story: 6.6, fun: 7.4, world: 8.4, replay: 7.0,
+        blurb: "The brutal one: gorgeous globe-trotting variety, difficulty that borders on hazing.",
+        quote: "Consensus: the most varied and most vicious classic — Aldwych station and the Antarctica finale are brilliant, but the trap density and darkness make it the one classic even veterans save-scum through. Remaster's photo mode softens the pain.",
+        praise1: "Location variety is the best of the classics — jungle, tube station, Area 51, Antarctica",
+        praise2: "Choose-your-order structure between continents was quietly radical in 1998",
+        praise3: "Kayaks, quad bikes, the minecart — Core at its most experimental",
+        crit1: "Legendarily unfair: instant-death traps, darkness, and cruel checkpointing",
+        crit2: "London's gloom and Nevada's forced-loss of your arsenal frustrate first-timers",
+        crit3: "Least cohesive story of the classic era",
+        verdict: "For classic veterans hunting a challenge. Newcomers: play I and II first." },
+      { rank: 12, slug: "tr5", appid: 2525380, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2525380/ss_ab625d27d9a66199618c9abe37178350148c9bd2.600x338.jpg?t=1782771604","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2525380/ss_64196fd927cad1f4c53274b2e60a9f04fc1a2319.600x338.jpg?t=1782771604","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2525380/ss_ba5e1a75b235479a1424d7a4ee98c3c2df974f22.600x338.jpg?t=1782771604","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2525380/ss_5e5ce135d8ec0ac059d96f6ad5cf0060d7d198f7.600x338.jpg?t=1782771604"], short: "Chronicles", yt: null,
+        imgOverride: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2525380/ss_ba5e1a75b235479a1424d7a4ee98c3c2df974f22.600x338.jpg?t=1782771604",
+        urlOverride: "https://store.steampowered.com/app/2525380/Tomb_Raider_IVVI_Remastered/",
+        title: "Tomb Raider V: Chronicles", setting: "Rome → U-Boat → Ireland → VCI Tower · 2000", release: "Nov 28, 2012 (orig. 2000)", releaseTs: 20001117, dev: "Core Design", pub: "Eidos Interactive",
+        snippet: "With Lara missing after Egypt, her friends trade stories of her past exploits — a Roman heist, a sunken U-boat, a haunted Irish island, and a high-tech tower infiltration.",
+        desc: "The anthology entry: four short, tonally different flashback adventures built in a year on the classic engine. The teenage-Lara ghost story on Black Isle is a cult favorite; the rest is comfort-food Core Design running on fumes.",
+        tags: ["Classic", "Adventure", "Platformer", "Anthology", "Female Protagonist", "Retro"],
+        allLabel: "Mostly Positive", allPct: "~74%", allCount: "2,000+", allColor: C.pos, recentLabel: "Mostly Positive", recentPct: "~75%", recentColor: C.pos,
+        story: 6.2, fun: 6.6, world: 7.2, replay: 5.8,
+        blurb: "The anthology B-side: one great ghost story, three passable shorts, visible burnout.",
+        quote: "Consensus: the Ireland chapters — teenage Lara, no weapons, pure horror-adventure — are some of Core's best work. The rest feels like the annual-release treadmill it was. A completionist stop, not a destination.",
+        praise1: "The Black Isle ghost story is a genuine classic-era hidden gem",
+        praise2: "Four settings in ~10 hours keeps it from ever dragging",
+        praise3: "The stealthy VCI tower finale previews ideas Angel of Darkness would attempt",
+        crit1: "Recycled engine and assets at the end of a five-games-in-five-years sprint",
+        crit2: "Shortest and least ambitious classic; little exploration depth",
+        crit3: "The frame story goes nowhere (by design — Core was exhausted)",
+        verdict: "Play it for Ireland. #10 with affection, not contempt." },
+      { rank: 13, slug: "aod", appid: 2525380, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2525380/ss_ab625d27d9a66199618c9abe37178350148c9bd2.600x338.jpg?t=1782771604","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2525380/ss_64196fd927cad1f4c53274b2e60a9f04fc1a2319.600x338.jpg?t=1782771604","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2525380/ss_ba5e1a75b235479a1424d7a4ee98c3c2df974f22.600x338.jpg?t=1782771604","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2525380/ss_5e5ce135d8ec0ac059d96f6ad5cf0060d7d198f7.600x338.jpg?t=1782771604"], short: "The Angel of Darkness", yt: "Uwl0GMZajMo",
+        imgOverride: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2525380/ss_b4948762c6db92dbefaa6d69f3d368bd76406795.600x338.jpg?t=1782771604",
+        urlOverride: "https://store.steampowered.com/app/2525380/Tomb_Raider_IVVI_Remastered/",
+        title: "Tomb Raider VI: The Angel of Darkness", setting: "Paris → Prague · 2003", release: "Nov 28, 2012 (orig. 2003)", releaseTs: 20030620, dev: "Core Design", pub: "Eidos Interactive",
+        snippet: "Framed for the murder of her mentor Werner Von Croy, Lara stalks the noir underbelly of Paris and Prague on the trail of the Obscura Paintings — and the alchemist who wants them.",
+        desc: "The infamous one: Core Design's shipped-too-early gothic RPG experiment — dialogue choices, stealth, a stamina system, and co-protagonist Kurtis Trent. A commercial disaster that killed Core's stewardship... and the series' most passionate cult following. The IV-VI remaster finally made it playable.",
+        tags: ["Classic", "Adventure", "Story Rich", "Cult Classic", "Female Protagonist", "Noir"],
+        allLabel: "Mixed", allPct: "~64%", allCount: "2,500+", allColor: C.mix, recentLabel: "Mostly Positive", recentPct: "~76%", recentColor: C.pos,
+        story: 7.4, fun: 5.6, world: 7.6, replay: 5.4,
+        blurb: "The beautiful disaster: broken at launch in 2003, defended by a devoted cult ever since.",
+        quote: "Consensus: the most interesting failure in the series — a moody Paris-noir story and soundtrack trapped in controls that shipped a year early. The 2025 remaster's control overhaul turned 'unplayable' into 'flawed and fascinating.'",
+        praise1: "The darkest, most ambitious story Core ever told — the Obscura plot deserved its trilogy",
+        praise2: "Paris and Prague drip with gothic atmosphere; Peter Connelly's score is a series best",
+        praise3: "The IV-VI Remastered control patch redeems it — the cult was right all along",
+        crit1: "Original controls and the stamina-upgrade system were shipped visibly unfinished",
+        crit2: "Kurtis Trent's chapters feel like a different, rougher game",
+        crit3: "Its planned sequels were cancelled — the story ends on a hook never resolved",
+        verdict: "Last place on the scoreboard, first place in fan folklore. Play it remastered." },
+      { rank: 6, slug: "trr13", appid: 2478970, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2478970/a7415858b1cfe52d8b5393ef222d54ae2ca710ca/ss_a7415858b1cfe52d8b5393ef222d54ae2ca710ca.600x338.jpg?t=1782771572","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2478970/c5ac8cd6dc13fc199e767df2e56dd4d5cf5b7f68/ss_c5ac8cd6dc13fc199e767df2e56dd4d5cf5b7f68.600x338.jpg?t=1782771572","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2478970/e940ad0eeec4958bdd20f0490529426acf1e5027/ss_e940ad0eeec4958bdd20f0490529426acf1e5027.600x338.jpg?t=1782771572","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2478970/ss_473d64db7b83d6eaf8d47cadec83dd55bc1e9b5e.600x338.jpg?t=1782771572"], short: "I-III Remastered", yt: "Q_vH_0gpVlk",
+        imgOverride: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2478970/a94ccfdb7582dc5564cdf736b0f239531b66bf1d/header.jpg?t=1782771572",
+        title: "Tomb Raider I-III Remastered", setting: "Collection · 1996–1998 + expansions", release: "Feb 14, 2024", releaseTs: 20240214, dev: "Aspyr / Saber", pub: "Aspyr",
+        snippet: "Lara Croft's original adventures, lovingly restored — all three classics plus their expansions, with switchable original/remastered graphics and modern controls.",
+        desc: "Three games, six expansions, one purchase: the definitive way to play the Core Design classics. Toggle between crunchy 1996 polygons and remastered lighting mid-game, choose tank or modern controls, and get photo mode plus 200+ trophies. The preservation release that set the standard.",
+        tags: ["Action-Adventure", "Female Protagonist", "Remaster", "Old School", "Exploration", "Classic"],
+        allLabel: "Very Positive", allPct: "~82%", allCount: "3,500+", allColor: C.pos, recentLabel: "Very Positive", recentPct: "~80%", recentColor: C.pos,
+        story: 7.0, fun: 8.2, world: 9.0, replay: 8.2,
+        blurb: "The classics trilogy in one modern package — graphics toggle, modern controls, all expansions.",
+        quote: "Consensus: the way to play TR 1-3 in 2026. The instant graphics toggle is the best remaster feature of its generation, and including every expansion made it an easy full-price yes. Modern controls divide purists; everyone else rejoices.",
+        praise1: "Instant original/remastered toggle — gaming's best time machine",
+        praise2: "All six expansion packs included, some playable on modern hardware for the first time",
+        praise3: "Modern control option finally opens the classics to remake-era players",
+        crit1: "Modern controls are serviceable, not great — precision jumps still favor tank",
+        crit2: "Remastered lighting occasionally makes dark levels darker",
+        crit3: "No level select or difficulty options; 1996 rules still apply",
+        verdict: "If the classic entries above intrigue you, this is the purchase — three legends, one install." },
+      { rank: 10, slug: "trr46", appid: 2525380, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2525380/ss_ab625d27d9a66199618c9abe37178350148c9bd2.600x338.jpg?t=1782771604","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2525380/ss_64196fd927cad1f4c53274b2e60a9f04fc1a2319.600x338.jpg?t=1782771604","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2525380/ss_ba5e1a75b235479a1424d7a4ee98c3c2df974f22.600x338.jpg?t=1782771604","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2525380/ss_5e5ce135d8ec0ac059d96f6ad5cf0060d7d198f7.600x338.jpg?t=1782771604"], short: "IV-VI Remastered", yt: "PnvY2UJBYOY",
+        title: "Tomb Raider IV-VI Remastered", setting: "Collection · 1999–2003", release: "Feb 14, 2025", releaseTs: 20250214, dev: "Aspyr / Saber", pub: "Aspyr",
+        snippet: "Lara's darkest adventures remastered: The Last Revelation, Chronicles, and — at last playable — The Angel of Darkness, with restored cut content.",
+        desc: "The braver remaster: the beloved Last Revelation, the anthology Chronicles, and a genuinely rehabilitated Angel of Darkness with overhauled controls and restored content Core Design had to cut in 2003. For the fanbase, the AoD fixes alone justified the box.",
+        tags: ["Action", "Adventure", "Remaster", "Platformer", "Puzzle", "Classic"],
+        allLabel: "Very Positive", allPct: "~89%", allCount: "1,400+", allColor: C.pos, recentLabel: "Mostly Positive", recentPct: "~76%", recentColor: C.pos,
+        story: 7.4, fun: 7.4, world: 8.2, replay: 7.4,
+        blurb: "The dark-era collection — and the patch of honor that finally made Angel of Darkness playable.",
+        quote: "Consensus: worth it for the Angel of Darkness resurrection alone — modern controls and restored cut content turned the series' infamous disaster into a playable curiosity. The Last Revelation remains the meat; Chronicles the garnish.",
+        praise1: "Angel of Darkness control overhaul — 22 years late, gratefully received",
+        praise2: "Restored AoD cut content (dialogue, areas) fans only knew from datamines",
+        praise3: "Same excellent graphics/control toggles as the I-III collection",
+        crit1: "AoD is fixed, not transformed — the shipped-early structure still shows",
+        crit2: "Chronicles remains the slightest classic, remastered or not",
+        crit3: "Recent-review dip reflects patch regressions on some GPUs",
+        verdict: "The completionist's collection — and the only sane way to experience Angel of Darkness." },
+      { rank: 14, slug: "atlantis", appid: 3558670, shots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3558670/53ebb702379303bc89a71106d74650a8ce8c5411/ss_53ebb702379303bc89a71106d74650a8ce8c5411.600x338.jpg?t=1780440913","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3558670/ed2cab36765386632d74491a6e53d4b461e185e3/ss_ed2cab36765386632d74491a6e53d4b461e185e3.600x338.jpg?t=1780440913","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3558670/5403be801ad2b300abf174f3937c989fdb4007a5/ss_5403be801ad2b300abf174f3937c989fdb4007a5.600x338.jpg?t=1780440913","https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3558670/b9154d52d41a8676bab28f8e74a459532990734b/ss_b9154d52d41a8676bab28f8e74a459532990734b.600x338.jpg?t=1780440913"], short: "Legacy of Atlantis", yt: "rwbQHV7RW6k",
+        imgOverride: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3558670/d0d4229807e9bd939c2374cb94a1264aa1386398/header.jpg?t=1780440913",
+        title: "Tomb Raider: Legacy of Atlantis", setting: "Peru → Greece → Egypt → Atlantis · 2027", release: "Feb 12, 2027 (pre-purchase)", releaseTs: 20270212, dev: "Crystal Dynamics", pub: "Amazon Game Studios",
+        snippet: "Experience a stunning reimagining of Lara Croft's debut adventure to discover the lost secrets of Atlantis with jaw-dropping visuals, modern gameplay, and new surprises that honor the spirit of the original.",
+        desc: "The announced full remake of the 1996 original: Peru, Greece, Egypt and Atlantis rebuilt in Unreal Engine 5, with modern controls and 'new surprises' promised alongside the classic Scion hunt. Pre-purchase is live; reviews aren't. Note for the wary: the store page carries an AI-generated-content disclosure.",
+        tags: ["Adventure", "Action", "Female Protagonist", "Puzzle", "Remake", "Upcoming"],
+        allLabel: "Coming Feb 2027", allPct: "TBA", allCount: "no reviews yet", allColor: C.mix, recentLabel: "Pre-purchase live", recentPct: "TBA", recentColor: C.mix,
+        story: 0, fun: 0, world: 0, replay: 0,
+        blurb: "The announced UE5 remake of the 1996 original — unranked until it ships. Listed for the watchlist.",
+        quote: "Anticipation consensus: cautious excitement. A ground-up remake of the most atmospheric game in the series is the fanbase's dream — and its biggest fear. The AI-content disclosure and 'modern game design' phrasing have the purists watching closely.",
+        praise1: "The 1996 original's level lineup (St. Francis' Folly, the Cistern, Atlantis) rebuilt in UE5",
+        praise2: "Modern controls could finally make the definitive classic accessible to everyone",
+        praise3: "Remake-era treatment for the series' founding monument — long overdue",
+        crit1: "Unreleased — everything here is store-page inference",
+        crit2: "AI-generated-content disclosure on the store page has fans asking questions",
+        crit3: "The original's lonely, methodical pacing may not survive 'modern game design'",
+        verdict: "Slot #14 is provisional and says nothing about quality — it simply doesn't exist yet." }
+    ];
+    const mkT = (u) => ({ src: u, open: () => this.setState({ lightbox: u.replace(".600x338.", ".1920x1080.") }) });
+    const enrich = (g) => ({ ...g,
+      openImg: () => this.setState({ lightbox: g.imgOverride || "https://cdn.cloudflare.steamstatic.com/steam/apps/" + g.appid + "/header.jpg" }),
+      anchor: "#" + g.slug,
+      img: g.imgOverride || "https://cdn.cloudflare.steamstatic.com/steam/apps/" + g.appid + "/header.jpg",
+      url: g.urlOverride || "https://store.steampowered.com/app/" + g.appid + "/",
+      hasYt: !!g.yt, noYt: !g.yt,
+      ytEmbed: g.yt ? "https://www.youtube.com/embed/" + g.yt : "",
+      ytSearch: "https://www.youtube.com/results?search_query=" + encodeURIComponent(g.title + " official trailer"),
+      thumbs: (g.shots || (g.yt ? ["https://img.youtube.com/vi/" + g.yt + "/hq1.jpg", "https://img.youtube.com/vi/" + g.yt + "/hq2.jpg", "https://img.youtube.com/vi/" + g.yt + "/hq3.jpg", "https://img.youtube.com/vi/" + g.yt + "/hqdefault.jpg"] : [])).map(mkT),
+      rankLabel: "#" + g.rank, rankColor: g.rank <= 3 ? "#ffc82c" : "#8f98a0",
+      storyW: (g.story * 10) + "%", funW: (g.fun * 10) + "%", worldW: (g.world * 10) + "%", replayW: (g.replay * 10) + "%",
+      delay: (Math.min(g.rank, 10) * 0.04) + "s",
+      story: g.story.toFixed(1), fun: g.fun.toFixed(1), world: g.world.toFixed(1), replay: g.replay.toFixed(1) });
+    const all = G.map(enrich);
+    const rb = this.state.rankBy;
+    const dims = { "Story": "story", "Fun": "fun", "World": "world", "Replay value": "replay" };
+    let ranked = [...all];
+    if (rb === "Fan rank") ranked.sort((a, b) => b.rank - a.rank);
+    else if (rb === "Steam rating") ranked.sort((a, b) => parseInt(b.allPct.replace(/\D/g, "")) - parseInt(a.allPct.replace(/\D/g, "")));
+    else ranked.sort((a, b) => parseFloat(b[dims[rb]]) - parseFloat(a[dims[rb]]));
+    const chips = ["Fan rank", "Story", "Fun", "World", "Replay value", "Steam rating"].map((d) => ({
+      label: d, onClick: () => this.setState({ rankBy: d }),
+      bg: d === rb ? "linear-gradient(90deg,#67c1f5,#417a9b)" : "rgba(103,193,245,0.15)",
+      color: d === rb ? "#ffffff" : "#67c1f5" }));
+    const rankHint = rb === "Fan rank" ? "#14 → #1 · story + fun weighting" : "best first · sorted by " + rb.toLowerCase();
+    const sortBy = this.props.sortBy ?? "Fan rank";
+    let games = [...all];
+    if (sortBy === "Steam rating") games.sort((a, b) => parseInt(b.allPct.replace(/\D/g, "")) - parseInt(a.allPct.replace(/\D/g, "")));
+    else if (sortBy === "Release date") games.sort((a, b) => b.releaseTs - a.releaseTs);
+    else games.sort((a, b) => a.rank - b.rank);
+    const orders = [
+      { name: "Release Order (The Purist Path)", why: "Watch the medium grow up with Lara — from 1996's lonely monuments through Core's collapse, Crystal's revival, and the Survivor reboot.",
+        items: [
+          { n: "01", name: "Tomb Raider (1996)", note: "1996" }, { n: "02", name: "Tomb Raider II", note: "1997" },
+          { n: "03", name: "Tomb Raider III", note: "1998" }, { n: "04", name: "The Last Revelation", note: "1999" },
+          { n: "05", name: "Chronicles", note: "2000" }, { n: "06", name: "The Angel of Darkness", note: "2003" },
+          { n: "07", name: "Legend", note: "2006" }, { n: "08", name: "Underworld", note: "2008" },
+          { n: "09", name: "Tomb Raider (2013)", note: "2013" }, { n: "10", name: "Rise of the Tomb Raider", note: "2016" },
+          { n: "11", name: "Shadow of the Tomb Raider", note: "2018" }
+        ] },
+      { name: "Newcomer On-Ramp", why: "Modern controls first, classics once you're in love. Each trilogy is its own continuity — no homework required between them.",
+        items: [
+          { n: "01", name: "Tomb Raider (2013)", note: "the hook" }, { n: "02", name: "Rise of the Tomb Raider", note: "the refinement" },
+          { n: "03", name: "Shadow of the Tomb Raider", note: "the finale" }, { n: "04", name: "Legend", note: "comfort food" },
+          { n: "05", name: "Underworld", note: "LAU finale" }, { n: "06", name: "Tomb Raider (1996)", note: "the roots" },
+          { n: "07", name: "Tomb Raider II", note: "the classic peak" }, { n: "08", name: "The Last Revelation", note: "the deep cut" },
+          { n: "09", name: "Tomb Raider III", note: "the challenge" }, { n: "10", name: "Chronicles", note: "for Ireland" },
+          { n: "11", name: "The Angel of Darkness", note: "the dare" }
+        ] },
+      { name: "Three Continuities", why: "Tomb Raider is three separate sagas. Pick a continuity and play it complete: Survivor (young Lara), Classic (Core's original), or LAU (Crystal's revival).",
+        items: [
+          { n: "S1", name: "Tomb Raider (2013)", note: "Survivor" }, { n: "S2", name: "Rise of the Tomb Raider", note: "Survivor" },
+          { n: "S3", name: "Shadow of the Tomb Raider", note: "Survivor" }, { n: "C1", name: "Tomb Raider (1996)", note: "Classic" },
+          { n: "C2", name: "Tomb Raider II", note: "Classic" }, { n: "C3", name: "Tomb Raider III", note: "Classic" },
+          { n: "C4", name: "The Last Revelation", note: "Classic" }, { n: "C5", name: "Chronicles", note: "Classic" },
+          { n: "C6", name: "The Angel of Darkness", note: "Classic" }, { n: "L1", name: "Legend", note: "LAU" },
+          { n: "L2", name: "Underworld", note: "LAU" }
+        ] }
+    ];
+    const mo = this.state.menuOpen; return { menuOpen: mo, toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), bar1: mo ? "translateY(6px) rotate(45deg)" : "none", bar2: mo ? "0" : "1", bar3: mo ? "translateY(-6px) rotate(-45deg)" : "none", menuMaxH: mo ? "300px" : "0px", menuOpacity: mo ? "1" : "0", ranked, games, orders, chips, rankHint, lightbox: this.state.lightbox, closeLightbox: () => this.setState({ lightbox: null }), sortLabel: sortBy, showCritiques: this.props.showCritiques ?? true };
+  }
+}
+</script>
+</body>
+</html>

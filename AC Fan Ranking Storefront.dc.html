@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0d1218;color:#d5dde6;font-family:'Barlow',sans-serif;}
+a{color:#6fcabd;text-decoration:none;}
+a:hover{color:#a4e4da;text-decoration:underline;}
+::selection{background:#2a6b62;color:#fff;}
+</style>
+</helmet>
+<div style="min-width:1100px;background:linear-gradient(180deg,#131a23 0%,#0d1218 600px)">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:1px solid #1e2833;background:rgba(10,14,19,.75)">
+    <div style="display:flex;align-items:baseline;gap:14px">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:24px;letter-spacing:3px;color:#eef4f9">THE MODERN CREED INDEX</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5b6b7c">fan-consensus edition · 07/2026</div>
+    </div>
+    <div style="display:flex;gap:26px;font-size:14px;font-weight:600;letter-spacing:.5px">
+      <a href="#ranking" style="color:#c3ced9">Ranking</a>
+      <a href="#games" style="color:#c3ced9">Game Pages</a>
+      <a href="#orders" style="color:#c3ced9">Play Orders</a>
+    </div>
+  </div>
+
+  <div style="padding:64px 48px 40px;max-width:1240px;margin:0 auto">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6fcabd;letter-spacing:2px;margin-bottom:14px">10 GAMES · STORY × FUN · WHAT THE FANBASE ACTUALLY THINKS</div>
+    <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:62px;line-height:1.02;color:#f2f7fb;max-width:900px">Every modern Assassin's Creed, ranked by the people who actually finished them.</div>
+    <div style="font-size:17px;line-height:1.6;color:#9fadbb;max-width:820px;margin-top:20px">A storefront-style deep dive across Odyssey, Origins, Shadows, Valhalla, Black Flag Resynced, Mirage, Syndicate, III Remastered, Unity and Rogue — combining Steam user ratings, store data, and long-tail fan sentiment on each game's <b style="color:#d5dde6">story</b> and <b style="color:#d5dde6">fun factor</b>. Ratings are point-in-time snapshots (July 20, 2026); older titles are approximate.</div>
+  </div>
+
+  <div id="ranking" style="padding:24px 48px 56px;max-width:1240px;margin:0 auto">
+    <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #22303e;padding-bottom:12px;margin-bottom:20px">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:32px;color:#eef4f9">THE DEFINITIVE FAN-CONSENSUS RANKING</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5b6b7c">#10 → #1 · story + fun weighting</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ ranked }}" as="g" hint-placeholder-count="10">
+        <a href="{{ g.anchor }}" style="display:grid;grid-template-columns:64px 172px 1fr 260px 150px;gap:18px;align-items:center;background:#151d27;border:1px solid #222e3b;border-radius:4px;padding:10px 18px 10px 10px;color:inherit;text-decoration:none" style-hover="background:#1a2431;border:1px solid #33475c;text-decoration:none">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:40px;color:{{ g.rankColor }};text-align:center">{{ g.rankLabel }}</div>
+          <img src="{{ g.img }}" alt="{{ g.title }}" style="width:172px;height:80px;object-fit:cover;border-radius:3px;display:block">
+          <div>
+            <div style="font-size:18px;font-weight:700;color:#eef4f9">{{ g.title }}</div>
+            <div style="font-size:13.5px;line-height:1.45;color:#93a2b1;margin-top:3px;text-wrap:pretty">{{ g.blurb }}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <div style="display:grid;grid-template-columns:44px 1fr 34px;gap:8px;align-items:center;font-size:11.5px;font-family:'IBM Plex Mono',monospace;color:#7b8a99">
+              <div>STORY</div>
+              <div style="height:6px;background:#0d1218;border-radius:3px;overflow:hidden"><div style="height:6px;width:{{ g.storyW }};background:#c9a86a;border-radius:3px"></div></div>
+              <div style="color:#c9a86a">{{ g.story }}</div>
+            </div>
+            <div style="display:grid;grid-template-columns:44px 1fr 34px;gap:8px;align-items:center;font-size:11.5px;font-family:'IBM Plex Mono',monospace;color:#7b8a99">
+              <div>FUN</div>
+              <div style="height:6px;background:#0d1218;border-radius:3px;overflow:hidden"><div style="height:6px;width:{{ g.funW }};background:#6fcabd;border-radius:3px"></div></div>
+              <div style="color:#6fcabd">{{ g.fun }}</div>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:13px;font-weight:600;color:{{ g.allColor }}">{{ g.allLabel }}</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5b6b7c;margin-top:2px">{{ g.allPct }} of {{ g.allCount }}</div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="games" style="padding:40px 48px;max-width:1240px;margin:0 auto">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #22303e;padding-bottom:12px;margin-bottom:26px">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:32px;color:#eef4f9">GAME PAGES</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5b6b7c">sorted by: {{ sortLabel }} · change in Tweaks</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:34px">
+      <sc-for list="{{ games }}" as="g" hint-placeholder-count="3">
+        <div id="{{ g.slug }}" data-screen-label="{{ g.title }}" style="background:#141b25;border:1px solid #222e3b;border-radius:6px;overflow:hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:linear-gradient(90deg,#1b2531,#141b25);border-bottom:1px solid #222e3b">
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;color:{{ g.rankColor }}">{{ g.rankLabel }}</div>
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;letter-spacing:.5px;color:#f2f7fb">{{ g.title }}</div>
+            </div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7b8a99">{{ g.setting }}</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 360px;gap:0">
+            <div style="padding:20px 24px">
+              <img src="{{ g.img }}" alt="{{ g.title }} key art" style="width:100%;aspect-ratio:460/215;object-fit:cover;border-radius:4px;display:block">
+              <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-top:10px">
+                <a href="{{ g.url }}" target="_blank" style="position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/7;background:repeating-linear-gradient(135deg,#18212c 0 10px,#141b25 10px 20px);border:1px dashed #33475c;border-radius:4px;text-decoration:none" style-hover="border:1px dashed #6fcabd;text-decoration:none">
+                  <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+                    <div style="width:44px;height:44px;border-radius:50%;background:#1f2c3a;border:2px solid #6fcabd;display:flex;align-items:center;justify-content:center;color:#6fcabd;font-size:16px;padding-left:4px">▶</div>
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8a99a8;text-align:center">official trailer — plays on the<br>Steam store page (embed slot)</div>
+                  </div>
+                </a>
+                <div style="display:flex;align-items:center;justify-content:center;aspect-ratio:16/14;background:repeating-linear-gradient(135deg,#18212c 0 10px,#141b25 10px 20px);border:1px dashed #33475c;border-radius:4px">
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8a99a8;text-align:center;padding:8px">gameplay gif<br>slot 01</div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:center;aspect-ratio:16/14;background:repeating-linear-gradient(135deg,#18212c 0 10px,#141b25 10px 20px);border:1px dashed #33475c;border-radius:4px">
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8a99a8;text-align:center;padding:8px">gameplay gif<br>slot 02</div>
+                </div>
+              </div>
+              <div style="font-size:15px;line-height:1.65;color:#aeb9c5;margin-top:18px;text-wrap:pretty">{{ g.desc }}</div>
+              <div style="margin-top:20px;border-top:1px solid #22303e;padding-top:16px">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:2px;color:#6fcabd;margin-bottom:12px">DEEP-DIVE FAN SENTIMENT</div>
+                <blockquote style="margin:0 0 16px;padding:12px 18px;border-left:3px solid #c9a86a;background:#111820;font-size:15px;line-height:1.55;color:#cfd8e1;font-style:italic">{{ g.quote }}</blockquote>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+                  <div>
+                    <div style="font-size:13px;font-weight:700;letter-spacing:1px;color:#8fd6ca;margin-bottom:8px">▲ WHAT FANS PRAISE</div>
+                    <div style="display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.5;color:#a7b3c0">
+                      <div>· {{ g.praise1 }}</div>
+                      <div>· {{ g.praise2 }}</div>
+                      <div>· {{ g.praise3 }}</div>
+                    </div>
+                  </div>
+                  <sc-if value="{{ showCritiques }}" hint-placeholder-val="{{ true }}">
+                    <div>
+                      <div style="font-size:13px;font-weight:700;letter-spacing:1px;color:#d6a08f;margin-bottom:8px">▼ VALID CRITIQUES</div>
+                      <div style="display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.5;color:#a7b3c0">
+                        <div>· {{ g.crit1 }}</div>
+                        <div>· {{ g.crit2 }}</div>
+                        <div>· {{ g.crit3 }}</div>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+            <div style="padding:20px 24px;background:#111820;border-left:1px solid #222e3b">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:2px;color:#7b8a99;margin-bottom:12px">STORE DATA</div>
+              <div style="background:#141b25;border:1px solid #222e3b;border-radius:4px;padding:12px 14px;margin-bottom:14px">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid #1c2632">
+                  <div style="font-size:13px;color:#7b8a99">All reviews</div>
+                  <div style="font-size:13.5px;font-weight:600;color:{{ g.allColor }}">{{ g.allLabel }} ({{ g.allPct }})</div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 0">
+                  <div style="font-size:13px;color:#7b8a99">Recent reviews</div>
+                  <div style="font-size:13.5px;font-weight:600;color:{{ g.recentColor }}">{{ g.recentLabel }} ({{ g.recentPct }})</div>
+                </div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#54637300;color:#546373;margin-top:6px">{{ g.allCount }} user reviews · snapshot 07/2026</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px;font-size:13.5px">
+                <div style="display:flex;justify-content:space-between"><span style="color:#7b8a99">Release date</span><span style="color:#d5dde6;text-align:right">{{ g.release }}</span></div>
+                <div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#7b8a99">Developer</span><span style="color:#d5dde6;text-align:right">{{ g.dev }}</span></div>
+                <div style="display:flex;justify-content:space-between"><span style="color:#7b8a99">Publisher</span><span style="color:#d5dde6">Ubisoft</span></div>
+              </div>
+              <div style="margin-top:16px">
+                <div style="font-size:12px;color:#7b8a99;margin-bottom:8px">Popular user tags</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px">
+                  <sc-for list="{{ g.tags }}" as="t" hint-placeholder-count="4">
+                    <div style="font-size:11.5px;padding:3px 10px;background:#1d2937;border-radius:2px;color:#9fb6cc">{{ t }}</div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="margin-top:18px;border-top:1px solid #22303e;padding-top:14px">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:2px;color:#7b8a99;margin-bottom:10px">FAN SCORECARD</div>
+                <div style="display:grid;grid-template-columns:52px 1fr 40px;gap:8px;align-items:center;font-size:12px;font-family:'IBM Plex Mono',monospace;color:#7b8a99;margin-bottom:8px">
+                  <div>STORY</div>
+                  <div style="height:8px;background:#0d1218;border-radius:4px;overflow:hidden"><div style="height:8px;width:{{ g.storyW }};background:#c9a86a"></div></div>
+                  <div style="color:#c9a86a">{{ g.story }}</div>
+                </div>
+                <div style="display:grid;grid-template-columns:52px 1fr 40px;gap:8px;align-items:center;font-size:12px;font-family:'IBM Plex Mono',monospace;color:#7b8a99">
+                  <div>FUN</div>
+                  <div style="height:8px;background:#0d1218;border-radius:4px;overflow:hidden"><div style="height:8px;width:{{ g.funW }};background:#6fcabd"></div></div>
+                  <div style="color:#6fcabd">{{ g.fun }}</div>
+                </div>
+                <div style="font-size:12px;line-height:1.5;color:#8a99a8;margin-top:12px;text-wrap:pretty">{{ g.verdict }}</div>
+              </div>
+              <a href="{{ g.url }}" target="_blank" style="display:block;margin-top:18px;text-align:center;padding:10px;background:linear-gradient(90deg,#2a6b62,#1f5a52);color:#e9f6f3;border-radius:3px;font-weight:600;font-size:14px" style-hover="background:linear-gradient(90deg,#338176,#27695f);text-decoration:none">View on Steam ↗</a>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="orders" style="padding:56px 48px 40px;max-width:1240px;margin:0 auto">
+    <div style="display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #22303e;padding-bottom:12px;margin-bottom:8px">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:32px;color:#eef4f9">CUSTOMIZED PLAY ORDERS</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5b6b7c">pick the pathway that matches how you want to experience it</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:22px">
+      <sc-for list="{{ orders }}" as="o" hint-placeholder-count="3">
+        <div style="background:#141b25;border:1px solid #222e3b;border-radius:6px;padding:20px 22px">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;color:#f2f7fb">{{ o.name }}</div>
+          <div style="font-size:13.5px;line-height:1.5;color:#8a99a8;margin:8px 0 16px;text-wrap:pretty">{{ o.why }}</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{ o.items }}" as="s" hint-placeholder-count="10">
+              <div style="display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:baseline;border-bottom:1px solid #1a2430;padding-bottom:7px">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6fcabd">{{ s.n }}</div>
+                <div style="font-size:14px;font-weight:600;color:#d5dde6">{{ s.name }}</div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#63727f">{{ s.note }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:18px;background:#111820;border:1px solid #22303e;border-radius:6px;padding:16px 22px;font-size:13.5px;line-height:1.6;color:#8a99a8;text-wrap:pretty"><b style="color:#c9a86a">Short on time?</b> The greatest-hits cut: Black Flag Resynced → Origins → Odyssey → Shadows → Mirage. Stop whenever — each stands alone, and no prior series knowledge is required for any of them.</div>
+  </div>
+
+  <div style="padding:28px 48px 40px;border-top:1px solid #1e2833;max-width:1240px;margin:0 auto">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:1.7;color:#546373">Independent fan analysis — not affiliated with or endorsed by Ubisoft or Valve. Assassin's Creed is a trademark of Ubisoft Entertainment. Key art © Ubisoft, referenced from public store assets. Review figures are point-in-time snapshots (July 20, 2026); pre-2025 titles approximate. Story/Fun scorecards are a synthesis of long-tail community sentiment (Steam reviews, r/assassinscreed, community rankings), not official metrics.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;sortBy&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Fan rank&quot;,&quot;Steam rating&quot;,&quot;Release date&quot;],&quot;default&quot;:&quot;Fan rank&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Game pages&quot;},&quot;showCritiques&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Game pages&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const C = { pos: "oklch(76% 0.09 190)", mix: "oklch(78% 0.10 85)", neg: "oklch(70% 0.12 30)" };
+    const G = [
+      { rank: 1, slug: "resynced", appid: 3751950, imgOverride: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3751950/9b046115b1663a4be2b252712328e4f6c162da68/header.jpg?t=1783617053", title: "Assassin's Creed Black Flag Resynced", setting: "Caribbean · 1715–1722",
+        release: "Jul 9, 2026", releaseTs: 20260709, dev: "Ubisoft Singapore",
+        desc: "The iconic solo pirate adventure returns. Sail the Caribbean as Edward Kenway in this ground-up Anvil-engine remake of the 2013 fan favorite — stunning visuals, rebuilt combat, parkour and stealth, seamless city docking, and new story content including expanded arcs for Blackbeard and Stede Bonnet, three recruitable Jackdaw officers, new shanties, pets and a photo mode. The biggest Steam launch in franchise history (~99K concurrent players day one).",
+        tags: ["Open World", "Pirates", "Action-Adventure", "Naval Combat", "Stealth", "Singleplayer", "Remake"],
+        allLabel: "Mixed", allPct: "~50%", allCount: "56,000+", allColor: C.mix,
+        recentLabel: "Mostly Positive", recentPct: "~72%", recentColor: C.pos,
+        story: 9.2, fun: 9.4,
+        blurb: "The best story and gameplay loop in modern AC, remade. Steam score is a monetization review-bomb, not a verdict on the game.",
+        quote: "Consensus: the game itself is a phenomenal remake of the series' most beloved entry — the Mixed rating is anger at $85 of day-one DLC and in-menu ads, and it's already trending back up post-patch.",
+        praise1: "Edward Kenway's arc — from greedy privateer to Assassin — is still regarded as the franchise's best character story, now deepened with new Caroline scenes",
+        praise2: "Naval combat + shanties + boarding is unanimously called the most fun loop AC ever shipped; the remake's rebuilt combat and no-loading Caribbean make it better",
+        praise3: "Faithful where it counts: modernized parkour/stealth, fixed eavesdropping missions, 84 Metacritic, record 99K+ concurrent Steam players",
+        crit1: "≈$85 of day-one cosmetic/gear DLC (not in the $70 Deluxe) plus in-menu cross-promotion for Shadows triggered a genuine review-bomb",
+        crit2: "Original Abstergo modern-day sections and Freedom Cry DLC were removed — hardcore lore fans consider these real content cuts",
+        crit3: "Launch bugs: cutscenes locked to 30fps with RT settings, weather issues (both patched); some combat tricks from 2013 didn't survive",
+        verdict: "Fan-consensus #1 on pure story + fun. Judge the game, not the launch-week storefront." },
+      { rank: 2, slug: "origins", appid: 582160, title: "Assassin's Creed Origins", setting: "Ptolemaic Egypt · 49–43 BCE",
+        release: "Oct 27, 2017", releaseTs: 20171027, dev: "Ubisoft Montreal",
+        desc: "Ancient Egypt, a land of majesty and intrigue, is disappearing in a ruthless fight for power. Unveil dark secrets and forgotten myths as you go back to the origin of the Assassin's Brotherhood. Play as Bayek of Siwa, protector of Egypt, and experience the birth of the Creed itself — the entry that rebooted the series as an open-world RPG.",
+        tags: ["Open World", "Ancient Egypt", "Action RPG", "Stealth", "Story Rich", "Singleplayer", "Exploration"],
+        allLabel: "Very Positive", allPct: "~86%", allCount: "115,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~88%", recentColor: C.pos,
+        story: 8.8, fun: 8.4,
+        blurb: "Bayek is the fanbase's favorite modern protagonist and Egypt its favorite world. The RPG era's high-water mark for story.",
+        quote: "Consensus: Bayek and Aya's grief-driven story is the emotional peak of the RPG era, and Egypt is the most atmospheric map Ubisoft has ever built.",
+        praise1: "Bayek of Siwa is routinely voted the best modern-era protagonist — a personal revenge story that convincingly founds the Brotherhood",
+        praise2: "Egypt is a stunning, mysterious open world; the Discovery Tour and pyramid interiors are beloved even outside gaming",
+        praise3: "First game of the RPG reboot — fresh combat, meaningful exploration, and a scope that still felt curated rather than bloated",
+        crit1: "Hitbox-based RPG combat felt loose at launch and enemy level-gating frustrated players used to classic AC",
+        crit2: "Side quests are repetitive filler compared to the strong main questline",
+        crit3: "Modern-day segments (Layla) are widely considered the weakest link",
+        verdict: "The story pick of the RPG trilogy — start here if narrative matters most to you." },
+      { rank: 3, slug: "odyssey", appid: 812140, title: "Assassin's Creed Odyssey", setting: "Ancient Greece · 431–422 BCE",
+        release: "Oct 5, 2018", releaseTs: 20181005, dev: "Ubisoft Quebec",
+        desc: "Choose your fate in Ancient Greece. Become Alexios or Kassandra, a mercenary and descendant of Leonidas, in a massive open-world odyssey through the Peloponnesian War — dialogue choices, branching endings, naval exploration, mercenary bounty hunters, and the Cult of Kosmos conspiracy. The biggest and most RPG-heavy entry in the series.",
+        tags: ["Open World", "Ancient Greece", "Action RPG", "Choices Matter", "Naval", "Female Protagonist", "Exploration"],
+        allLabel: "Very Positive", allPct: "~87%", allCount: "180,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~89%", recentColor: C.pos,
+        story: 7.8, fun: 9.0,
+        blurb: "The highest-rated modern AC on Steam. Kassandra + Greece = pure fun, even if purists say it barely feels like AC.",
+        quote: "Consensus: 100+ hours disappear without noticing — Kassandra carries it, Greece is gorgeous, and the moment-to-moment loop is the most purely fun of the RPG era.",
+        praise1: "Kassandra is a top-tier protagonist; her performance and the family storyline land hard",
+        praise2: "The best 'fun-per-hour' in the series: abilities like Spartan Kick, naval battles, mercenary system, and choice-driven quests keep the loop addictive",
+        praise3: "Greece is enormous and beautiful — island-hopping exploration remains a fan favorite",
+        crit1: "Massive bloat: level-gated main quests push players toward grinding (or the XP booster Ubisoft sold, which fans still resent)",
+        crit2: "Purists argue it's a great RPG but barely an Assassin's Creed — stealth and the Creed are afterthoughts",
+        crit3: "Writing quality is uneven across its huge quest count; some endings feel unearned",
+        verdict: "The fun pick. If 'one more island' energy is what you want, nothing in the series matches it." },
+      { rank: 4, slug: "shadows", appid: 3159330, title: "Assassin's Creed Shadows", setting: "Feudal Japan · 1579–1584",
+        release: "Mar 20, 2025", releaseTs: 20250320, dev: "Ubisoft Quebec",
+        desc: "Experience an epic action-adventure story set in feudal Japan. Live the intertwined stories of Naoe, an adept shinobi Assassin from Iga, and Yasuke, the legendary African samurai — two radically different playstyles across a breathtaking open world with dynamic seasons, weather, light-and-shadow stealth, and the Claws of Awaji expansion.",
+        tags: ["Feudal Japan", "Open World", "Stealth", "Action RPG", "Dual Protagonists", "Singleplayer", "Story Rich"],
+        allLabel: "Mostly Positive", allPct: "77%", allCount: "15,206", allColor: C.pos,
+        recentLabel: "Mixed", recentPct: "65%", recentColor: C.mix,
+        story: 6.8, fun: 8.4,
+        blurb: "The Japan setting fans begged for, with the best stealth systems of the RPG era — held back by a story most call forgettable.",
+        quote: "Consensus: Naoe's light-and-shadow stealth is the best sneaking the series has ever had and the world is jaw-dropping — but the revenge plot is thin and the endgame grind drags.",
+        praise1: "Naoe's stealth sandbox — hiding in shadows, dousing lights, crawlspaces, grappling hook — is widely called the series' best",
+        praise2: "Feudal Japan with dynamic seasons and weather is a stunning, long-requested setting; Yasuke's samurai combat is a satisfying power fantasy",
+        praise3: "Deep customization (guaranteed assassinations, HUD options) lets classic and RPG fans tune their own experience",
+        crit1: "Story and side quests are the weak point — 'a story to forget' is a common refrain, and comparisons to Ghost of Tsushima sting",
+        crit2: "Endgame padding: level-80 grinds and repetitive castle-clearing sour completionists",
+        crit3: "The two-protagonist split leaves both leads under-developed for some players",
+        verdict: "Fantastic to play, mid to follow. Fun rating high, story rating middling — exactly why it sits at #4." },
+      { rank: 5, slug: "mirage", appid: 3035570, title: "Assassin's Creed Mirage", setting: "Abbasid Baghdad · 861 CE",
+        release: "Oct 5, 2023", releaseTs: 20231005, dev: "Ubisoft Bordeaux",
+        desc: "Experience the story of Basim, a cunning street thief seeking answers and justice in ninth-century Baghdad. A narrative-driven, back-to-basics adventure: one dense city, social stealth, black-box assassinations, pickpocketing and parkour — a deliberate homage to the original 2007 game and a prequel to Valhalla.",
+        tags: ["Stealth", "Baghdad", "Action-Adventure", "Parkour", "Singleplayer", "Classic AC", "Story Rich"],
+        allLabel: "Very Positive", allPct: "~82%", allCount: "9,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~84%", recentColor: C.pos,
+        story: 6.9, fun: 7.8,
+        blurb: "The 'return to roots' fans asked for — tight, respectful of your time, genuinely stealth-first. Story is serviceable rather than special.",
+        quote: "Consensus: it actually feels like Assassin's Creed again — a 20-hour stealth game that respects your time — even if the plot is a training montage for Basim rather than a great story in its own right.",
+        praise1: "Stealth-first design works: guards are dangerous, black-box assassinations reward creativity, and Baghdad is dense and lovingly researched",
+        praise2: "Respectful scope — ~20 hours, $50, no bloat — became its defining fan compliment after the 100-hour RPGs",
+        praise3: "Basim's descent (especially for Valhalla players who know where it leads) gives the ending real weight",
+        crit1: "The story is thin and predictable until the finale; side characters are underwritten",
+        crit2: "Combat is deliberately basic — fine for stealth purists, dull for everyone else",
+        crit3: "Parkour and animations reuse Valhalla's engine, so it feels like modern AC cosplaying as classic AC rather than a true throwback",
+        verdict: "The palate cleanser. Best enjoyed right after a big RPG entry — or right before Valhalla for the Basim payoff." },
+      { rank: 6, slug: "syndicate", appid: 368500, title: "Assassin's Creed Syndicate", setting: "Victorian London · 1868",
+        release: "Nov 19, 2015 (PC)", releaseTs: 20151119, dev: "Ubisoft Quebec",
+        desc: "London, 1868. The Industrial Revolution. Play as twin Assassins Jacob and Evie Frye, raise the Rooks street gang, and take back the capital from Templar Crawford Starrick — with rope launcher traversal, carriage chases, and a Victorian London that fans still call one of Ubisoft's best cities.",
+        tags: ["Victorian London", "Open World", "Stealth", "Action-Adventure", "Twin Protagonists", "Singleplayer"],
+        allLabel: "Very Positive", allPct: "~81%", allCount: "45,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~83%", recentColor: C.pos,
+        story: 7.2, fun: 7.9,
+        blurb: "The most underrated entry. Charmed banter, a great city, and breezy fun — retroactively beloved after launching in Unity's shadow.",
+        quote: "Consensus: written off in 2015 because of Unity fatigue, now warmly reappraised — the Frye twins' banter and Victorian London make it the comfort-food AC.",
+        praise1: "Jacob and Evie's dynamic is the most charming character writing of the classic era; Evie is a fan favorite",
+        praise2: "Victorian London is dense, atmospheric and vertical; the rope launcher makes traversal effortless fun",
+        praise3: "Launched polished (a pointed contrast to Unity) with self-contained, breezy pacing",
+        crit1: "The main Templar plot is forgettable next to its leads; stakes never feel high",
+        crit2: "Combat is simplistic brawling — mash-friendly and shallow",
+        crit3: "Gang war activities get repetitive across boroughs; the rope launcher trivializes parkour skill",
+        verdict: "Underrated then, comfort classic now. The last hurrah of old-school AC before the RPG reboot." },
+      { rank: 7, slug: "rogue", appid: 311560, title: "Assassin's Creed Rogue", setting: "North Atlantic · 1752–1760",
+        release: "Mar 10, 2015 (PC)", releaseTs: 20150310, dev: "Ubisoft Sofia",
+        desc: "Play the other side of the Creed. As Shay Patrick Cormac, an Assassin who turns Templar after a mission goes catastrophically wrong, hunt your former brothers across the North Atlantic and river valleys of colonial America — Black Flag's naval gameplay in icy waters, bridging AC III, Black Flag and Unity.",
+        tags: ["Naval Combat", "Templar", "Open World", "Action-Adventure", "Singleplayer", "Historical"],
+        allLabel: "Very Positive", allPct: "~85%", allCount: "12,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~85%", recentColor: C.pos,
+        story: 7.6, fun: 7.2,
+        blurb: "The hidden gem. A short, sharp Templar-perspective story that hardcore lore fans rate far above its 'filler game' reputation.",
+        quote: "Consensus: the most underrated story in the franchise — Shay's fall to the Templars recontextualizes three other games, even if the game itself is openly Black Flag leftovers.",
+        praise1: "Shay's Assassin-to-Templar arc is the boldest narrative swing of the classic era and ties AC III, Black Flag and Unity together",
+        praise2: "Refined Black Flag naval combat in Arctic waters, plus clever assassin-hunter mechanics that turn your own tricks against you",
+        praise3: "Tight length and strong lore payoff make it the connoisseur's pick",
+        crit1: "Openly recycled: reused assets, mechanics and map style from Black Flag with little new",
+        crit2: "Short campaign (~10 hours) padded by collectible bloat",
+        crit3: "Launched same day as Unity on last-gen consoles, so it was orphaned — PC port came months later with no fanfare",
+        verdict: "Play it between Black Flag and Unity — its ending is literally Unity's opening scene." },
+      { rank: 8, slug: "unity", appid: 289650, title: "Assassin's Creed Unity", setting: "Revolutionary Paris · 1789–1794",
+        release: "Nov 11, 2014", releaseTs: 20141111, dev: "Ubisoft Montreal",
+        desc: "Paris, 1789. The French Revolution turns a once-magnificent city into a place of terror and chaos. As Arno Dorian, master the most fluid parkour system the series ever shipped across a jaw-dropping 1:1-scale Paris, with customizable gear, black-box assassinations and 4-player co-op heists.",
+        tags: ["Parkour", "Paris", "Stealth", "Co-op", "Open World", "Action-Adventure"],
+        allLabel: "Mostly Positive", allPct: "~72%", allCount: "70,000+", allColor: C.pos,
+        recentLabel: "Very Positive", recentPct: "~80%", recentColor: C.pos,
+        story: 6.2, fun: 7.6,
+        blurb: "History's biggest redemption arc: a disastrous 2014 launch, now canonized by fans as the peak of AC parkour and crowd density.",
+        quote: "Consensus: patched and replayed a decade later, Unity's parkour and Paris are unmatched in the entire series — it's the story and the launch memories that keep it out of the top tier.",
+        praise1: "The parkour system is still the community's gold standard — no AC before or since moves like Arno",
+        praise2: "1:1 Paris with thousand-NPC crowds and seamless interiors remains a technical marvel; Notre-Dame alone is iconic",
+        praise3: "Black-box assassinations give real player freedom; the 2019 free giveaway triggered a genuine fan reappraisal",
+        crit1: "Arno's romance-driven story is widely called bland — a Ezio-lite arc that wastes the Revolution setting",
+        crit2: "The 2014 launch (face-glitch bugs, frame drops, companion-app gating) permanently scarred its reputation",
+        crit3: "Still CPU-heavy on PC today; co-op servers are a ghost town",
+        verdict: "Play it for the movement and the city, not the plot. Fun rating carried entirely by traversal." },
+      { rank: 9, slug: "valhalla", appid: 2208920, title: "Assassin's Creed Valhalla", setting: "Viking-age England · 872–878",
+        release: "Nov 10, 2020 (Steam: Dec 6, 2022)", releaseTs: 20201110, dev: "Ubisoft Montreal",
+        desc: "Become Eivor, a legendary Viking raider on a quest for glory. Lead raids from Norway's icy coasts to England's fractured kingdoms, grow your settlement at Ravensthorpe, forge political alliances, and dual-wield your way into Anglo-Saxon history — the best-selling AC ever, and the longest.",
+        tags: ["Vikings", "Open World", "Action RPG", "Settlement Building", "Mythology", "Singleplayer"],
+        allLabel: "Mixed", allPct: "68%", allCount: "14,206", allColor: C.mix,
+        recentLabel: "Mixed", recentPct: "68%", recentColor: C.mix,
+        story: 6.5, fun: 6.8,
+        blurb: "Commercially the biggest, critically fine, but the fanbase's poster child for bloat — a 60-hour game inside a 130-hour box.",
+        quote: "Consensus: great raids, great settlement, great Eivor — buried under endless regional arcs that outstay their welcome. The game fans most often admit they never finished.",
+        praise1: "Viking fantasy delivered: raids, flytings, settlement building and the Norse mythology arcs are genuinely loved",
+        praise2: "Eivor is a strong lead, and Basim's storyline delivers one of the series' biggest lore bombs",
+        praise3: "Enormous post-launch support — three expansions including the massive Dawn of Ragnarök",
+        crit1: "Bloat is the defining complaint: repetitive regional story arcs stretch the main quest past 60+ hours",
+        crit2: "It's the least 'Assassin' AC — stealth and Hidden Ones content is a side dish to Viking power fantasy",
+        crit3: "Aggressive MTX store, late Steam port, and a 68% Mixed rating reflect lingering goodwill damage",
+        verdict: "Fun in its first 30 hours; the ranking punishes the next 70. Best played in seasons, not sittings." },
+      { rank: 10, slug: "ac3r", appid: 911400, title: "Assassin's Creed III Remastered", setting: "Colonial America · 1754–1783",
+        release: "Mar 29, 2019 (orig. 2012)", releaseTs: 20190329, dev: "Ubisoft Barcelona",
+        desc: "Relive the American Revolution as Connor (Ratonhnhaké:ton), a Mohawk Assassin caught between two worlds — remastered in 4K/HDR with higher-resolution textures, a reworked lighting engine, gameplay tweaks, and Liberation Remastered plus all solo DLC included.",
+        tags: ["American Revolution", "Open World", "Action-Adventure", "Remaster", "Naval", "Singleplayer"],
+        allLabel: "Mixed", allPct: "~64%", allCount: "4,500+", allColor: C.mix,
+        recentLabel: "Mixed", recentPct: "~66%", recentColor: C.mix,
+        story: 7.0, fun: 5.8,
+        blurb: "A divisive game wrapped in a divisive remaster — washed-out faces and old frustrations intact, though Haytham and the Homestead still shine.",
+        quote: "Consensus: AC III's story is better than its 2012 reputation — Haytham is a series-best villain — but the remaster's waxy character lighting and untouched pacing problems earned its Mixed score honestly.",
+        praise1: "Haytham Kenway's opening act is an all-time series highlight, and Connor's tragic perspective has been warmly re-evaluated",
+        praise2: "The Homestead side content and the debut of naval combat (Black Flag's blueprint) remain genuinely great",
+        praise3: "Bundle value: Liberation Remastered and all DLC (including the wild Tyranny of King Washington) included",
+        crit1: "The remaster's new lighting makes faces look worse than the 2012 original — the single most common review complaint",
+        crit2: "Slow 6-hour tutorial prologue and mission design full of instant-fail conditions were not modernized",
+        crit3: "Connor's stoicism and the abrupt ending still split the fanbase",
+        verdict: "Last place for fun, not for story. Worth it for Haytham, the Homestead, and lore completionists." }
+    ];
+    const enrich = (g) => ({ ...g, anchor: "#" + g.slug, img: g.imgOverride || "https://cdn.cloudflare.steamstatic.com/steam/apps/" + g.appid + "/header.jpg", url: "https://store.steampowered.com/app/" + g.appid + "/", rankLabel: "#" + g.rank, rankColor: g.rank <= 3 ? "#c9a86a" : "#5b6b7c", storyW: (g.story * 10) + "%", funW: (g.fun * 10) + "%", story: g.story.toFixed(1), fun: g.fun.toFixed(1) });
+    const all = G.map(enrich);
+    const ranked = [...all].sort((a, b) => b.rank - a.rank);
+    const sortBy = this.props.sortBy ?? "Fan rank";
+    let games = [...all];
+    if (sortBy === "Steam rating") games.sort((a, b) => parseInt(b.allPct.replace(/\D/g, "")) - parseInt(a.allPct.replace(/\D/g, "")));
+    else if (sortBy === "Release date") games.sort((a, b) => b.releaseTs - a.releaseTs);
+    else games.sort((a, b) => a.rank - b.rank);
+    const orders = [
+      { name: "Chronological Historical Order", why: "Walk history forward — from the Peloponnesian War to Victorian London. Best for players who care about the settings above all.",
+        items: [
+          { n: "01", name: "Odyssey", note: "431 BCE" }, { n: "02", name: "Origins", note: "49 BCE" },
+          { n: "03", name: "Mirage", note: "861 CE" }, { n: "04", name: "Valhalla", note: "872" },
+          { n: "05", name: "Shadows", note: "1579" }, { n: "06", name: "Black Flag Resynced", note: "1715" },
+          { n: "07", name: "Rogue", note: "1752" }, { n: "08", name: "III Remastered", note: "1754" },
+          { n: "09", name: "Unity", note: "1789" }, { n: "10", name: "Syndicate", note: "1868" }
+        ] },
+      { name: "Modern-Day Lore Order", why: "Follow the Animus-side meta-story the way it unfolded. Rogue's epilogue is literally Unity's opening; Resynced's modern day continues directly from Shadows, so it goes last.",
+        items: [
+          { n: "01", name: "III Remastered", note: "Desmond arc" }, { n: "02", name: "Rogue", note: "→ Unity setup" },
+          { n: "03", name: "Unity", note: "Helix era" }, { n: "04", name: "Syndicate", note: "Helix era" },
+          { n: "05", name: "Origins", note: "Layla arc" }, { n: "06", name: "Odyssey", note: "Layla arc" },
+          { n: "07", name: "Valhalla", note: "Layla + Basim" }, { n: "08", name: "Mirage", note: "Basim prequel" },
+          { n: "09", name: "Shadows", note: "Animus Hub" }, { n: "10", name: "Black Flag Resynced", note: "continues Shadows" }
+        ] },
+      { name: "Best Gameplay Progression", why: "Save the best for last — each game should feel like an upgrade on the one before it, ending on the two strongest all-round entries.",
+        items: [
+          { n: "01", name: "III Remastered", note: "the rough start" }, { n: "02", name: "Rogue", note: "naval taster" },
+          { n: "03", name: "Unity", note: "peak parkour" }, { n: "04", name: "Syndicate", note: "classic-era polish" },
+          { n: "05", name: "Valhalla", note: "RPG onboarding" }, { n: "06", name: "Mirage", note: "stealth reset" },
+          { n: "07", name: "Origins", note: "RPG done right" }, { n: "08", name: "Odyssey", note: "peak fun" },
+          { n: "09", name: "Shadows", note: "peak stealth" }, { n: "10", name: "Black Flag Resynced", note: "the summit" }
+        ] }
+    ];
+    return { ranked, games, orders, sortLabel: sortBy, showCritiques: this.props.showCritiques ?? true };
+  }
+}
+</script>
+</body>
+</html>
