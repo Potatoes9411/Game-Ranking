@@ -1,0 +1,790 @@
+══════════════════════════════════════════════════════════════════════
+                      STEAM DRM SCANNER  —  Export
+══════════════════════════════════════════════════════════════════════
+  Profile   : Potatoes9411
+  URL       : https://steamcommunity.com/id/Potatoes9411/
+  Exported  : 7/21/2026, 5:41:45 AM
+  Total     : 761 games
+  Denuvo    : 20
+  Other DRM : 21
+  Anti-Cheat: 22
+  Clean     : 700
+  Unknown   : 0
+══════════════════════════════════════════════════════════════════════
+
+┌── DENUVO ANTI-TAMPER  (18 games) ────────────────────
+│  Assassin's Creed Valhalla                                AppID: 2208920  [Denuvo Anti-Tamper]
+│  Batman™: Arkham Knight                                   AppID: 208650  [Denuvo Anti-Tamper]
+│  Dead Space                                               AppID: 1693980  [Denuvo Anti-Tamper]
+│  Etrian Odyssey HD                                        AppID: 1868180  [Denuvo Anti-Tamper]
+│  Etrian Odyssey II HD                                     AppID: 1868170  [Denuvo Anti-Tamper]
+│  Etrian Odyssey III HD                                    AppID: 1810820  [Denuvo Anti-Tamper]
+│  Far Cry 6                                                AppID: 2369390  [Denuvo Anti-Tamper]
+│  FOR HONOR                                                AppID: 304390  [Denuvo Anti-Tamper]
+│  Like a Dragon Gaiden: The Man Who Erased His Name        AppID: 2375550  [Denuvo Anti-Tamper]
+│  Mad Max                                                  AppID: 234140  [Denuvo Anti-Tamper]
+│  Mafia: The Old Country                                   AppID: 1941540  [Denuvo Anti-Tamper]
+│  METAL GEAR SOLID V: THE PHANTOM PAIN                     AppID: 287700  [Denuvo Anti-Tamper]
+│  Middle-earth™: Shadow of War™                            AppID: 356190  [Denuvo Anti-Tamper]
+│  Mortal Kombat 1                                          AppID: 1971870  [Denuvo Anti-Tamper]
+│  Shin Megami Tensei V: Vengeance                          AppID: 1875830  [Denuvo Anti-Tamper]
+│  Sniper Elite 4                                           AppID: 312660  [Denuvo Anti-Tamper]
+│  SONIC X SHADOW GENERATIONS                               AppID: 2513280  [Denuvo Anti-Tamper]
+│  Suicide Squad: Kill the Justice League                   AppID: 315210  [Denuvo Anti-Tamper]
+└──────────────────────────────────────────────────────────────
+
+┌── DENUVO + OTHER DRM  (2 games) ────────────────────
+│  Battlefield™ 2042                                        AppID: 1517290  [Denuvo Anti-Tamper, EA App (Origin)]
+│  Far Cry Primal                                           AppID: 371660  [Denuvo Anti-Tamper, Ubisoft Connect]
+└──────────────────────────────────────────────────────────────
+
+┌── OTHER DRM  (No Denuvo)  (19 games) ────────────────────
+│  Alice: Madness Returns                                   AppID: 19680  [EA App (Origin)]
+│  Assassin's Creed Brotherhood                             AppID: 48190  [Ubisoft Connect]
+│  Assassin's Creed II                                      AppID: 33230  [Ubisoft Connect]
+│  Assassin's Creed Revelations                             AppID: 201870  [Ubisoft Connect]
+│  Call of Duty®                                            AppID: 1938090  [Activision Account]
+│  Dead Space 2                                             AppID: 47780  [EA App (Origin)]
+│  Far Cry® 3                                               AppID: 220240  [Ubisoft Connect]
+│  Far Cry® 3 Blood Dragon                                  AppID: 233270  [Ubisoft Connect]
+│  Forza Horizon 5                                          AppID: 1551360  [Microsoft Account]
+│  Grand Theft Auto III - The Definitive Edition            AppID: 1546970  [Rockstar Games Launcher]
+│  Grand Theft Auto IV: The Complete Edition                AppID: 12210  [Rockstar Games Launcher]
+│  Grand Theft Auto V Legacy                                AppID: 271590  [Rockstar Games Launcher]
+│  Grand Theft Auto: San Andreas - The Definitive Edition   AppID: 1547000  [Rockstar Games Launcher]
+│  Grand Theft Auto: Vice City - The Definitive Edition     AppID: 1546990  [Rockstar Games Launcher]
+│  LEGO® Harry Potter: Years 5-7                            AppID: 204120  [Xbox Live / Game Pass]
+│  Max Payne 3                                              AppID: 204100  [Rockstar Games Launcher, SecuROM]
+│  Plants vs. Zombies™ Garden Warfare 2: Deluxe Edition     AppID: 1922560  [EA App (Origin)]
+│  STAR WARS Jedi: Survivor™                                AppID: 1774580  [EA App (Origin)]
+│  Youtubers Life 2                                         AppID: 1493760  [Ubisoft Connect]
+└──────────────────────────────────────────────────────────────
+
+┌── ANTI-CHEAT ONLY  (22 games) ────────────────────
+│  100% Orange Juice                                        AppID: 282800
+│  ARK: Survival Evolved                                    AppID: 346110
+│  Call of Duty: Black Ops III                              AppID: 311210
+│  Chivalry: Medieval Warfare                               AppID: 219640
+│  Counter-Strike 2                                         AppID: 730
+│  Dying Light                                              AppID: 239140
+│  Farlight 84                                              AppID: 1928420
+│  Garry's Mod                                              AppID: 4000
+│  Half-Life                                                AppID: 70
+│  Half-Life 2: Deathmatch                                  AppID: 320
+│  Half-Life Deathmatch: Source                             AppID: 360
+│  Killing Floor 2                                          AppID: 232090
+│  Left 4 Dead                                              AppID: 500
+│  Left 4 Dead 2                                            AppID: 550
+│  MultiVersus                                              AppID: 1818750
+│  No More Room in Hell                                     AppID: 224260
+│  Red Faction: Armageddon                                  AppID: 55110
+│  Resident Evil 6                                          AppID: 221040
+│  Resident Evil Revelations                                AppID: 222480
+│  Rust                                                     AppID: 252490
+│  Sniper Elite: Nazi Zombie Army                           AppID: 227100
+│  Unturned                                                 AppID: 304930
+└──────────────────────────────────────────────────────────────
+
+┌── CLEAN  (No DRM Detected)  (700 games) ────────────────────
+│   Wanba Warriors                                          AppID: 1021770
+│  007 First Light                                          AppID: 3768760
+│  1000xRESIST                                              AppID: 1675830
+│  12 is Better Than 6                                      AppID: 410110
+│  1v1.LOL                                                  AppID: 2305790
+│  200% Mixed Juice!                                        AppID: 335190
+│  3DMark                                                   AppID: 223850
+│  8AM                                                      AppID: 2835590
+│  911 Operator                                             AppID: 503560
+│  A Game About Digging A Hole™                             AppID: 3244220
+│  A Plague Tale: Innocence                                 AppID: 752590
+│  A Plague Tale: Requiem                                   AppID: 1182900
+│  Accident                                                 AppID: 852220
+│  Accident: The Pilot                                      AppID: 1292910
+│  Ad Infinitum                                             AppID: 1234430
+│  Aim Lab VR                                               AppID: 1845630
+│  Aimlabs                                                  AppID: 714010
+│  Air Brawl                                                AppID: 375600
+│  Alan Wake                                                AppID: 108710
+│  Alan Wake's American Nightmare                           AppID: 202750
+│  Alchemist Adventure                                      AppID: 521620
+│  Alice in Wonderland                                      AppID: 316030
+│  Alien: Isolation                                         AppID: 214490
+│  Aliens: Dark Descent                                     AppID: 1150440
+│  Along the Edge                                           AppID: 504390
+│  American Theft 80s: Prologue                             AppID: 1868300
+│  American Truck Simulator                                 AppID: 270880
+│  Amnesia: The Bunker                                      AppID: 1944430
+│  Among Us                                                 AppID: 945360
+│  Animaze                                                  AppID: 1364390
+│  Another Crab's Treasure                                  AppID: 1887840
+│  Anyland                                                  AppID: 505700
+│  Apex Legends                                             AppID: 1172470
+│  ARC Raiders Playtest                                     AppID: 2427520
+│  ARK: Survival Of The Fittest                             AppID: 407530
+│  Armored Kitten                                           AppID: 713530
+│  Artisan TD                                               AppID: 2224640
+│  Asphalt Legends                                          AppID: 1815780
+│  Assassin's Creed                                         AppID: 15100
+│  Assassin's Creed Black Flag Resynced                     AppID: 3751950
+│  Assassin's Creed Freedom Cry                             AppID: 277590
+│  Assassin's Creed III Remastered                          AppID: 911400
+│  Assassin's Creed IV Black Flag                           AppID: 242050
+│  Assassin's Creed Liberation                              AppID: 260210
+│  Assassin's Creed Mirage                                  AppID: 3035570
+│  Assassin's Creed Odyssey                                 AppID: 812140
+│  Assassin's Creed Origins                                 AppID: 582160
+│  Assassin's Creed Rogue                                   AppID: 311560
+│  Assassin's Creed Shadows                                 AppID: 3159330
+│  Assassin's Creed Syndicate                               AppID: 368500
+│  Assassin's Creed Unity                                   AppID: 289650
+│  Assetto Corsa                                            AppID: 244210
+│  Astronarch                                               AppID: 1234940
+│  AtmaSphere                                               AppID: 753660
+│  Atomic Heart                                             AppID: 668580
+│  Avatar: Frontiers of Pandora                             AppID: 2840770
+│  Back 4 Blood                                             AppID: 924970
+│  Backpack Hero                                            AppID: 1970580
+│  Bakery Simulator                                         AppID: 1031120
+│  Bang-On Balls: Chronicles                                AppID: 1227650
+│  BarnFinders                                              AppID: 991170
+│  Barro GT                                                 AppID: 1990740
+│  Barrow Hill: The Dark Path                               AppID: 520990
+│  Batman: Arkham Asylum GOTY Edition                       AppID: 35140
+│  Batman: Arkham City GOTY                                 AppID: 200260
+│  Batman™: Arkham Origins                                  AppID: 209000
+│  Battlefield 4™                                           AppID: 1238860
+│  Battlefield™ 1                                           AppID: 1238840
+│  Battlefield™ 6 Open Beta                                 AppID: 3081410
+│  Battlefield™ V                                           AppID: 1238810
+│  BeamNG.drive                                             AppID: 284160
+│  Beat Saber                                               AppID: 620980
+│  Bendy and the Dark Revival                               AppID: 1063660
+│  Bendy and the Ink Machine                                AppID: 622650
+│  Beyond: Two Souls                                        AppID: 960990
+│  Big Helmet Heroes                                        AppID: 2397250
+│  BioShock                                                 AppID: 7670
+│  BioShock 2                                               AppID: 8850
+│  BioShock 2 Remastered                                    AppID: 409720
+│  BioShock Infinite                                        AppID: 8870
+│  BioShock Remastered                                      AppID: 409710
+│  Biped                                                    AppID: 1071870
+│  Black Desert                                             AppID: 582660
+│  Blade & Sorcery                                          AppID: 629730
+│  Blanc                                                    AppID: 1982340
+│  Blender                                                  AppID: 365670
+│  BLOCKADE                                                 AppID: 1049800
+│  Bloodstained: Ritual of the Night                        AppID: 692850
+│  Bloons TD Battles 2                                      AppID: 1276390
+│  Blue Protocol: Star Resonance                            AppID: 3681810
+│  Borderlands 2                                            AppID: 49520
+│  Borderlands 3                                            AppID: 397540
+│  Brawlhalla                                               AppID: 291550
+│  Bread & Fred                                             AppID: 1607680
+│  Breathedge                                               AppID: 738520
+│  Brewmaster: Beer Brewing Simulator                       AppID: 1569200
+│  Bridge Constructor Portal                                AppID: 684410
+│  Buckshot Roulette                                        AppID: 2835570
+│  Buddy Simulator 1984                                     AppID: 1269950
+│  Bully: Scholarship Edition                               AppID: 12200
+│  Bunny Guys!                                              AppID: 2218460
+│  Bus Simulator 21 Next Stop                               AppID: 976590
+│  Cakey's Twisted Bakery                                   AppID: 3028500
+│  Call of Duty®: Black Ops 6                               AppID: 4384550
+│  Call of Duty®: Modern Warfare® II - Open Beta            AppID: 2075730
+│  Capcom Arcade 2nd Stadium                                AppID: 1755910
+│  Capcom Arcade Stadium                                    AppID: 1515950
+│  Car Mechanic Simulator 2018                              AppID: 645630
+│  Car Mechanic Simulator 2021                              AppID: 1190000
+│  Caravan Sandwitch                                        AppID: 1582650
+│  CarX Drift Racing Online                                 AppID: 635260
+│  CarX Drift Racing Online 2 Playtest                      AppID: 4553640
+│  Castle Flipper                                           AppID: 944250
+│  Castle of Illusion                                       AppID: 227600
+│  Cat Quest III                                            AppID: 2305840
+│  Catch Me!                                                AppID: 1741160
+│  Cavern of Dreams                                         AppID: 2059660
+│  Celeste                                                  AppID: 504230
+│  Chained Together                                         AppID: 2567870
+│  Chambers: The Outlaw                                     AppID: 2669490
+│  Chants of Sennaar                                        AppID: 1931770
+│  Chernobylite Complete Edition                            AppID: 1016800
+│  Chivalry 2                                               AppID: 1824220
+│  Choo-Choo Charles                                        AppID: 1766740
+│  Citizen Sleeper                                          AppID: 1578650
+│  Citizen Sleeper 2: Starward Vector                       AppID: 2442460
+│  Cloud Climber                                            AppID: 1509820
+│  Clustertruck                                             AppID: 397950
+│  Colortone                                                AppID: 375320
+│  Conan Exiles - Public Beta Client                        AppID: 931180
+│  Conan Exiles Enhanced                                    AppID: 440900
+│  Construction Simulator                                   AppID: 1273400
+│  Content Warning                                          AppID: 2881650
+│  Control Ultimate Edition                                 AppID: 870780
+│  Cookie Clicker                                           AppID: 1454400
+│  Core Keeper                                              AppID: 1621690
+│  Corpse Keeper                                            AppID: 1601740
+│  Counter-Strike Nexon                                     AppID: 273110
+│  Crab Game                                                AppID: 1782210
+│  CreativeDestruction                                      AppID: 893520
+│  Creatures of Ava                                         AppID: 2304440
+│  Crime Boss: Rockay City                                  AppID: 2933080
+│  Cross Country Skiing VR                                  AppID: 834000
+│  Crosshair V2                                             AppID: 2250040
+│  Crowalt: Traces of the Lost Colony                       AppID: 1269500
+│  Crown Champion: Legends of the Arena                     AppID: 527710
+│  CRSED: Cuisine Royale                                    AppID: 884660
+│  Crumble                                                  AppID: 1061180
+│  CRYPTARK                                                 AppID: 344740
+│  Cryptmaster                                              AppID: 1885110
+│  Crysis 2 Remastered                                      AppID: 2096600
+│  Crysis 3 Remastered                                      AppID: 2096610
+│  Crysis Remastered                                        AppID: 1715130
+│  Cubic Odyssey                                            AppID: 3400000
+│  Curse of Pirates Playtest                                AppID: 4235300
+│  Cybarian: The Time Travelling Warrior                    AppID: 928840
+│  Cyberpunk 2077                                           AppID: 1091500
+│  DAEMON X MACHINA                                         AppID: 1167450
+│  Daemon X Machina: Titanic Scion                          AppID: 1342490
+│  Dark Sector                                              AppID: 29900
+│  Date Everything!                                         AppID: 2201320
+│  Days Gone                                                AppID: 1259420
+│  Dead Island 2                                            AppID: 934700
+│  Dead Island Definitive Edition                           AppID: 383150
+│  Dead Island Riptide Definitive Edition                   AppID: 383180
+│  Dead Rising 2                                            AppID: 45740
+│  Dead Rising 2: Off the Record                            AppID: 45770
+│  Dead Rising 3                                            AppID: 265550
+│  Dead Rising 4                                            AppID: 543460
+│  Dead Space™ 3                                            AppID: 1238060
+│  Deadlock                                                 AppID: 1422450
+│  Death in the Water 2                                     AppID: 1338840
+│  DEATH STRANDING DIRECTOR'S CUT                           AppID: 1850570
+│  Death's Door                                             AppID: 894020
+│  Deathbulge: Battle of the Bands                          AppID: 1083790
+│  DEATHLOOP                                                AppID: 1252330
+│  Deconstruction Simulator Playtest                        AppID: 2765660
+│  Degrees of Separation                                    AppID: 809880
+│  Delta Force                                              AppID: 2507950
+│  Demolish & Build 2017                                    AppID: 470740
+│  Demolish & Build 2018                                    AppID: 577670
+│  Demolish & Build 3                                       AppID: 1203670
+│  DEPLOYMENT                                               AppID: 755980
+│  Deponia                                                  AppID: 214340
+│  Descenders                                               AppID: 681280
+│  Despotism 3k                                             AppID: 699920
+│  Destiny 2                                                AppID: 1085660
+│  Destroy All Humans!                                      AppID: 803330
+│  Destroy All Humans! 2 - Reprobed                         AppID: 1266700
+│  Detroit: Become Human                                    AppID: 1222140
+│  Devil May Cry 5                                          AppID: 601150
+│  Diplomacy is Not an Option                               AppID: 1272320
+│  DiRT Rally 2.0                                           AppID: 690790
+│  Dishonored                                               AppID: 205100
+│  Dishonored®: Death of the Outsider™                      AppID: 614570
+│  Disney Epic Mickey 2                                     AppID: 245300
+│  Disney Epic Mickey: Rebrushed                            AppID: 1522160
+│  Disneyland Adventures                                    AppID: 630610
+│  Distant Worlds 2                                         AppID: 1531540
+│  Don't Starve Together                                    AppID: 322330
+│  DOOM                                                     AppID: 379720
+│  DOOM Eternal                                             AppID: 782330
+│  Drawful 2                                                AppID: 442070
+│  DREDGE                                                   AppID: 1562430
+│  Driver Booster for Steam                                 AppID: 920490
+│  Duck Game                                                AppID: 312530
+│  Dungeon Tycoon                                           AppID: 2400770
+│  Dungeons of Hinterberg                                   AppID: 1983260
+│  Dying Light 2: Reloaded Edition                          AppID: 534380
+│  Eastern Exorcist                                         AppID: 1120810
+│  Easy Red 2                                               AppID: 1324780
+│  Eets                                                     AppID: 6100
+│  Eiyuden Chronicle: Hundred Heroes                        AppID: 1658280
+│  Electrician Simulator                                    AppID: 1080020
+│  Empyrion - Galactic Survival                             AppID: 383120
+│  ENDLESS Legend™                                          AppID: 289130
+│  ENDLESS Space™ - Definitive Edition                      AppID: 208140
+│  Enlisted                                                 AppID: 2051620
+│  Everafter Falls                                          AppID: 1416960
+│  Evil West                                                AppID: 1065310
+│  Fallout 3                                                AppID: 22300
+│  Fallout 4                                                AppID: 377160
+│  Fallout 76                                               AppID: 1151340
+│  Fallout 76 Public Test Server                            AppID: 1836200
+│  Fallout: New Vegas                                       AppID: 22380
+│  Far Cry                                                  AppID: 13520
+│  Far Cry 2                                                AppID: 19900
+│  Far Cry 4                                                AppID: 298110
+│  Far Cry 5                                                AppID: 552520
+│  Far Cry New Dawn                                         AppID: 939960
+│  Farmer's Life                                            AppID: 1137750
+│  Farming Simulator 22                                     AppID: 1248130
+│  Fears to Fathom - Episode 1                              AppID: 1671340
+│  Firefighting Simulator - The Squad                       AppID: 420560
+│  Forza Horizon 4                                          AppID: 1293830
+│  Friends vs Friends                                       AppID: 1785150
+│  Gang Beasts                                              AppID: 285900
+│  Garfield Kart - Furious Racing                           AppID: 1085510
+│  Garten of Banban                                         AppID: 2232840
+│  Gas Station Simulator                                    AppID: 1149620
+│  Gear.Club Unlimited 2 Ultimate Edition                   AppID: 1557860
+│  GeoGuessr Steam Edition                                  AppID: 3478870
+│  Geometry Dash                                            AppID: 322170
+│  Ghost of Tsushima DIRECTOR'S CUT                         AppID: 2215430
+│  Ghostrunner                                              AppID: 1139900
+│  Ghostrunner 2                                            AppID: 2144740
+│  Ghostwire: Tokyo                                         AppID: 1475810
+│  Goat Simulator                                           AppID: 265930
+│  Goat Simulator 3                                         AppID: 850190
+│  God of War                                               AppID: 1593500
+│  God of War Ragnarök                                      AppID: 2322010
+│  Godlike Burger                                           AppID: 1432910
+│  Going Under                                              AppID: 1154810
+│  Google Earth VR                                          AppID: 348250
+│  Gorilla Tag                                              AppID: 1533390
+│  Gotham Knights                                           AppID: 1496790
+│  Grand Theft Auto V Enhanced                              AppID: 3240220
+│  Grapple Dog                                              AppID: 1345860
+│  Grapples Galore                                          AppID: 2239140
+│  Gravity Circuit                                          AppID: 858710
+│  Green Hell                                               AppID: 815370
+│  Hacker Evolution IMMERSION Playtest                      AppID: 3814880
+│  Half-Life 2                                              AppID: 220
+│  Happy's Humble Burger Farm                               AppID: 1433340
+│  Hard West 2                                              AppID: 1282410
+│  Haste                                                    AppID: 1796470
+│  Havendock                                                AppID: 2020710
+│  HAWKED                                                   AppID: 1955960
+│  HAWKED | Playtest                                        AppID: 2193440
+│  Heavy Rain                                               AppID: 960910
+│  Hell Clock                                               AppID: 1782460
+│  Hell Let Loose                                           AppID: 686810
+│  Hellblade: Senua's Sacrifice                             AppID: 414340
+│  Hellblade: Senua's Sacrifice VR Edition                  AppID: 747350
+│  HELLDIVERS™ 2                                            AppID: 553850
+│  Hello Guest: Hello Neighbor 2 pre-alpha                  AppID: 1504150
+│  Hello Neighbor 2 Alpha 1.5                               AppID: 1364960
+│  Hellslave                                                AppID: 1608450
+│  Heroes of Hammerwatch II                                 AppID: 619820
+│  High Octane Drift                                        AppID: 457330
+│  High On Life                                             AppID: 1583230
+│  Hitman 2: Silent Assassin                                AppID: 6850
+│  HITMAN World of Assassination                            AppID: 1659040
+│  Hitman: Absolution                                       AppID: 203140
+│  Hitman: Blood Money                                      AppID: 6860
+│  Hitman: Codename 47                                      AppID: 6900
+│  Hitman: Contracts                                        AppID: 247430
+│  Hitman: Sniper Challenge                                 AppID: 205930
+│  HITMAN™ 2                                                AppID: 863550
+│  Hogwarts Legacy                                          AppID: 990080
+│  Homeworld 3                                              AppID: 1840080
+│  Hooligan Vasja: Christmas                                AppID: 667360
+│  Hotel Renovator                                          AppID: 1214470
+│  House Builder                                            AppID: 1244630
+│  House Flipper                                            AppID: 613100
+│  House Flipper 2                                          AppID: 1190970
+│  House Party                                              AppID: 611790
+│  Human Fall Flat                                          AppID: 477160
+│  Hunt: Showdown 1896                                      AppID: 594650
+│  Hunt: Showdown 1896 (Test Server)                        AppID: 770720
+│  I Am Bread                                               AppID: 327890
+│  I Am Fish                                                AppID: 1472560
+│  I Am Jesus Christ: Prologue                              AppID: 1509650
+│  Icarus                                                   AppID: 1149460
+│  Indiana Jones and the Great Circle                       AppID: 2677660
+│  INDIKA                                                   AppID: 1373960
+│  INDUSTRIA                                                AppID: 1172650
+│  Initial Drift Online                                     AppID: 1456200
+│  Injustice™ 2                                             AppID: 627270
+│  Insurgency: Sandstorm                                    AppID: 581320
+│  Interior Worlds                                          AppID: 2207970
+│  Internet Cafe Simulator                                  AppID: 1136160
+│  Internet Cafe Simulator 2                                AppID: 1563180
+│  Intravenous                                              AppID: 1486630
+│  Intravenous 2                                            AppID: 2608270
+│  It Takes Two                                             AppID: 1426210
+│  Journey To The Savage Planet                             AppID: 973810
+│  Just Cause                                               AppID: 6880
+│  Just Cause 2                                             AppID: 8190
+│  Just Cause 3                                             AppID: 225540
+│  Just Cause 4                                             AppID: 517630
+│  Just Die Already                                         AppID: 979070
+│  KarmaZoo                                                 AppID: 1661630
+│  Kill It With Fire: HEATWAVE                              AppID: 1366290
+│  Kill It With Fire: IGNITION                              AppID: 1291500
+│  King's Bounty II                                         AppID: 1135300
+│  Kitchen Wars                                             AppID: 2955840
+│  Krunker                                                  AppID: 1408720
+│  Landfall Archives                                        AppID: 2353760
+│  Legacy of Kain™ Soul Reaver 1&2 Remastered               AppID: 2521380
+│  Legend of Keepers                                        AppID: 978520
+│  LEGO® Batman™ 2: DC Super Heroes                         AppID: 213330
+│  LEGO® Batman™ 3: Beyond Gotham                           AppID: 313690
+│  LEGO® Batman™: The Videogame                             AppID: 21000
+│  LEGO® City Undercover                                    AppID: 578330
+│  LEGO® DC Super-Villains                                  AppID: 829110
+│  LEGO® Harry Potter: Years 1-4                            AppID: 21130
+│  LEGO® Indiana Jones™ 2: The Adventure Continues          AppID: 32450
+│  LEGO® Jurassic World                                     AppID: 352400
+│  LEGO® MARVEL Super Heroes                                AppID: 249130
+│  LEGO® MARVEL Super Heroes 2                              AppID: 647830
+│  LEGO® MARVEL's Avengers                                  AppID: 405310
+│  LEGO® Pirates of the Caribbean The Video Game            AppID: 311770
+│  LEGO® Star Wars™ III: The Clone Wars™                    AppID: 32510
+│  LEGO® Star Wars™: The Complete Saga                      AppID: 32440
+│  LEGO® STAR WARS™: The Force Awakens                      AppID: 438640
+│  LEGO® Star Wars™: The Skywalker Saga                     AppID: 920210
+│  LEGO® The Hobbit™                                        AppID: 285160
+│  LEGO® The Incredibles                                    AppID: 818320
+│  LEGO® The Lord of the Rings™                             AppID: 214510
+│  LEGOⓇ Indiana Jones™: The Original Adventures            AppID: 32330
+│  Life is Strange 2                                        AppID: 532210
+│  Life is Strange: Double Exposure                         AppID: 1874000
+│  Little Nightmares                                        AppID: 424840
+│  Little Nightmares Enhanced Edition                       AppID: 2149010
+│  Little Nightmares II                                     AppID: 860510
+│  Lossless Scaling                                         AppID: 993090
+│  Lost Skies                                               AppID: 1931180
+│  Machinika Museum                                         AppID: 1507190
+│  Mafia II (Classic)                                       AppID: 50130
+│  Mafia II: Definitive Edition                             AppID: 1030830
+│  Mafia III: Definitive Edition                            AppID: 360430
+│  Mafia: Definitive Edition                                AppID: 1030840
+│  Maid of Sker                                             AppID: 826940
+│  Maneater                                                 AppID: 629820
+│  Mars: War Logs                                           AppID: 232750
+│  Marvel Rivals                                            AppID: 2767030
+│  MARVEL SNAP                                              AppID: 1997040
+│  Marvel's Spider-Man 2                                    AppID: 2651280
+│  Marvel’s Spider-Man Remastered                           AppID: 1817070
+│  Marvel's Spider-Man: Miles Morales                       AppID: 1817190
+│  Master Reboot                                            AppID: 251850
+│  Max Payne                                                AppID: 12140
+│  Max Payne 2: The Fall of Max Payne                       AppID: 12150
+│  McOsu                                                    AppID: 607260
+│  MECCHA CHAMELEON                                         AppID: 4704690
+│  METAL GEAR SOLID V: GROUND ZEROES                        AppID: 311340
+│  Metal Slug Tactics                                       AppID: 1590760
+│  Metal: Hellsinger                                        AppID: 1061910
+│  Metro 2033 Redux                                         AppID: 286690
+│  Metro Exodus                                             AppID: 412020
+│  Metro Exodus Enhanced Edition                            AppID: 1449560
+│  Metro: Last Light Complete Edition                       AppID: 43160
+│  Metro: Last Light Redux                                  AppID: 287390
+│  Middle-earth™: Shadow of Mordor™                         AppID: 241930
+│  Midnight Heist                                           AppID: 2204350
+│  Mini Settlers                                            AppID: 2521630
+│  Mini Thief                                               AppID: 481870
+│  Monument Valley                                          AppID: 1927720
+│  Monument Valley 2                                        AppID: 1927740
+│  Moonrise Fall                                            AppID: 1035110
+│  Mother Simulator                                         AppID: 802730
+│  Muck                                                     AppID: 1625450
+│  My Little Universe                                       AppID: 2328750
+│  Narvas                                                   AppID: 640700
+│  Need for Speed™ Heat                                     AppID: 1222680
+│  Neo Cab                                                  AppID: 794540
+│  Nice Day for Fishing                                     AppID: 2393160
+│  Nidhogg 2                                                AppID: 535520
+│  NiGHTS into Dreams...                                    AppID: 219950
+│  Nine Sols                                                AppID: 1809540
+│  Nine to Five                                             AppID: 1408680
+│  No Man's Sky                                             AppID: 275850
+│  No More Heroes 3                                         AppID: 1744330
+│  Nobody Wants to Die                                      AppID: 1939970
+│  Nocturnal                                                AppID: 1634080
+│  Nomad Survival                                           AppID: 1929870
+│  Nordhold                                                 AppID: 3028310
+│  Not Tonight 2                                            AppID: 1600370
+│  Nova Lands                                               AppID: 1501610
+│  OCTOPATH TRAVELER II                                     AppID: 1971650
+│  Odysseus Kosmos and his Robot Quest - Episode 1          AppID: 769920
+│  Once Human                                               AppID: 2139460
+│  One-armed cook                                           AppID: 1977530
+│  One-armed robber                                         AppID: 2551020
+│  OneShift                                                 AppID: 862740
+│  OpenVR Benchmark                                         AppID: 955610
+│  Outlast                                                  AppID: 238320
+│  Outlast 2                                                AppID: 414700
+│  Overcome Your Fears - Caretaker                          AppID: 3550490
+│  Overlooting                                              AppID: 3410180
+│  Overpass™                                                AppID: 970840
+│  Overwatch®                                               AppID: 2357570
+│  Pacific Drive                                            AppID: 1458140
+│  Paleo Pines                                              AppID: 1202200
+│  Pankapu                                                  AppID: 418670
+│  Paper io 2                                               AppID: 2751310
+│  Paperman - Adventure Delivered                           AppID: 1887310
+│  Paradox Soul                                             AppID: 610570
+│  Party Hard 2                                             AppID: 572430
+│  PAYDAY 3 - Beta                                          AppID: 2478210
+│  PC Building Simulator                                    AppID: 621060
+│  Peachleaf Pirates                                        AppID: 1156510
+│  People Playground                                        AppID: 1118200
+│  Pet Lands                                                AppID: 3144950
+│  Pharaoh: A New Era                                       AppID: 1351080
+│  Pinball FX                                               AppID: 2328760
+│  Pixel Gun 3D: PC Edition                                 AppID: 2524890
+│  Pixel Strike 3D                                          AppID: 915320
+│  Pixel Studio - best pixel art editor                     AppID: 1204050
+│  Plane Accident                                           AppID: 1682340
+│  Planet Coaster                                           AppID: 493340
+│  Planet of Lana                                           AppID: 1608230
+│  Planet Zoo                                               AppID: 703080
+│  Plants vs. Zombies: Battle for Neighborville             AppID: 1262240
+│  POLYGON                                                  AppID: 1241100
+│  Poppy Playtime                                           AppID: 1721470
+│  Portal                                                   AppID: 400
+│  Portal 2                                                 AppID: 620
+│  Portal with RTX                                          AppID: 2012840
+│  POSTAL                                                   AppID: 232770
+│  POSTAL 2                                                 AppID: 223470
+│  Postal 3                                                 AppID: 10220
+│  POSTAL 4: No Regerts                                     AppID: 707030
+│  POSTAL Redux                                             AppID: 401680
+│  POSTAL: Brain Damaged                                    AppID: 1359980
+│  Prey                                                     AppID: 480490
+│  Prey: Typhon Hunter                                      AppID: 741820
+│  Prison Simulator: Prologue                               AppID: 1431610
+│  Project Playtime                                         AppID: 1961460
+│  PUBG: BATTLEGROUNDS                                      AppID: 578080
+│  Pumped BMX Pro                                           AppID: 966720
+│  Punch Club                                               AppID: 394310
+│  Purrrifiers: Cleaning Chaos                              AppID: 2117430
+│  Puzzle Chambers                                          AppID: 740410
+│  Quantum Break                                            AppID: 474960
+│  Quarantine Zone: The Last Check                          AppID: 3419520
+│  R.E.P.O.                                                 AppID: 3241660
+│  Racine                                                   AppID: 1793170
+│  Raft                                                     AppID: 648800
+│  Ratchet & Clank: Rift Apart                              AppID: 1895880
+│  Rec Room                                                 AppID: 471710
+│  Red Dead Redemption                                      AppID: 2668510
+│  Red Dead Redemption 2                                    AppID: 1174180
+│  Remnant II                                               AppID: 1282100
+│  Remothered: Tormented Fathers                            AppID: 633360
+│  Resident Evil 2                                          AppID: 883710
+│  Resident Evil 3                                          AppID: 952060
+│  Resident Evil 4                                          AppID: 2050650
+│  Resident Evil 5                                          AppID: 21690
+│  Resident Evil 7 Biohazard                                AppID: 418370
+│  Resident Evil Re:Verse                                   AppID: 1236300
+│  Resident Evil Requiem                                    AppID: 3764200
+│  RESIDENT EVIL RESISTANCE                                 AppID: 952070
+│  Resident Evil Revelations 2                              AppID: 287290
+│  Resident Evil Village                                    AppID: 1196590
+│  Retail Royale                                            AppID: 1557990
+│  Return to Monkey Island                                  AppID: 2060130
+│  Revenge of the Savage Planet                             AppID: 2787320
+│  Riders Republic                                          AppID: 2290180
+│  Rise of the Tomb Raider                                  AppID: 391220
+│  Risk of Rain Returns                                     AppID: 1337520
+│  RoboCop: Rogue City                                      AppID: 1681430
+│  Rogue Waters                                             AppID: 1691190
+│  ROUNDS                                                   AppID: 1557740
+│  RPG Maker XP                                             AppID: 235900
+│  Rust - Staging Branch                                    AppID: 700580
+│  Saints Row                                               AppID: 742420
+│  Schedule I                                               AppID: 3164500
+│  Scribble It!                                             AppID: 1088150
+│  Sentience: The Android's Tale                            AppID: 635850
+│  Serial Cleaner                                           AppID: 522210
+│  Session: Skate Sim                                       AppID: 861650
+│  Settlement Survival                                      AppID: 1509510
+│  Sex Chess                                                AppID: 1948450
+│  Sex with Stalin                                          AppID: 1085750
+│  Shadow Gambit: The Cursed Crew                           AppID: 1545560
+│  Shadow of the Tomb Raider                                AppID: 750920
+│  ShareX                                                   AppID: 400040
+│  Shogun Showdown                                          AppID: 2084000
+│  Sir Whoopass™: Immortal Death                            AppID: 1240590
+│  Siralim 3                                                AppID: 841770
+│  skate.                                                   AppID: 3354750
+│  Sker Ritual                                              AppID: 1492070
+│  Slappyball                                               AppID: 1482620
+│  Sleeping Dogs: Definitive Edition                        AppID: 307690
+│  Slime Rancher                                            AppID: 433340
+│  Slime Rancher 2                                          AppID: 1657630
+│  Smalland: Survive the Wilds                              AppID: 768200
+│  Smart Factory Tycoon                                     AppID: 1755300
+│  Sniper Elite 3                                           AppID: 238090
+│  Sniper Elite 5                                           AppID: 1029690
+│  Sniper Elite V2                                          AppID: 63380
+│  Sniper Elite V2 Remastered                               AppID: 728740
+│  Sniper Elite: Nazi Zombie Army 2                         AppID: 247910
+│  Sniper Ghost Warrior 2                                   AppID: 34870
+│  Sniper Ghost Warrior 3                                   AppID: 368070
+│  Sniper Ghost Warrior Contracts                           AppID: 973580
+│  Sniper Ghost Warrior Contracts 2                         AppID: 1338770
+│  Sniper: Ghost Warrior                                    AppID: 34830
+│  Sonic Adventure™ 2                                       AppID: 213610
+│  Sonic Forces                                             AppID: 637100
+│  Sonic Frontiers                                          AppID: 1237320
+│  Sonic Mania                                              AppID: 584400
+│  Sons Of The Forest                                       AppID: 1326470
+│  Soundpad                                                 AppID: 629520
+│  Space Crew: Legendary Edition                            AppID: 1176710
+│  Space Pilgrim Episode II: Epsilon Indi                   AppID: 431710
+│  SpellForce: Conquest of Eo                               AppID: 1581770
+│  SpiderHeck                                               AppID: 1329500
+│  Spin Hero                                                AppID: 2917350
+│  Spirit of the North                                      AppID: 1213700
+│  Splitgate                                                AppID: 677620
+│  SPLITGATE: Arena Reloaded                                AppID: 2918300
+│  SpongeBob SquarePants: The Cosmic Shake                  AppID: 1282150
+│  Squirrel with a Gun                                      AppID: 2067050
+│  STAR WARS Jedi: Fallen Order™                            AppID: 1172380
+│  STAR WARS™ Battlefront™                                  AppID: 1237980
+│  STAR WARS™ Battlefront™ II                               AppID: 1237950
+│  STAR WARS™: Bounty Hunter™                               AppID: 2419090
+│  STAR WARS™: Squadrons                                    AppID: 1222730
+│  Starbound                                                AppID: 211820
+│  Starbound - Unstable                                     AppID: 367540
+│  StarVaders                                               AppID: 2097570
+│  State of Decay 2                                         AppID: 495420
+│  State of Decay: Year-One                                 AppID: 329430
+│  Stay Out                                                 AppID: 1180380
+│  SteamWorld Build                                         AppID: 2134770
+│  SteamWorld Dig                                           AppID: 252410
+│  Steel Hunters Beta Playtest                              AppID: 1905910
+│  Steep                                                    AppID: 460920
+│  Stick Fight: The Game                                    AppID: 674940
+│  STORY OF SEASONS: Pioneers of Olive Town                 AppID: 1392960
+│  Stranded In Time                                         AppID: 385150
+│  Street Fighter™ 6                                        AppID: 1364780
+│  Streets of Rage 4                                        AppID: 985890
+│  Stumble Guys                                             AppID: 1677740
+│  SuchArt: Creative Space                                  AppID: 1469280
+│  Suicide Guy Deluxe Plus                                  AppID: 1972820
+│  Suicide Guy: The Lost Dreams                             AppID: 2423470
+│  Sunset Overdrive                                         AppID: 847370
+│  Super Monkey Ball Banana Mania                           AppID: 1316910
+│  SUPERHOT                                                 AppID: 322500
+│  SUPERHOT: MIND CONTROL DELETE                            AppID: 690040
+│  Supermarket Simulator: Prologue                          AppID: 2772560
+│  Supermarket Together                                     AppID: 2709570
+│  SWORN                                                    AppID: 1763250
+│  Synergy                                                  AppID: 1989070
+│  System Shock                                             AppID: 482400
+│  Tabletop Simulator                                       AppID: 286160
+│  Tchia                                                    AppID: 1496590
+│  Teardown                                                 AppID: 1167630
+│  Tell Me Why                                              AppID: 1180660
+│  Tempest Rising                                           AppID: 1486920
+│  Terraria                                                 AppID: 105600
+│  The Bonerooms                                            AppID: 2719940
+│  The Callisto Protocol                                    AppID: 1544020
+│  The Complex: Found Footage                               AppID: 1942120
+│  The Crew Motorfest                                       AppID: 2698940
+│  The Deed                                                 AppID: 420740
+│  The Descendant                                           AppID: 351940
+│  The Elder Scrolls V: Skyrim Special Edition              AppID: 489830
+│  The Evil Within                                          AppID: 268050
+│  The Evil Within 2                                        AppID: 601430
+│  THE FINALS                                               AppID: 2073850
+│  THE FINALS PLAYTEST                                      AppID: 2076040
+│  The Forest                                               AppID: 242760
+│  The Gunk                                                 AppID: 1087760
+│  The Hive                                                 AppID: 325730
+│  The Invincible                                           AppID: 731040
+│  The Jackbox Megapicker                                   AppID: 2828500
+│  The Lab                                                  AppID: 450390
+│  The Last of Us™ Part I                                   AppID: 1888930
+│  The Last of Us™ Part II Remastered                       AppID: 2531310
+│  The LEGO® Movie - Videogame                              AppID: 267530
+│  The LEGO® Movie 2 - Videogame                            AppID: 881320
+│  The LEGO® NINJAGO® Movie Video Game                      AppID: 640590
+│  The Lord of the Rings: Return to Moria™                  AppID: 2933130
+│  The Outlast Trials                                       AppID: 1304930
+│  The Plucky Squire                                        AppID: 1627570
+│  The Procession to Calvary                                AppID: 1071130
+│  The Quarry                                               AppID: 1577120
+│  The Ramp                                                 AppID: 1506510
+│  The Red Lantern                                          AppID: 1053710
+│  The Riftbreaker                                          AppID: 780310
+│  The Sims™ 4                                              AppID: 1222670
+│  The Surge                                                AppID: 378540
+│  The Surge 2                                              AppID: 644830
+│  The Thaumaturge                                          AppID: 1684350
+│  The Witcher 2: Assassins of Kings Enhanced Edition       AppID: 20920
+│  The Witcher 3: Wild Hunt                                 AppID: 292030
+│  The Witcher: Enhanced Edition                            AppID: 20900
+│  The Witness                                              AppID: 210970
+│  The World of Labyrinths: Labyronia                       AppID: 864740
+│  theHunter Classic                                        AppID: 253710
+│  theHunter: Call of the Wild™                             AppID: 518790
+│  Thief Simulator                                          AppID: 704850
+│  Tiny Tina's Assault on Dragon Keep: A Wonderlands One-shot Adventure  AppID: 1712840
+│  Titanfall® 2                                             AppID: 1237970
+│  tModLoader                                               AppID: 1281930
+│  To Hell With The Ugly                                    AppID: 1455450
+│  Tom Clancy's Rainbow Six Siege                           AppID: 359550
+│  Tom Clancy's Rainbow Six Siege - Test Server             AppID: 623990
+│  Tomb Raider                                              AppID: 203160
+│  Tomb Raider I-III Remastered Starring Lara Croft         AppID: 2478970
+│  Tomb Raider IV-VI Remastered                             AppID: 2525380
+│  Torque Drift                                             AppID: 1029550
+│  Total War: WARHAMMER III                                 AppID: 1142710
+│  Totally Accurate Battle Simulator                        AppID: 508440
+│  Totally Accurate Battlegrounds                           AppID: 823130
+│  Toy Story 3                                              AppID: 300820
+│  Toy Tinker Simulator                                     AppID: 1510580
+│  Trackmania                                               AppID: 2225070
+│  Trailmakers                                              AppID: 585420
+│  Train Simulator Classic                                  AppID: 24010
+│  Trepang2                                                 AppID: 1164940
+│  Tricking 0                                               AppID: 1925560
+│  Trivia Vault: Hockey Trivia                              AppID: 828550
+│  Trove                                                    AppID: 304050
+│  Tunche                                                   AppID: 887450
+│  Ultimate Chicken Horse                                   AppID: 386940
+│  Ultimate Fishing Simulator®                              AppID: 468920
+│  Ultimate Zombie Defense                                  AppID: 1035510
+│  ULTRAKILL                                                AppID: 1229490
+│  Ultros                                                   AppID: 2386310
+│  UNCHARTED™: Legacy of Thieves Collection                 AppID: 1659420
+│  Underground Garage                                       AppID: 1452250
+│  Unity of Command                                         AppID: 218090
+│  Unity of Command II                                      AppID: 809230
+│  UNLOVED                                                  AppID: 321270
+│  UNO                                                      AppID: 470220
+│  Until Then                                               AppID: 1574820
+│  V Rising                                                 AppID: 1604030
+│  V-Rally 4                                                AppID: 658700
+│  Vampire Survivors                                        AppID: 1794680
+│  Vigor                                                    AppID: 2818260
+│  VRChat                                                   AppID: 438100
+│  VTube Studio                                             AppID: 1325860
+│  Wallpaper Engine                                         AppID: 431960
+│  War Thunder                                              AppID: 236390
+│  Warhammer 40,000: Boltgun                                AppID: 2005010
+│  Warhammer 40,000: Gladius - Relics of War                AppID: 489630
+│  Warhammer 40,000: Rogue Trader                           AppID: 2186680
+│  Warhammer: Vermintide 2                                  AppID: 552500
+│  Warstride Challenges                                     AppID: 1608470
+│  Watch_Dogs                                               AppID: 243470
+│  Watch_Dogs 2                                             AppID: 447040
+│  Weapon of Choice                                         AppID: 373600
+│  What the Fog                                             AppID: 2139020
+│  WHAT THE GOLF?                                           AppID: 785790
+│  WHAT THE PAK?!                                           AppID: 2752710
+│  Where Winds Meet                                         AppID: 3564740
+│  Who's Your Daddy?!                                       AppID: 427730
+│  Wild Terra 2: New Lands                                  AppID: 1134700
+│  Winexy                                                   AppID: 577740
+│  Winter Survival: Prologue                                AppID: 2175210
+│  Wizard of Legend 2                                       AppID: 2193540
+│  Wizard with a Gun                                        AppID: 1150530
+│  Wolfenstein II: The New Colossus                         AppID: 612880
+│  Wolfenstein: The New Order                               AppID: 201810
+│  Wolfenstein: The Old Blood                               AppID: 350080
+│  World Crafter TD                                         AppID: 3098890
+│  Wreckfest                                                AppID: 228380
+│  Wreckfest Throw-A-Santa + Sneak Peek 2.0                 AppID: 272860
+│  WWE 2K25                                                 AppID: 2878960
+│  Yakuza: Like a Dragon                                    AppID: 1235140
+│  You Suck at Parking® - Complete Edition                  AppID: 837880
+│  Youtubers Life                                           AppID: 428690
+│  Zero Hour                                                AppID: 1359090
+│  Zomborg                                                  AppID: 729720
+└──────────────────────────────────────────────────────────────
+
